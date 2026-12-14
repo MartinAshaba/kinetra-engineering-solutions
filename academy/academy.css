@@ -1,0 +1,75 @@
+/* Kinetra Academy — loaded after /styles.css on academy pages only */
+.links a.active{color:var(--teal)}
+.page-hero{background:var(--navy);color:#fff;position:relative;overflow:hidden;padding:64px 0 56px}
+.page-hero .wrap{position:relative;z-index:1}
+.page-hero h1{font-size:clamp(34px,5.5vw,56px);letter-spacing:-1.8px;line-height:1.08;margin:0 0 16px}
+.page-hero .lead{margin:0;max-width:620px}
+.crumbs{font-size:11px;color:#8fd0ca;margin-bottom:18px}
+.crumbs a{color:#c4d1da;border-bottom:1px solid #365064}
+.crumbs a:hover{color:#fff}
+.academy-main{background:var(--pale);padding:56px 0 90px}
+
+/* Challenge cards on the Academy page */
+.challenges{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.challenge{background:#fff;border:1px solid #e4ebed;padding:28px 26px;display:flex;flex-direction:column;gap:6px;min-height:230px;transition:transform .2s,border-color .2s}
+a.challenge:hover{transform:translateY(-4px);border-color:#89c8c2}
+.challenge small{font-size:9px;letter-spacing:1.3px;color:#84939d;font-weight:700}
+.challenge h3{font-size:20px;margin:4px 0 2px}
+.challenge p{font-size:13px;color:var(--muted);margin:0}
+.challenge .go{margin-top:auto;padding-top:18px;font-size:12px;font-weight:700;color:var(--navy)}
+.challenge .go span{border-bottom:2px solid var(--orange);padding-bottom:4px}
+.challenge.soon{background:transparent;border-style:dashed}
+.challenge.soon h3{color:#6b7d89}
+.tag{align-self:flex-start;font-size:10px;font-weight:700;letter-spacing:1px;padding:4px 9px;border-radius:20px;background:#e3f4f2;color:var(--teal)}
+.tag.grey{background:#e8edf0;color:#71818d}
+
+/* Quiz */
+.panel{background:#fff;border:1px solid #e0e8eb;padding:clamp(22px,4vw,36px);max-width:800px;margin:0 auto}
+.panel h2{font-size:clamp(22px,3vw,28px);line-height:1.3;letter-spacing:-.5px;margin:0 0 14px}
+.panel p{color:var(--muted);font-size:14px}
+.panel .fineprint{font-size:11px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none}
+.facts li{font-size:11px;font-weight:700;padding:6px 11px;background:var(--pale);border:1px solid var(--line);border-radius:3px;color:var(--navy)}
+.panel label.namelabel{display:block}
+.meta{display:flex;justify-content:space-between;gap:12px;font-size:11px;font-weight:700;letter-spacing:1px;color:#84939d}
+.track{height:6px;background:#e8eef1;border-radius:20px;overflow:hidden;margin:12px 0 26px}
+.bar{height:100%;width:0;background:var(--teal);transition:width .25s}
+.panel .qtext{font-family:Manrope,Arial,sans-serif;font-size:clamp(18px,2.6vw,22px);line-height:1.45;font-weight:700;color:var(--ink);margin:0 0 20px}
+.options{display:grid;gap:10px}
+.panel label.option{display:flex;align-items:flex-start;gap:12px;padding:14px 15px;margin:0;border:1px solid var(--line);border-radius:4px;cursor:pointer;background:#fff;font-size:15px;font-weight:500;line-height:1.5;transition:border-color .15s,background .15s}
+.panel label.option:hover{border-color:var(--teal);background:#f5fbfa}
+.panel label.option.picked{border-color:var(--teal);background:#eef8f7}
+.panel .option input{width:auto;margin:4px 0 0;padding:0;flex:none;accent-color:var(--teal);transform:scale(1.15)}
+.hint{font-size:12px;color:#84939d;margin:14px 0 0}
+.qactions{display:flex;justify-content:space-between;gap:12px;margin-top:26px}
+.btn.ghost{background:#eaf0f3;color:var(--navy)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.btn.navy{background:var(--navy);color:#fff}
+.scorebox{background:var(--navy);color:#fff;padding:26px 28px;margin:6px 0 24px;display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.score{font:800 clamp(48px,8vw,64px)/1 Manrope,Arial,sans-serif;color:var(--orange)}
+.scorebox strong{display:block;font-size:16px}
+.scorebox p{color:#c4d1da;margin:4px 0 0;font-size:13px}
+.result-actions{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 30px}
+.review{border-top:1px solid var(--line);padding:18px 0}
+.review strong{display:block;font-size:14px;margin-bottom:6px;color:var(--ink)}
+.review div{font-size:13px;color:var(--muted)}
+.review .status{font-size:11px;font-weight:700;letter-spacing:1px;margin-bottom:6px}
+.review .ok{color:#087b53}.review .no{color:#b45309}
+.review .why{margin-top:6px;padding-left:12px;border-left:2px solid var(--orange)}
+.hidden{display:none!important}
+#copyStatus{font-size:12px;color:var(--teal);align-self:center}
+
+@media(max-width:680px){
+  .page-hero{padding:46px 0 40px}
+  .challenges{grid-template-columns:1fr}
+  .qactions{flex-direction:column-reverse}
+  .qactions .btn{width:100%}
+  .scorebox{gap:14px}
+}
+@media print{
+  .header,footer,.whatsapp-float,.result-actions,.page-hero{display:none}
+  .academy-main{background:#fff;padding:0}
+  .panel{border:0}
+  .scorebox{background:#fff;color:#000;border:1px solid #ccc}
+  .scorebox p{color:#333}
+}
