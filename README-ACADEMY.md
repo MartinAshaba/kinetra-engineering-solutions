@@ -3,7 +3,8 @@
 ## What's in this ZIP
 - `academy/index.html`: Academy page that lists the challenges
 - `academy/academy.css`: quiz styling (used only by Academy pages)
-- `academy/engineering-mechanics-ii/index.html`: Engineering Mechanics II, Challenge 01 (15 questions)
+- `academy/mechanics-of-materials-i/index.html`: Mechanics of Materials I, Challenge 01 (15 questions)
+- `academy/engineering-mechanics-ii/` and `academy/mechanics-of-materials/`: forward older links to the quiz
 - `index.html`: your homepage with ONE change, an "Academy" link in the menu and footer
 
 Your `styles.css`, `script.js`, `logo.svg`, `thank-you.html` and quotation form are not changed.
@@ -15,11 +16,11 @@ Your `styles.css`, `script.js`, `logo.svg`, `thank-you.html` and quotation form 
 4. Commit. Cloudflare redeploys automatically in a minute or two.
 
 ## Links to share
-- Quiz (put this in the YouTube description): https://kinetra-engineering-solutions.pages.dev/academy/engineering-mechanics-ii/
+- Quiz (put this in the YouTube description): https://kinetra-engineering-solutions.pages.dev/academy/mechanics-of-materials-i/
 - All challenges: https://kinetra-engineering-solutions.pages.dev/academy/
 
 ## Adding the next quiz
-1. Copy the folder `academy/engineering-mechanics-ii` and rename it (e.g. `academy/engineering-mathematics`).
+1. Copy the folder `academy/mechanics-of-materials-i` and rename it (e.g. `academy/engineering-mathematics`).
 2. In its `index.html`, change the title, hero text, `QUIZ_URL` and the `questions` list.
    Each question is: {q:"question", o:["option A","option B",...], a:[index of correct option, starting at 0], e:"explanation"}
    For "select two" questions, put both indexes in a, e.g. a:[0,1].
