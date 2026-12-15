@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Kinetra Academy: free engineering quizzes and challenges. Test your knowledge and see your score instantly.">
+<meta name="description" content="Mechanics of Materials I (Strength of Materials) Challenge 01: 15 questions with instant marking and explanations.">
 <meta name="theme-color" content="#0b1f33">
-<meta property="og:title" content="Kinetra Academy | Engineering Challenges">
-<meta property="og:description" content="Free engineering quizzes. Test your knowledge and see your score instantly.">
+<meta property="og:title" content="Mechanics of Materials I Challenge | Kinetra Academy">
+<meta property="og:description" content="15 Mechanics of Materials I questions. Take the challenge and see your score instantly.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://kinetra-engineering-solutions.pages.dev/academy/">
-<title>Kinetra Academy | Engineering Challenges</title>
+<meta property="og:url" content="https://kinetra-engineering-solutions.pages.dev/academy/mechanics-of-materials-i/">
+<title>Mechanics of Materials I · Challenge 01 | Kinetra Academy</title>
 <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/academy/academy.css">
 <script src="/script.js" defer></script>
 </head>
@@ -20,28 +20,188 @@
 </nav></header>
 <main>
 <section class="page-hero"><div class="grid"></div><div class="wrap">
-<p class="eyebrow">KINETRA ACADEMY</p>
-<h1>Engineering<br><em>challenges.</em></h1>
-<p class="lead">Practise, test yourself and sharpen your engineering knowledge. Each challenge is free, takes about 15 minutes and shows your score with full explanations at the end.</p>
+<p class="crumbs"><a href="/academy/">Kinetra Academy</a> / Challenge 01</p>
+<p class="eyebrow">ENGINEERING CHALLENGE 01</p>
+<h1>Mechanics of <em>Materials I.</em></h1>
+<p class="lead">Also known as Strength of Materials · 15 questions · 15 marks · Instant marking with explanations.</p>
 </div></section>
+
 <section class="academy-main"><div class="wrap">
-<div class="challenges">
-<a class="challenge" href="/academy/mechanics-of-materials-i/">
-<span class="tag">AVAILABLE</span>
-<small>CHALLENGE 01</small>
-<h3>Mechanics of Materials I</h3>
-<p>Also known as Strength of Materials. Stress and strain, elastic constants, compound bars, beams, torsion and columns. 15 questions · 15 marks.</p>
-<span class="go"><span>Start the challenge →</span></span>
-</a>
-<div class="challenge soon">
-<span class="tag grey">COMING SOON</span>
-<small>NEXT CHALLENGE</small>
-<h3>More challenges on the way</h3>
-<p>New quizzes will be added here. Follow the Kinetra YouTube channel to know when the next one goes live.</p>
+
+<div class="panel" id="intro">
+<h2>Ready to take the challenge?</h2>
+<p>Enter your name, then answer all 15 questions. Your score and a full answer review appear when you finish.</p>
+<ul class="facts"><li>15 questions</li><li>1 mark each</li><li>About 15 minutes</li><li>Free</li></ul>
+<div class="primer">
+<p class="eyebrow dark">WHAT THIS CHALLENGE COVERS</p>
+<p>Mechanics of Materials (also called Strength of Materials) is the study of how solid bodies respond to loads: how much they stretch, bend or twist, and how much stress builds up inside them. Engineers use it to size bars, beams, shafts and columns so they are safe and do not deform too much.</p>
+<p>The 15 questions cover seven topics. The key notes and formulas for each topic are given below, so you can attempt the questions even if this is your first time.</p>
+<ol class="topics">
+<li><b>Simple stress and strain</b>, including Hooke's law</li>
+<li><b>Elastic constants</b>: E, G, K and Poisson's ratio</li>
+<li><b>Compound bars and thermal stress</b></li>
+<li><b>Strain energy</b> and resilience</li>
+<li><b>Beams</b>: types, bending moment and shear stress</li>
+<li><b>Torsion</b> of circular shafts</li>
+<li><b>Columns</b>: effective length and slenderness</li>
+</ol>
+<details class="refresher" open>
+<summary><span class="sum-open">Key notes and formulas · read these before you start</span><span class="sum-closed">Show the key notes and formulas</span></summary>
+<div class="refbody">
+<h3>1. Simple stress and strain</h3>
+<p>Direct stress is load per unit area, <span class="f">σ = P / A</span>, in N/mm² (MPa). Strain is change in length over original length, <span class="f">ε = δL / L</span>, and has no units. <b>Hooke's law:</b> within the elastic limit, stress is proportional to strain, <span class="f">σ = Eε</span>, where E is Young's modulus. For a round bar, <span class="f">A = πd² / 4</span>.</p>
+<h3>2. Elastic constants</h3>
+<p><b>Young's modulus E</b> = direct stress ÷ direct strain. <b>Modulus of rigidity G</b> (shear modulus) = shear stress ÷ shear strain. <b>Bulk modulus K</b> = direct stress ÷ volumetric strain. <b>Poisson's ratio ν</b> = lateral strain ÷ longitudinal strain: a bar stretched along its length gets slightly thinner. They are linked by <span class="f">E = 2G(1 + ν) = 3K(1 − 2ν)</span>.</p>
+<h3>3. Compound bars and thermal stress</h3>
+<p>A compound bar is two or more materials joined so they share a load. Two conditions solve it: <b>equilibrium</b> (the loads in each part add up to the applied load) and <b>compatibility</b> (parts joined rigidly must deform by the same amount). When a bar is heated it tries to expand by <span class="f">αLΔT</span>. If two materials are joined, the one that wants to expand more is held back by the other.</p>
+<h3>4. Strain energy</h3>
+<p>A loaded body stores energy as it deforms, like a stretched spring. <b>Resilience</b> is the strain energy stored within the elastic limit, which is fully recovered when the load is removed. <b>Proof resilience</b> is the maximum strain energy that can be stored without permanent set.</p>
+<h3>5. Beams</h3>
+<p>Common types: <b>simply supported</b> (supported at both ends), <b>cantilever</b> (fixed at one end, free at the other), <b>overhanging</b> and <b>continuous</b>. The bending moment at a section is the sum of the moments of the forces on one side of it. In a cantilever the bending moment is zero at the free end and largest at the fixed end: <span class="f">M = Pa</span> for a point load P at distance a from the support, and <span class="f">M = wL² / 2</span> for a full-span UDL. Bending stress follows <span class="f">M / I = σ / y = E / R</span>. In a rectangular section, shear stress is zero at the top and bottom and peaks at the neutral axis, where <span class="f">τ<sub>max</sub> = 1.5 × V / A</span>.</p>
+<h3>6. Torsion of circular shafts</h3>
+<p>A shaft transmitting torque T twists and develops shear stress, described by the torsion equation <span class="f">T / J = τ / R = Gθ / L</span>, where J is the polar moment of inertia (<span class="f">πd⁴ / 32</span> for a solid shaft), R the outer radius and θ the angle of twist. Shear stress is zero at the centre and greatest at the outer surface, so material near the axis does little work.</p>
+<h3>7. Columns</h3>
+<p>A long, slender compression member fails by buckling sideways before it crushes. How the ends are held sets the <b>effective length L<sub>e</sub></b>: both ends pinned, L<sub>e</sub> = L; one end fixed and one free, 2L; one fixed and one pinned, L/√2; both ends fixed, L/2. The <b>slenderness ratio</b> is <span class="f">L<sub>e</sub> / k</span>, where k is the least radius of gyration, <span class="f">k = √(I / A)</span>. Euler's buckling load is <span class="f">P<sub>cr</sub> = π²EI / L<sub>e</sub>²</span>.</p>
+<p class="tip">Tip: some questions need a quick calculation, so keep a calculator handy.</p>
 </div>
+</details>
 </div>
+<label class="namelabel" for="participant">Your name *</label>
+<input id="participant" type="text" maxlength="60" autocomplete="name" placeholder="Enter your name">
+<button class="btn orange" id="start" type="button">Start the challenge →</button>
+<p class="fineprint">Choose one answer per question, unless the question asks you to select two. You can go back and change answers before you finish. Your answers stay on your device and are not sent anywhere.</p>
+</div>
+
+<div class="panel hidden" id="quiz" aria-live="polite">
+<div class="meta"><span id="qcount">QUESTION 1 OF 15</span><span>1 MARK</span></div>
+<div class="track"><div class="bar" id="progress"></div></div>
+<p class="qtext" id="question"></p>
+<div class="options" id="options" role="group" aria-labelledby="question"></div>
+<p class="hint" id="selectnote"></p>
+<div class="qactions"><button class="btn ghost" id="back" type="button">← Previous</button><button class="btn orange" id="next" type="button" disabled>Next question →</button></div>
+</div>
+
+<div class="panel hidden" id="results">
+<p class="eyebrow dark">CHALLENGE COMPLETED</p>
+<h2 id="resulttitle">Your result</h2>
+<div class="scorebox"><div class="score" id="score">0/15</div><div><strong id="percent">0%</strong><p id="message"></p></div></div>
+<div class="result-actions">
+<a class="btn orange" id="shareWa" href="#" target="_blank" rel="noopener noreferrer">Share on WhatsApp</a>
+<button class="btn navy" id="copyLink" type="button">Copy quiz link</button>
+<button class="btn ghost" type="button" onclick="window.print()">Print result</button>
+<button class="btn ghost" id="restart" type="button">Try again</button>
+<span id="copyStatus"></span>
+</div>
+<h2>Answer review</h2>
+<div id="review"></div>
+<p class="fineprint"><a class="textlink" href="/academy/">← Back to Kinetra Academy</a></p>
+</div>
+
 </div></section>
 </main>
 <footer><div class="wrap footmain"><a class="brand brand-image" href="/" aria-label="Kinetra Engineering Solutions home"><img src="/logo.svg" alt="Kinetra Engineering Solutions — Engineering That Delivers"></a><p>Engineering That Delivers.</p><a href="#top" onclick="window.scrollTo(0,0);return false">Back to top ↑</a></div><div class="wrap footbottom"><span>© <span id="year"></span> Kinetra Engineering Solutions</span><span>Electrical • Mechanical • Energy • Water • Automation</span></div></footer>
 <a class="whatsapp-float" href="https://wa.me/256705115418?text=Hello%20Kinetra%20Engineering%20Solutions%2C%20I%20would%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noopener noreferrer" aria-label="Chat with Kinetra Engineering Solutions on WhatsApp"><span class="whatsapp-symbol" aria-hidden="true">✆</span><span>Chat on WhatsApp</span></a>
+
+<script>
+const QUIZ_URL = "https://kinetra-engineering-solutions.pages.dev/academy/mechanics-of-materials-i/";
+const questions = [
+{q:"Within the elastic limit, Poisson's ratio is the ratio of:",o:["Longitudinal strain to lateral strain","Lateral strain to longitudinal strain","Shear stress to shear strain","Volumetric strain to direct stress"],a:[1],e:"Poisson's ratio is the lateral strain divided by the corresponding longitudinal strain."},
+{q:"A bar of diameter 10 mm carries an axial stress of 10 N/mm². What is the axial load?",o:["785.4 N","500 N","1,000 N","78.54 N"],a:[0],e:"Area = πd²/4 = π(10)²/4 = 78.54 mm². Load = stress × area = 10 × 78.54 = 785.4 N."},
+{q:"Within the elastic limit, Hooke's law states that stress is directly proportional to strain.",o:["True","False"],a:[0],e:"True. Within the elastic limit, stress ∝ strain, and the constant of proportionality is the modulus of elasticity."},
+{q:"Which elastic constant is the ratio of shear stress to shear strain?",o:["Young's modulus","Bulk modulus","Modulus of rigidity","Poisson's ratio"],a:[2],e:"The modulus of rigidity (shear modulus, G) is shear stress divided by shear strain."},
+{q:"Which TWO conditions are used to analyse compound bars rigidly joined together? Select both.",o:["Equilibrium","Compatibility","Fluid continuity","Bernoulli's principle"],a:[0,1],e:"Equilibrium: the loads carried by the components add up to the applied load. Compatibility: rigidly joined components undergo the same deformation."},
+{q:"A composite bar made of two rigidly connected materials is heated. Which material ends up in compression?",o:["The material with the larger coefficient of thermal expansion","The material with the smaller coefficient of thermal expansion","Both materials go into tension","Neither material develops any stress"],a:[0],e:"The material with the larger coefficient would expand more if free. The other material holds it back, so it is compressed, while the material with the smaller coefficient is put in tension."},
+{q:"What is resilience?",o:["Energy absorbed after fracture","Strain energy stored within the elastic limit","Maximum permanent deformation","Energy lost through friction"],a:[1],e:"Resilience is the strain energy a body stores while it stays within its elastic limit."},
+{q:"Which type of beam is fixed at one end and free at the other?",o:["Simply supported beam","Continuous beam","Cantilever beam","Overhanging beam"],a:[2],e:"A cantilever has one fixed end and one free end."},
+{q:"For a rectangular beam section, the shear stress distribution is parabolic, with the maximum shear stress at the neutral axis.",o:["True","False"],a:[0],e:"True. Shear stress is zero at the top and bottom fibres and peaks at the neutral axis, where τmax = 1.5 × the average shear stress."},
+{q:"Where is the maximum bending moment in a cantilever carrying a uniformly distributed load over its full span?",o:["At the free end","At mid-span","At the fixed end","At one-quarter span"],a:[2],e:"The bending moment is zero at the free end and greatest at the fixed end, where M = wL²/2."},
+{q:"A 4 m cantilever carries a 50 kN point load at its mid-point. What is the magnitude of the maximum bending moment?",o:["50 kN·m","100 kN·m","200 kN·m","25 kN·m"],a:[1],e:"The load is 2 m from the fixed end, so Mmax = 50 × 2 = 100 kN·m, at the fixed end."},
+{q:"Which is the torsion equation for a circular shaft?",o:["T/J = τ/R = Gθ/L","M/I = σ/y = E/R","P/A = Eε","VQ/Ib = τ"],a:[0],e:"The torsion equation is T/J = τ/R = Gθ/L. (M/I = σ/y = E/R is the bending equation.)"},
+{q:"Why are hollow circular shafts often preferred to solid shafts of the same material and weight?",o:["They have a smaller polar moment of inertia","They place more material away from the axis","They eliminate shear stress","They do not twist"],a:[1],e:"Material far from the axis carries more torque. For the same weight, a hollow shaft has a larger polar moment of inertia and is therefore stronger and stiffer in torsion."},
+{q:"What is the effective length of a column of actual length L with both ends fixed?",o:["2L","L","L/2","L/√2"],a:[2],e:"For a column fixed at both ends, the effective length is L/2."},
+{q:"What is the slenderness ratio of a column?",o:["Actual length divided by cross-sectional area","Effective length divided by least radius of gyration","Cross-sectional area divided by effective length","Maximum stress divided by Young's modulus"],a:[1],e:"Slenderness ratio = effective length ÷ least radius of gyration (Le/k)."}
+];
+
+let current = 0, answers = Array(questions.length).fill(null), name = "";
+const $ = id => document.getElementById(id);
+const isRight = (q, a) => a.length === q.a.length && a.every(v => q.a.includes(v));
+
+function show(id){["intro","quiz","results"].forEach(x => $(x).classList.toggle("hidden", x !== id)); window.scrollTo(0, 0);}
+
+function render(){
+  const q = questions[current], multi = q.a.length > 1;
+  $("qcount").textContent = `QUESTION ${current+1} OF ${questions.length}`;
+  $("progress").style.width = `${current/questions.length*100}%`;
+  $("question").textContent = `${current+1}. ${q.q}`;
+  $("options").innerHTML = "";
+  q.o.forEach((text, i) => {
+    const label = document.createElement("label"); label.className = "option";
+    const input = document.createElement("input");
+    input.type = multi ? "checkbox" : "radio"; input.name = "answer";
+    input.checked = (answers[current] || []).includes(i);
+    label.classList.toggle("picked", input.checked);
+    input.addEventListener("change", () => {
+      const vals = answers[current] || [];
+      if (multi) answers[current] = input.checked ? [...vals, i] : vals.filter(v => v !== i);
+      else answers[current] = [i];
+      document.querySelectorAll("#options .option").forEach((el, j) => el.classList.toggle("picked", (answers[current] || []).includes(j)));
+      updateNext();
+    });
+    const span = document.createElement("span"); span.textContent = text;
+    label.append(input, span); $("options").append(label);
+  });
+  $("back").disabled = current === 0;
+  $("next").textContent = current === questions.length - 1 ? "Finish and see score →" : "Next question →";
+  $("selectnote").textContent = multi ? "Select both correct answers." : "Select one answer.";
+  updateNext();
+}
+
+function updateNext(){
+  const q = questions[current], a = answers[current] || [];
+  $("next").disabled = q.a.length > 1 ? a.length !== q.a.length : a.length === 0;
+}
+
+function finish(){
+  const score = questions.reduce((s, q, i) => s + (isRight(q, answers[i] || []) ? 1 : 0), 0);
+  const pct = Math.round(score / questions.length * 100);
+  $("progress").style.width = "100%";
+  $("resulttitle").textContent = `Well done, ${name}`;
+  $("score").textContent = `${score}/${questions.length}`;
+  $("percent").textContent = `${pct}%`;
+  $("message").textContent = pct >= 80 ? "Excellent work. You have a strong grip on these topics."
+    : pct >= 60 ? "Good effort. Go through the explanations below to close the gaps."
+    : "Keep practising. Read the explanations below, then try again.";
+  const shareText = `I scored ${score}/${questions.length} on the Kinetra Mechanics of Materials I Challenge. Can you beat me? ${QUIZ_URL}`;
+  $("shareWa").href = "https://wa.me/?text=" + encodeURIComponent(shareText);
+  $("review").innerHTML = "";
+  questions.forEach((q, i) => {
+    const a = answers[i] || [], ok = isRight(q, a);
+    const div = document.createElement("div"); div.className = "review";
+    const title = document.createElement("strong"); title.textContent = `${i+1}. ${q.q}`;
+    const status = document.createElement("div"); status.className = "status " + (ok ? "ok" : "no"); status.textContent = ok ? "✓ CORRECT" : "✗ REVIEW THIS ONE";
+    const yours = document.createElement("div"); yours.textContent = "Your answer: " + (a.length ? a.slice().sort().map(v => q.o[v]).join("; ") : "Not answered");
+    const right = document.createElement("div"); right.textContent = "Correct answer: " + q.a.map(v => q.o[v]).join("; ");
+    const why = document.createElement("div"); why.className = "why"; why.textContent = q.e;
+    div.append(status, title, yours);
+    if (!ok) div.append(right);
+    div.append(why);
+    $("review").append(div);
+  });
+  show("results");
+}
+
+$("start").onclick = () => {
+  name = $("participant").value.trim();
+  if (!name) { $("participant").focus(); $("participant").placeholder = "Please enter your name to start"; return; }
+  current = 0; show("quiz"); render();
+};
+$("participant").addEventListener("keydown", e => { if (e.key === "Enter") $("start").click(); });
+$("next").onclick = () => { if (current === questions.length - 1) finish(); else { current++; render(); window.scrollTo(0, 0); } };
+$("back").onclick = () => { if (current > 0) { current--; render(); } };
+$("restart").onclick = () => { current = 0; answers = Array(questions.length).fill(null); $("participant").value = name; show("intro"); };
+$("copyLink").onclick = async () => {
+  try { await navigator.clipboard.writeText(QUIZ_URL); $("copyStatus").textContent = "Link copied."; }
+  catch (e) { $("copyStatus").textContent = QUIZ_URL; }
+};
+</script>
 </body></html>
