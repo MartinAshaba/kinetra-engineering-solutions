@@ -202,3 +202,10 @@ td code,p code,li code{font:0.92em ui-monospace,Consolas,monospace;background:#e
 .symbols .symtable td:nth-child(3){white-space:nowrap;color:#667886}
 .where{font-size:.95em;color:#41566a;background:#f6fafb;border-left:3px solid #9fb3bf;padding:8px 12px;border-radius:0 8px 8px 0}
 @media(max-width:700px){.symbols .symtable{display:block;overflow-x:auto}}
+
+.btn.yt{background:#d62828;color:#fff;margin-left:8px}
+.btn.yt:hover{background:#b51f1f}
+.challenge .btn.yt{margin:10px 0 0 0;display:inline-block;width:auto;align-self:flex-start}
+.ytlink{color:#d62828;font-weight:600;text-decoration:none;margin-right:16px}
+.ytlink:hover{text-decoration:underline}
+@media(max-width:700px){.btn.yt{margin:10px 0 0 0}}
