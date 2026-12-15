@@ -73,3 +73,22 @@ a.challenge:hover{transform:translateY(-4px);border-color:#89c8c2}
   .scorebox{background:#fff;color:#000;border:1px solid #ccc}
   .scorebox p{color:#333}
 }
+
+/* "What this challenge covers" primer on the quiz start page */
+.primer{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:24px 0 22px;margin:0 0 26px}
+.primer .eyebrow{margin-bottom:14px}
+.panel .primer p{color:var(--ink);font-size:14px}
+.topics{margin:0 0 18px;padding-left:22px;font-size:14px;line-height:1.9;color:var(--ink)}
+.topics b{color:var(--navy)}
+.refresher{border:1px solid var(--line);background:var(--pale);border-radius:4px}
+.refresher summary{cursor:pointer;padding:14px 16px;font-size:13px;font-weight:700;color:var(--navy);list-style:none;position:relative;padding-right:40px}
+.refresher summary::-webkit-details-marker{display:none}
+.refresher summary:after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:20px;color:var(--teal);font-weight:700}
+.refresher[open] summary:after{content:"−"}
+.refresher summary:hover{color:var(--teal)}
+.refbody{padding:4px 18px 16px;border-top:1px solid var(--line);background:#fff}
+.refbody h3{font-size:15px;margin:20px 0 6px;color:var(--navy)}
+.panel .refbody p{font-size:13.5px;color:#3d5162;margin:0 0 6px;line-height:1.75}
+.f{font-family:"Cambria Math",Cambria,"Times New Roman",serif;font-style:italic;background:#eef6f5;padding:1px 6px;border-radius:3px;white-space:nowrap;color:var(--ink)}
+.panel .refbody .tip{margin-top:16px;padding:10px 12px;background:#fff7ea;border-left:3px solid var(--orange);color:var(--ink)}
+@media print{.primer{display:none}}
