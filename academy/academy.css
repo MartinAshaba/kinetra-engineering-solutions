@@ -197,3 +197,8 @@ pre.code{margin:0;padding:14px 16px;overflow-x:auto;color:#e6f1f5;font:13px/1.55
 .codeout span{display:block;padding:6px 12px 0;font:600 11px/1 "DM Sans",Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#667886}
 .codeout pre{margin:0;padding:8px 12px 10px;overflow-x:auto;font:13px/1.5 ui-monospace,Consolas,monospace;color:#172b3b;white-space:pre}
 td code,p code,li code{font:0.92em ui-monospace,Consolas,monospace;background:#eef4f6;padding:1px 5px;border-radius:5px}
+
+.symbols .symtable td:first-child{white-space:nowrap;font-size:1.05em}
+.symbols .symtable td:nth-child(3){white-space:nowrap;color:#667886}
+.where{font-size:.95em;color:#41566a;background:#f6fafb;border-left:3px solid #9fb3bf;padding:8px 12px;border-radius:0 8px 8px 0}
+@media(max-width:700px){.symbols .symtable{display:block;overflow-x:auto}}
