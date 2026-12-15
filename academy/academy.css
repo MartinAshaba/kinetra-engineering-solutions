@@ -92,3 +92,9 @@ a.challenge:hover{transform:translateY(-4px);border-color:#89c8c2}
 .f{font-family:"Cambria Math",Cambria,"Times New Roman",serif;font-style:italic;background:#eef6f5;padding:1px 6px;border-radius:3px;white-space:nowrap;color:var(--ink)}
 .panel .refbody .tip{margin-top:16px;padding:10px 12px;background:#fff7ea;border-left:3px solid var(--orange);color:var(--ink)}
 @media print{.primer{display:none}}
+.refresher .sum-closed{display:none}
+.refresher:not([open]) .sum-open{display:none}
+.refresher:not([open]) .sum-closed{display:inline}
+.refresher[open] summary{background:var(--navy);color:#fff}
+.refresher[open] summary:after{color:var(--orange)}
+.refresher[open] summary:hover{color:#fff}
