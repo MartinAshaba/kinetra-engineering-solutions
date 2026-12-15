@@ -184,3 +184,4 @@ a.topic .go{font-size:12px;font-weight:700;color:var(--navy);border-bottom:2px s
 .sol .fig.beamfig{margin:14px 0}
 @media(max-width:700px){.fig.beamfig{overflow-x:auto;-webkit-overflow-scrolling:touch}.fig.beamfig svg{min-width:560px}.fig.beamfig::after{content:"Swipe sideways to see the whole diagram →";display:block;font-size:11px;color:var(--muted);margin-top:6px;text-align:left}}
 .example .src{white-space:normal;display:inline-block;line-height:1.5}
+@media(max-width:700px){.ftable{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}}
