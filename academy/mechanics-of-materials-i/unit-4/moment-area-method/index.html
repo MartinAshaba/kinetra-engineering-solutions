@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Mechanics of Materials I, Topic 4.2: Moment-Area Method. Notes, formulas, worked examples and a practice quiz.">
+<meta name="description" content="Mechanics of Materials I, Topic F.5: Moment-Area Method. Notes, formulas, worked examples and a practice quiz.">
 <meta name="theme-color" content="#0b1f33">
 <meta property="og:title" content="Moment-Area Method | Mechanics of Materials I | Kinetra Academy">
 <meta property="og:description" content="Free notes, worked examples and a practice quiz on the moment-area (Mohr's) method for beam deflection.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://kinetra-engineering-solutions.pages.dev/academy/mechanics-of-materials-i/unit-4/moment-area-method/">
-<title>4.2 Moment-Area Method | Mechanics of Materials I | Kinetra Academy</title>
+<title>F.5 Moment-Area Method | Mechanics of Materials I | Kinetra Academy</title>
 <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/academy/academy.css"><link rel="stylesheet" href="/academy/vendor/katex/katex.min.css">
 <script src="/script.js" defer></script>
 </head>
@@ -20,8 +20,8 @@
 </nav></header>
 <main>
 <section class="page-hero"><div class="grid"></div><div class="wrap">
-<p class="crumbs"><a href="/academy/">Kinetra Academy</a> / <a href="/academy/mechanics-of-materials-i/">Mechanics of Materials I</a> / Unit 4</p>
-<p class="eyebrow">UNIT 4 · TOPIC 4.2</p>
+<p class="crumbs"><a href="/academy/">Kinetra Academy</a> / <a href="/academy/mechanics-of-materials-i/">Mechanics of Materials I</a> / Further topics</p>
+<p class="eyebrow">FURTHER TOPICS · TOPIC F.5</p>
 <h1>Moment-area <em>method.</em></h1>
 <p class="lead">Mohr's two theorems: slopes and deflections from the area of the M/EI diagram and its centroid, for cantilevers, symmetric beams and stepped beams.</p>
 </div></section>
@@ -50,13 +50,13 @@
 <li>find slopes and deflections of cantilevers and symmetrically loaded simply supported beams from areas and their centroids;</li>
 <li>handle beams whose flexural rigidity changes along the length.</li>
 </ul>
-<p class="muted-note">This is a second route to the results of Topic 4.1. It is often quicker when you only need the slope or deflection at one point.</p>
+<p class="muted-note">This is a second route to the results of Topic F.4. It is often quicker when you only need the slope or deflection at one point.</p>
 </section>
 
 <section id="idea">
 <h2><span class="num">1</span> The idea: work with areas, not integrals</h2>
 <p>Integrating <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9463em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′′</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span></span></span></span> twice gives the whole deflected shape. Often we only need the slope or deflection at <b>one point</b>, such as the free end of a cantilever or the middle of a beam. The <b>moment-area method</b> (Mohr's method) gets these directly from the <b>area</b> of the <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span></span></span></span> diagram and the position of its <b>centroid</b>. No constants of integration are needed.</p>
-<p>The first step is always to draw the bending moment diagram (Topic 2.1) and divide it by <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span></span></span></span>. If <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span></span></span></span> is the same along the beam, just work with the <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span></span></span></span> diagram and divide by <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span></span></span></span> at the end.</p>
+<p>The first step is always to draw the bending moment diagram (Topic 4.1) and divide it by <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span></span></span></span>. If <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span></span></span></span> is the same along the beam, just work with the <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span></span></span></span> diagram and divide by <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span></span></span></span> at the end.</p>
 </section>
 
 <section id="theorems">
@@ -122,7 +122,7 @@
 
 <section id="examples">
 <h2>Worked examples</h2>
-<p class="muted-note">Examples 3 and 5 are from the MEC1204 question bank; the others are standard cases. Check each one against the Topic 4.1 results.</p>
+<p class="muted-note">Examples 3 and 5 are from the MEC1204 question bank; the others are standard cases. Check each one against the Topic F.4 results.</p>
 
 <div class="example">
 <h3>Example 1 · Cantilever with an end load</h3>
@@ -262,8 +262,8 @@
 
 
 <nav class="lesson-nav">
-<a class="btn ghost" href="/academy/mechanics-of-materials-i/unit-4/slope-and-deflection/">← 4.1 Slope and deflection of beams</a>
-<a class="btn orange" href="/academy/mechanics-of-materials-i/unit-4/columns-euler-and-rankine/">Next: 4.3 Columns: Euler and Rankine →</a>
+<a class="btn ghost" href="/academy/mechanics-of-materials-i/unit-4/slope-and-deflection/">← F.4 Slope and Deflection of Beams</a>
+<a class="btn orange" href="/academy/mechanics-of-materials-i/unit-4/columns-euler-and-rankine/">Next: F.6 Columns: Euler and Rankine →</a>
 </nav>
 <p class="refline">Further reading: E. J. Hearn, <i>Mechanics of Materials 1</i>, Chapter 5, "Slope and Deflection of Beams", §5.7 "Mohr's area-moment method".</p>
 </article>
@@ -273,7 +273,7 @@
 <a class="whatsapp-float" href="https://wa.me/256705115418?text=Hello%20Kinetra%20Engineering%20Solutions%2C%20I%20would%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noopener noreferrer" aria-label="Chat with Kinetra Engineering Solutions on WhatsApp"><span class="whatsapp-symbol" aria-hidden="true">✆</span><span>Chat on WhatsApp</span></a>
 <script>
 window.KINETRA_QUIZ = {
-"title": "Mechanics of Materials I, 4.2 Moment-Area Method",
+"title": "Mechanics of Materials I, F.5 Moment-Area Method",
 "url": "https://kinetra-engineering-solutions.pages.dev/academy/mechanics-of-materials-i/unit-4/moment-area-method/",
 "questions": [
 {

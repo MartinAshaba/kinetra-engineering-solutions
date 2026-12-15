@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Mechanics of Materials I, Topic 4.3: Columns: Euler and Rankine. Notes, formulas, worked examples and a practice quiz.">
+<meta name="description" content="Mechanics of Materials I, Topic F.6: Columns: Euler and Rankine. Notes, formulas, worked examples and a practice quiz.">
 <meta name="theme-color" content="#0b1f33">
 <meta property="og:title" content="Columns: Euler and Rankine | Mechanics of Materials I | Kinetra Academy">
 <meta property="og:description" content="Free notes, worked exam examples and a practice quiz on column buckling with Euler's and Rankine's formulas.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://kinetra-engineering-solutions.pages.dev/academy/mechanics-of-materials-i/unit-4/columns-euler-and-rankine/">
-<title>4.3 Columns: Euler and Rankine | Mechanics of Materials I | Kinetra Academy</title>
+<title>F.6 Columns: Euler and Rankine | Mechanics of Materials I | Kinetra Academy</title>
 <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/academy/academy.css"><link rel="stylesheet" href="/academy/vendor/katex/katex.min.css">
 <script src="/script.js" defer></script>
 </head>
@@ -20,8 +20,8 @@
 </nav></header>
 <main>
 <section class="page-hero"><div class="grid"></div><div class="wrap">
-<p class="crumbs"><a href="/academy/">Kinetra Academy</a> / <a href="/academy/mechanics-of-materials-i/">Mechanics of Materials I</a> / Unit 4</p>
-<p class="eyebrow">UNIT 4 · TOPIC 4.3</p>
+<p class="crumbs"><a href="/academy/">Kinetra Academy</a> / <a href="/academy/mechanics-of-materials-i/">Mechanics of Materials I</a> / Further topics</p>
+<p class="eyebrow">FURTHER TOPICS · TOPIC F.6</p>
 <h1>Columns: Euler <em>and Rankine.</em></h1>
 <p class="lead">Short and long columns, Euler's crippling load and effective lengths, slenderness ratio, the Rankine–Gordon formula, safe loads, and eccentric loading.</p>
 </div></section>
@@ -54,7 +54,7 @@
 <li>use the Rankine–Gordon formula, and compare it with Euler's;</li>
 <li>find safe loads with a factor of safety, design a column section, and handle an eccentric load.</li>
 </ul>
-<p class="muted-note">You need Topic 2.2 (second moment of area) and Topic 4.1 (<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9463em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′′</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span></span></span></span>).</p>
+<p class="muted-note">You need Topic 4.2 (second moment of area) and Topic F.4 (<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9463em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′′</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span></span></span></span>).</p>
 </section>
 
 <section id="intro">
@@ -232,7 +232,7 @@ s-87.3,378.7,-272.6,1166c-185.3,787.3,-279.3,1182.3,-282,1185
 c-2,6,-10,9,-24,9
 c-8,0,-12,-0.7,-12,-2z M1001 80
 h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.769em;"><span></span></span></span></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size4">)</span></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size4">]</span></span></span></span></span></span></span></div>
-<p>where <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">c</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> is the distance from the N.A. to the extreme fibre. If the secant term is close to 1, this reduces to the short-column result <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mord">/</span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mord mathnormal">e</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.0715em;">Z</span></span></span></span> of Topic 2.4.</p>
+<p>where <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">c</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> is the distance from the N.A. to the extreme fibre. If the secant term is close to 1, this reduces to the short-column result <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mord">/</span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mord mathnormal">e</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.0715em;">Z</span></span></span></span> of Topic 6.4.</p>
 </section>
 
 <section id="summary" class="card-note">
@@ -450,8 +450,8 @@ h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span
 
 
 <nav class="lesson-nav">
-<a class="btn ghost" href="/academy/mechanics-of-materials-i/unit-4/moment-area-method/">← 4.2 Moment-area method</a>
-<span class="btn ghost disabled" aria-disabled="true">Next: 5.1 Stresses on inclined planes and principal stresses · coming soon</span>
+<a class="btn ghost" href="/academy/mechanics-of-materials-i/unit-4/moment-area-method/">← F.5 Moment-Area Method</a>
+<a class="btn orange" href="/academy/mechanics-of-materials-i/">Next: Back to the course outline →</a>
 </nav>
 <p class="refline">Further reading: E. J. Hearn, <i>Mechanics of Materials 1</i>, Mechanics of Materials 2, Chapter 1, "Struts".</p>
 </article>
@@ -461,7 +461,7 @@ h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span
 <a class="whatsapp-float" href="https://wa.me/256705115418?text=Hello%20Kinetra%20Engineering%20Solutions%2C%20I%20would%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noopener noreferrer" aria-label="Chat with Kinetra Engineering Solutions on WhatsApp"><span class="whatsapp-symbol" aria-hidden="true">✆</span><span>Chat on WhatsApp</span></a>
 <script>
 window.KINETRA_QUIZ = {
-"title": "Mechanics of Materials I, 4.3 Columns: Euler and Rankine",
+"title": "Mechanics of Materials I, F.6 Columns: Euler and Rankine",
 "url": "https://kinetra-engineering-solutions.pages.dev/academy/mechanics-of-materials-i/unit-4/columns-euler-and-rankine/",
 "questions": [
 {
