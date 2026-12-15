@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Mechanics of Materials I, Topic 8.1: MATLAB for mechanics of materials. Notes, formulas, worked examples and a practice quiz.">
+<meta name="theme-color" content="#0b1f33">
+<meta property="og:title" content="MATLAB for mechanics of materials | Mechanics of Materials I | Kinetra Academy">
+<meta property="og:description" content="Free, tested MATLAB programs for mechanics of materials: tensile test, SFD/BMD, Mohr's circle, beam deflection and shaft design.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kinetra-engineering-solutions.pages.dev/academy/mechanics-of-materials-i/module-8/matlab-for-mechanics-of-materials/">
+<title>8.1 MATLAB for mechanics of materials | Mechanics of Materials I | Kinetra Academy</title>
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/academy/academy.css"><link rel="stylesheet" href="/academy/vendor/katex/katex.min.css">
+<script src="/script.js" defer></script>
+</head>
+<body>
+<header class="header"><nav class="nav wrap">
+<a class="brand brand-image" href="/" aria-label="Kinetra Engineering Solutions home"><img src="/logo.svg" alt="Kinetra Engineering Solutions — Engineering That Delivers"></a>
+<button id="menuToggle" class="menu" aria-expanded="false" aria-label="Open navigation">☰</button>
+<div id="navLinks" class="links"><a href="/#home">Home</a><a href="/#about">About</a><a href="/#services">Services</a><a href="/#projects">Our Work</a><a class="active" href="/academy/">Academy</a><a class="navcta" href="/#contact">Request a Quote ↗</a></div>
+</nav></header>
+<main>
+<section class="page-hero"><div class="grid"></div><div class="wrap">
+<p class="crumbs"><a href="/academy/">Kinetra Academy</a> / <a href="/academy/mechanics-of-materials-i/">Mechanics of Materials I</a> / Module 8</p>
+<p class="eyebrow">MODULE 8 · TOPIC 8.1</p>
+<h1>MATLAB for <em>mechanics of materials.</em></h1>
+<p class="lead">Five tested MATLAB programs for the course: tensile-test analysis, SF and BM diagrams, principal stresses with Mohr's circle, beam deflection by numerical integration, and shaft design. Each one reproduces a worked example from earlier topics.</p>
+</div></section>
+<section class="academy-main"><div class="wrap lesson">
+<aside class="toc" aria-label="On this page">
+<p class="eyebrow dark">ON THIS PAGE</p>
+<ul>
+<li><a href="#outcomes">Learning outcomes</a></li>
+<li><a href="#basics"><b>1</b> MATLAB essentials</a></li>
+<li><a href="#tensile"><b>2</b> Tensile test</a></li>
+<li><a href="#beam"><b>3</b> SF and BM diagrams</a></li>
+<li><a href="#mohr"><b>4</b> Mohr's circle</a></li>
+<li><a href="#defl"><b>5</b> Beam deflection</a></li>
+<li><a href="#shaft"><b>6</b> Shaft diameter</a></li>
+<li><a href="#project"><b>7</b> Mini-projects</a></li>
+<li><a href="#practice">Practice quiz</a></li>
+</ul>
+</aside>
+<article class="notes">
+
+<section id="outcomes" class="card-note">
+<h2>Learning outcomes</h2>
+<p>By the end of this topic you should be able to:</p>
+<ul>
+<li>use MATLAB vectors, element-wise operators, functions and plots for engineering calculations;</li>
+<li>process tensile-test data to find <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span></span></span></span>, the 0.2% proof stress and the UTS;</li>
+<li>draw SF and BM diagrams and compute beam deflections numerically for any loading;</li>
+<li>write reusable functions for principal stresses (with Mohr's circle) and shaft design;</li>
+<li>check every program against a hand calculation.</li>
+</ul>
+<p class="muted-note">Each program below was run, and its output reproduces a worked example from earlier topics. Use MATLAB, MATLAB Online (free with many university licences), or GNU Octave (free, runs the same code).</p>
+</section>
+
+
+<section id="basics">
+<h2><span class="num">1</span> MATLAB essentials for this course</h2>
+<table class="ftable">
+<tr><th>You write</th><th>What it does</th></tr>
+<tr><td><code>x = linspace(0, L, 201)</code></td><td>201 equally spaced points from 0 to L (positions along a beam)</td></tr>
+<tr><td><code>x.^2</code>, <code>a.*b</code>, <code>a./b</code></td><td>element-by-element power, product, division (the dot matters)</td></tr>
+<tr><td><code>(x &gt; a)</code></td><td>1 where true, 0 where false: a step, ideal for point loads (Macaulay brackets)</td></tr>
+<tr><td><code>max(abs(M))</code>, <code>[m, i] = max(...)</code></td><td>largest value, and where it occurs</td></tr>
+<tr><td><code>polyfit(x, y, 1)</code></td><td>best straight-line fit: slope and intercept</td></tr>
+<tr><td><code>cumtrapz(x, y)</code></td><td>running integral of y (slope from M/EI, deflection from slope)</td></tr>
+<tr><td><code>fzero(@(d) f(d), d0)</code></td><td>solve f(d) = 0 near d0 (for example, a diameter)</td></tr>
+<tr><td><code>fprintf('M = %.2f\n', M)</code></td><td>print a value to 2 decimal places</td></tr>
+<tr><td><code>plot(x, y)</code>, <code>xlabel</code>, <code>grid on</code></td><td>draw and label a graph</td></tr>
+<tr><td><code>function out = name(in)</code></td><td>a reusable function, saved in its own file <code>name.m</code></td></tr>
+</table>
+<p>Good practice: work in <b>consistent units</b> (N and mm give MPa directly), put inputs at the top of the script, comment every line that is not obvious, and always compare the first run with a hand calculation.</p>
+</section>
+
+<section id="tensile">
+<h2><span class="num">2</span> Program 1 · Tensile test analysis (Module 2 lab)</h2>
+<p>Converts load–extension readings to stress and strain, fits a line to the elastic part for <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span></span></span></span>, finds the 0.2% proof stress where the curve crosses the offset line, and plots the result. Paste your own lab readings into <code>load_kN</code> and <code>ext_mm</code>.</p>
+<div class="codebox"><div class="codehead"><span>tensile_test.m</span><button type="button" class="copybtn" data-target="tensile_test_m">Copy</button></div><pre class="code" id="tensile_test_m"><code>% tensile_test.m - stress-strain curve, E, 0.2% proof stress and UTS
+% Replace the data below with your own lab readings.
+d  = 10;            % specimen diameter (mm)
+Lg = 50;            % gauge length (mm)
+load_kN = [0.00 2.36 4.71 7.07 9.42 11.78 14.14 16.49 18.85 20.03 20.42 ...
+           20.81 21.21 21.60 21.99 22.38 22.78 23.17 23.56 23.90 23.40 22.10];
+ext_mm  = [0.0000 0.0214 0.0429 0.0643 0.0857 0.1072 0.1293 0.1549 0.1958 ...
+           0.2325 0.2493 0.2692 0.2929 0.3211 0.3547 0.3949 0.4429 0.5001 ...
+           0.5684 1.6000 2.4000 3.1000];
+
+A      = pi*d^2/4;                 % area (mm^2)
+stress = load_kN*1000/A;           % MPa
+strain = ext_mm/Lg;                % dimensionless
+
+% Young&#x27;s modulus: straight-line fit to the elastic points
+el = stress &lt; 150;                 % points well below yield
+p  = polyfit(strain(el), stress(el), 1);
+E  = p(1);                         % MPa
+
+% 0.2% proof stress: where the curve meets the line  stress = E*(strain - 0.002)
+gap = stress - E*(strain - 0.002);
+k   = find(gap &lt; 0, 1);            % first point past the offset line
+f   = gap(k-1)/(gap(k-1) - gap(k));            % linear interpolation
+proof = stress(k-1) + f*(stress(k) - stress(k-1));
+
+UTS = max(stress);
+elong = (ext_mm(end))/Lg*100;      % % elongation (last reading)
+
+fprintf(&#x27;E = %.1f GPa\n&#x27;, E/1000);
+fprintf(&#x27;0.2%% proof stress = %.0f MPa\n&#x27;, proof);
+fprintf(&#x27;UTS = %.0f MPa\n&#x27;, UTS);
+fprintf(&#x27;Elongation = %.1f %%\n&#x27;, elong);
+
+plot(strain*100, stress, &#x27;o-&#x27;); hold on
+s = linspace(0.002, 0.012, 50);
+plot(s*100, E*(s - 0.002), &#x27;--&#x27;);
+xlabel(&#x27;Strain (%)&#x27;); ylabel(&#x27;Stress (MPa)&#x27;); grid on
+legend(&#x27;test data&#x27;, &#x27;0.2% offset line&#x27;, &#x27;Location&#x27;, &#x27;southeast&#x27;)
+title(&#x27;Stress-strain curve&#x27;)</code></pre></div><div class="codeout"><span>Output</span><pre><code>E = 69.9 GPa
+0.2% proof stress = 270 MPa
+UTS = 304 MPa
+Elongation = 6.2 %</code></pre></div>
+<p class="muted-note">The sample data is for an aluminium alloy bar (10 mm diameter, 50 mm gauge length). Exercise: add the % reduction in area, given the final neck diameter.</p>
+</section>
+
+<section id="beam">
+<h2><span class="num">3</span> Program 2 · SF and BM diagrams (Module 4)</h2>
+<p>Any number of point loads plus a uniform load on a simply supported beam. The step <code>(x &gt; a)</code> switches each point load on beyond its position, exactly like Macaulay's brackets.</p>
+<div class="codebox"><div class="codehead"><span>beam_sfd_bmd.m</span><button type="button" class="copybtn" data-target="beam_sfd_bmd_m">Copy</button></div><pre class="code" id="beam_sfd_bmd_m"><code>% beam_sfd_bmd.m - SF and BM diagrams of a simply supported beam
+% Point loads P (kN) at positions a (m), plus a full-span UDL w (kN/m).
+L = 6;                    % span (m)
+P = [30];                 % point loads (kN), downward positive
+a = [3];                  % their positions from the left support (m)
+w = 20;                   % uniformly distributed load (kN/m)
+
+% Reactions from equilibrium
+RB = (sum(P.*a) + w*L^2/2)/L;
+RA = sum(P) + w*L - RB;
+
+x = linspace(0, L, 1201);
+V = RA - w*x;             % shear force (kN)
+M = RA*x - w*x.^2/2;      % bending moment (kN.m)
+for i = 1:numel(P)
+    V = V - P(i)*(x &gt; a(i));
+    M = M - P(i)*(x - a(i)).*(x &gt; a(i));
+end
+
+[Mmax, i] = max(abs(M));
+fprintf(&#x27;RA = %.2f kN, RB = %.2f kN\n&#x27;, RA, RB);
+fprintf(&#x27;Max |M| = %.2f kN.m at x = %.2f m\n&#x27;, Mmax, x(i));
+fprintf(&#x27;Max |V| = %.2f kN\n&#x27;, max(abs(V)));
+
+subplot(2,1,1); plot(x, V, &#x27;LineWidth&#x27;, 1.5); grid on
+ylabel(&#x27;V (kN)&#x27;); title(&#x27;Shear force diagram&#x27;)
+subplot(2,1,2); plot(x, M, &#x27;LineWidth&#x27;, 1.5); grid on
+xlabel(&#x27;x (m)&#x27;); ylabel(&#x27;M (kN.m)&#x27;); title(&#x27;Bending moment diagram&#x27;)</code></pre></div><div class="codeout"><span>Output</span><pre><code>RA = 75.00 kN, RB = 75.00 kN
+Max |M| = 135.00 kN.m at x = 3.00 m
+Max |V| = 75.00 kN</code></pre></div>
+<p class="muted-note">Check: this is the beam of Topic 7.1 Example 2 (6 m, 20 kN/m, 30 kN at mid-span): <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">a</span><span class="mtight">x</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">135</span></span></span></span> kN·m by hand. Exercise: add two more point loads, or change the script for a cantilever.</p>
+</section>
+
+<section id="mohr">
+<h2><span class="num">4</span> Program 3 · Principal stresses and Mohr's circle (Module 6)</h2>
+<p>A function: save it as <code>principal.m</code>, then call it from the command window or another script. It uses the same convention as Topic 6.2 (shear plotted positive downward).</p>
+<div class="codebox"><div class="codehead"><span>principal.m</span><button type="button" class="copybtn" data-target="principal_m">Copy</button></div><pre class="code" id="principal_m"><code>function [s1, s2, tmax, thp] = principal(sx, sy, txy)
+% PRINCIPAL  Principal stresses, max shear and principal angle,
+% and a plot of Mohr&#x27;s circle.   Example:  [s1,s2,t,th] = principal(400,200,100)
+c    = (sx + sy)/2;                      % centre of Mohr&#x27;s circle
+R    = sqrt(((sx - sy)/2)^2 + txy^2);    % radius
+s1   = c + R;
+s2   = c - R;
+tmax = R;
+thp  = 0.5*atan2d(2*txy, sx - sy);       % angle of sigma1 from x (degrees)
+
+t = linspace(0, 2*pi, 200);
+plot(c + R*cos(t), R*sin(t), &#x27;LineWidth&#x27;, 1.5); hold on
+plot([sx sy], [txy -txy], &#x27;o-&#x27;);         % points X and Y
+plot([s1 s2], [0 0], &#x27;s&#x27;);
+axis equal; grid on; set(gca, &#x27;YDir&#x27;, &#x27;reverse&#x27;);   % tau positive downward
+xlabel(&#x27;\sigma&#x27;); ylabel(&#x27;\tau&#x27;); title(&#x27;Mohr&#x27;&#x27;s stress circle&#x27;)
+end</code></pre></div><div class="codeout"><span>Command window</span><pre><code>&gt;&gt; [s1, s2, tmax, thp] = principal(400, 200, 100);
+&gt;&gt; fprintf(&#x27;%.2f  %.2f  %.2f  %.2f\n&#x27;, s1, s2, tmax, thp)
+441.42  158.58  141.42  22.50
+
+&gt;&gt; [s1, s2, tmax, thp] = principal(80, -50, -30);
+&gt;&gt; fprintf(&#x27;%.2f  %.2f  %.2f  %.2f\n&#x27;, s1, s2, tmax, thp)
+86.59  -56.59  71.59  -12.39</code></pre></div>
+<p class="muted-note">Checks: the first call is Topic 6.1 Example 4 (boiler plate); the second is Topic 6.2 Example 3 (principal stresses 86.6 and −56.6 MPa, σ1 at 12.4° clockwise).</p>
+</section>
+
+<section id="defl">
+<h2><span class="num">5</span> Program 4 · Beam deflection by numerical integration</h2>
+<p>Integrates <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span></span></span></span> twice with <code>cumtrapz</code>, then chooses the constant so that both supports have zero deflection. Unlike the formulas, it works for any loading, including several point loads and partial UDLs.</p>
+<div class="codebox"><div class="codehead"><span>beam_deflection.m</span><button type="button" class="copybtn" data-target="beam_deflection_m">Copy</button></div><pre class="code" id="beam_deflection_m"><code>% beam_deflection.m - deflection of a simply supported beam by
+% integrating M/EI numerically (works for any loading).
+L  = 6000;              % span (mm)
+E  = 200e3;             % N/mm^2
+I  = 18720e4;           % mm^4 (406x178x54 UB)
+w  = 20;                % UDL (N/mm = kN/m)
+P  = 30e3; a = 3000;    % central point load (N) and its position (mm)
+
+x  = linspace(0, L, 2001);
+RA = w*L/2 + P*(L - a)/L;
+M  = RA*x - w*x.^2/2 - P*(x - a).*(x &gt; a);    % N.mm
+
+theta0 = cumtrapz(x, M/(E*I));      % slope, up to a constant
+y0     = cumtrapz(x, theta0);       % deflection, up to C1*x + C2
+C1     = -y0(end)/L;                % make y(L) = 0 (y(0) = 0 already)
+y      = y0 + C1*x;                 % deflection (mm), upward positive
+
+[ymax, i] = max(abs(y));
+fprintf(&#x27;Max deflection = %.2f mm at x = %.0f mm (limit L/360 = %.1f mm)\n&#x27;, ...
+        ymax, x(i), L/360);
+plot(x/1000, y, &#x27;LineWidth&#x27;, 1.5); grid on
+xlabel(&#x27;x (m)&#x27;); ylabel(&#x27;y (mm)&#x27;); title(&#x27;Deflected shape&#x27;)</code></pre></div><div class="codeout"><span>Output</span><pre><code>Max deflection = 12.62 mm at x = 3000 mm (limit L/360 = 16.7 mm)</code></pre></div>
+<p class="muted-note">Check: Topic 7.1 Example 2 gives 9.01 + 3.61 = 12.62 mm by formula. Exercise: plot the slope as well, and find where it is zero.</p>
+</section>
+
+<section id="shaft">
+<h2><span class="num">6</span> Program 5 · Shaft diameter (Module 7)</h2>
+<p>A function for the solid-shaft design formulas of Topic 7.2. Calling it in a loop makes design studies easy, for example how the diameter changes with power or speed.</p>
+<div class="codebox"><div class="codehead"><span>shaft_diameter.m</span><button type="button" class="copybtn" data-target="shaft_diameter_m">Copy</button></div><pre class="code" id="shaft_diameter_m"><code>function d = shaft_diameter(M, T, allow, theory)
+% SHAFT_DIAMETER  Solid shaft diameter (mm) for bending M and torque T (N.m).
+%   theory = &#x27;tresca&#x27; : allow is the allowable SHEAR stress (MPa)
+%   theory = &#x27;mises&#x27;  : allow is the allowable DIRECT stress (MPa)
+%   Example:  d = shaft_diameter(1221, 382, 50, &#x27;tresca&#x27;)
+M = M*1e3;  T = T*1e3;                        % N.mm
+switch lower(theory)
+    case &#x27;tresca&#x27;
+        d = (16*sqrt(M^2 + T^2)/(pi*allow))^(1/3);
+    case &#x27;mises&#x27;
+        d = (32*sqrt(M^2 + 0.75*T^2)/(pi*allow))^(1/3);
+    otherwise
+        error(&#x27;theory must be &#x27;&#x27;tresca&#x27;&#x27; or &#x27;&#x27;mises&#x27;&#x27;&#x27;);
+end
+end</code></pre></div><div class="codeout"><span>Command window</span><pre><code>&gt;&gt; fprintf(&#x27;%.1f mm\n&#x27;, shaft_diameter(1221, 382, 50, &#x27;tresca&#x27;))
+50.7 mm
+&gt;&gt; fprintf(&#x27;%.1f mm\n&#x27;, shaft_diameter(1221, 382, 100, &#x27;mises&#x27;))
+50.5 mm</code></pre></div>
+<p class="muted-note">Check: Topic 7.2 Example 2 (50.7 mm Tresca, 50.5 mm von Mises). Exercise: add a <code>'stiffness'</code> option using <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0962em;">J</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mord mathnormal">L</span><span class="mord">/</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0278em;">Gθ</span><span class="mclose">)</span></span></span></span>, and return the larger of the strength and stiffness diameters.</p>
+</section>
+
+<section id="project">
+<h2><span class="num">7</span> Mini-project ideas</h2>
+<ul>
+<li><b>Curved beams:</b> loop over <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.5678em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1944em;"><span class="mord">ˉ</span></span></span></span></span></span></span><span class="mord">/</span><span class="mord mathnormal">h</span></span></span></span> from 0.75 to 10 and plot the ratio of the true inner-fibre stress to the straight-beam value (reproduce the table in Topic 4.5).</li>
+<li><b>Columns:</b> plot the Euler and Rankine critical stresses against slenderness ratio for mild steel on the same axes (Topic F.6).</li>
+<li><b>Failure envelopes:</b> draw the Tresca hexagon and the von Mises ellipse (Topic 6.6), and plot a given stress state on them.</li>
+<li><b>Strain rosette reducer:</b> a function that takes three gauge readings and returns principal strains and stresses (Topic 6.5).</li>
+</ul>
+</section>
+
+<section id="practice">
+<h2>Practice quiz</h2>
+<p class="muted-note">10 questions with instant feedback on MATLAB for mechanics of materials.</p>
+<div class="panel pq" id="quiz-root"></div>
+</section>
+
+<script>
+document.querySelectorAll('.copybtn').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.target).innerText;
+if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)})}})});
+</script>
+
+<nav class="lesson-nav">
+<a class="btn ghost" href="/academy/mechanics-of-materials-i/module-7/shaft-design/">← 7.2 Shaft design</a>
+<a class="btn orange" href="/academy/mechanics-of-materials-i/unit-1/compound-bars/">Next: F.1 Compound Bars →</a>
+</nav>
+<p class="refline">Further reading: E. J. Hearn, <i>Mechanics of Materials 1</i>, the worked examples of Chapters 3, 5, 8 and 13, used as checks for the programs.</p>
+</article>
+</div></section>
+</main>
+<footer><div class="wrap footmain"><a class="brand brand-image" href="/" aria-label="Kinetra Engineering Solutions home"><img src="/logo.svg" alt="Kinetra Engineering Solutions — Engineering That Delivers"></a><p>Engineering That Delivers.</p><a href="#top" onclick="window.scrollTo(0,0);return false">Back to top ↑</a></div><div class="wrap footbottom"><span>© <span id="year"></span> Kinetra Engineering Solutions</span><span>Electrical • Mechanical • Energy • Water • Automation</span></div></footer>
+<a class="whatsapp-float" href="https://wa.me/256705115418?text=Hello%20Kinetra%20Engineering%20Solutions%2C%20I%20would%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noopener noreferrer" aria-label="Chat with Kinetra Engineering Solutions on WhatsApp"><span class="whatsapp-symbol" aria-hidden="true">✆</span><span>Chat on WhatsApp</span></a>
+<script>
+window.KINETRA_QUIZ = {
+"title": "Mechanics of Materials I, 8.1 MATLAB for mechanics of materials",
+"url": "https://kinetra-engineering-solutions.pages.dev/academy/mechanics-of-materials-i/module-8/matlab-for-mechanics-of-materials/",
+"questions": [
+{
+"type": "mcq",
+"q": "Which command creates 101 equally spaced points from 0 to 5?",
+"o": [
+"0:5:101",
+"linspace(0, 5, 101)",
+"linspace(0, 101, 5)",
+"range(0, 5, 101)"
+],
+"a": [
+1
+],
+"e": "linspace(start, end, n) returns n equally spaced points including both ends."
+},
+{
+"type": "mcq",
+"q": "x is a vector. Which expression squares every element?",
+"o": [
+"x^2",
+"x.^2",
+"x*x",
+"sqrt(x)"
+],
+"a": [
+1
+],
+"e": "The dot makes the operation element-by-element; x^2 tries a matrix power and fails for a row vector."
+},
+{
+"type": "num",
+"q": "x = [1 2 3 4 5]. What is sum(x > 3)?",
+"a": 2,
+"unit": "",
+"e": "x > 3 gives [0 0 0 1 1], whose sum is 2."
+},
+{
+"type": "mcq",
+"q": "In Program 2, what does the term P(i)*(x - a(i)).*(x > a(i)) represent?",
+"o": [
+"The shear force of the point load",
+"The bending moment of the point load, active only beyond its position",
+"The reaction at A",
+"The UDL moment"
+],
+"a": [
+1
+],
+"e": "It is P(x − a) switched on only for x > a: Macaulay's bracket for a point load in the BM equation."
+},
+{
+"type": "mcq",
+"q": "p = polyfit(strain, stress, 1). Which element of p is Young's modulus?",
+"o": [
+"p(1), the slope",
+"p(2), the intercept",
+"p(end+1)",
+"mean(p)"
+],
+"a": [
+0
+],
+"e": "For a first-order fit, p(1) is the slope (stress per unit strain) and p(2) the intercept."
+},
+{
+"type": "mcq",
+"q": "Why does Program 4 add C1*x after integrating twice?",
+"o": [
+"To convert units",
+"To make the deflection zero at the right-hand support",
+"To include the self-weight",
+"To smooth the curve"
+],
+"a": [
+1
+],
+"e": "cumtrapz starts at zero, so y(0) = 0 already; the linear term C1 x is chosen so that y(L) = 0 as well."
+},
+{
+"type": "num",
+"q": "Using principal(400, 200, 100), what is the maximum shear stress returned (MPa)?",
+"a": 141.42,
+"unit": "MPa",
+"e": "R = √(100² + 100²) = 141.42 MPa."
+},
+{
+"type": "mcq",
+"q": "A function called shaft_diameter must be saved in a file named:",
+"o": [
+"shaft.m",
+"shaft_diameter.m",
+"main.m",
+"any name ending in .m"
+],
+"a": [
+1
+],
+"e": "MATLAB finds a function by its file name, which must match the function name."
+},
+{
+"type": "num",
+"q": "What does fprintf('%.1f\\n', 50.6976) print?",
+"a": 50.7,
+"unit": "",
+"e": "%.1f prints one decimal place: 50.7."
+},
+{
+"type": "multi",
+"q": "Which are good practices for engineering scripts? (Select all that apply.)",
+"o": [
+"Consistent units (N and mm give MPa)",
+"Checking the first run against a hand calculation",
+"Hard-coding numbers deep inside formulas",
+"Putting inputs at the top with comments"
+],
+"a": [
+0,
+1,
+3
+],
+"e": "Inputs at the top, consistent units and a hand check make a script reliable and reusable."
+}
+]
+};
+</script>
+<script src="/academy/quiz.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c9ba6150a204d418b6484aaf4686e9b"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
