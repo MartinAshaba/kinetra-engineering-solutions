@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Computer Applications in Engineering (MEC1205), Topic 5.7: Pointers and dynamic arrays. Notes, tested C++ code, worked exam answers and a practice quiz.">
+<meta name="theme-color" content="#0b1f33">
+<meta property="og:title" content="Pointers and dynamic arrays | Computer Applications in Engineering | Kinetra Academy">
+<meta property="og:description" content="Free C++ notes for engineers: pointers, pointer arithmetic and dynamic arrays, with tested code and a quiz.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kinetra-engineering-solutions.pages.dev/academy/computer-applications-in-engineering/module-5/pointers/">
+<title>5.7 Pointers and dynamic arrays | Computer Applications in Engineering | Kinetra Academy</title>
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/academy/academy.css"><link rel="stylesheet" href="/academy/vendor/katex/katex.min.css">
+<script src="/script.js" defer></script>
+</head>
+<body>
+<header class="header"><nav class="nav wrap">
+<a class="brand brand-image" href="/" aria-label="Kinetra Engineering Solutions home"><img src="/logo.svg" alt="Kinetra Engineering Solutions — Engineering That Delivers"></a>
+<button id="menuToggle" class="menu" aria-expanded="false" aria-label="Open navigation">☰</button>
+<div id="navLinks" class="links"><a href="/#home">Home</a><a href="/#about">About</a><a href="/#services">Services</a><a href="/#projects">Our Work</a><a class="active" href="/academy/">Academy</a><a class="navcta" href="/#contact">Request a Quote ↗</a></div>
+</nav></header>
+<main>
+<section class="page-hero"><div class="grid"></div><div class="wrap">
+<p class="crumbs"><a href="/academy/">Kinetra Academy</a> / <a href="/academy/computer-applications-in-engineering/">Computer Applications in Engineering</a> / Module 5</p>
+<p class="eyebrow">MEC1205 · MODULE 5 · TOPIC 5.7</p>
+<h1>Pointers and <em>dynamic arrays.</em></h1>
+<p class="lead">Addresses and pointers, the & and * operators, pointers and arrays, pointer arithmetic, and dynamic arrays with new and delete[], with a tested program.</p>
+</div></section>
+<section class="academy-main"><div class="wrap lesson">
+<aside class="toc" aria-label="On this page">
+<p class="eyebrow dark">ON THIS PAGE</p>
+<ul>
+<li><a href="#outcomes">Learning outcomes</a></li>
+<li><a href="#pointers"><b>1</b> Pointers</a></li>
+<li><a href="#demo"><b>2</b> Pointers in code</a></li>
+<li><a href="#try">Try these</a></li>
+<li><a href="#practice">Practice quiz</a></li>
+</ul>
+</aside>
+<article class="notes">
+
+<section id="outcomes" class="card-note">
+<h2>Learning outcomes</h2>
+<p>By the end of this topic you should be able to:</p>
+<ul><li>explain what a pointer is, and use the & and * operators;</li><li>relate pointers to arrays and pointer arithmetic;</li><li>create and free dynamic arrays with new and delete[].</li></ul>
+<p class="muted-note">Pointers let a program choose the size of an array while it runs.</p></section>
+<section id="pointers">
+<h2><span class="num">1</span> Pointers and dynamic arrays</h2>
+<figure class="fig beamfig"><svg viewBox="0 0 760 225" role="img" aria-label="A pointer p holding the address of variable x"><defs><marker id="ara" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#0b1f33"/></marker></defs><g font-family="DM Sans,Arial" font-size="12.5" fill="#172b3b"><text x="20" y="30" font-weight="700">Memory (each box is one variable)</text><text x="20" y="82" fill="#667886" font-size="11.5">0x7ffd10</text><rect x="110" y="50" width="170" height="50" fill="#e3f4f2" stroke="#0d9b91" stroke-width="2"/><text x="195" y="81" text-anchor="middle" font-weight="700" font-size="15">30</text><text x="295" y="81" font-weight="700">x</text><text x="330" y="81" fill="#667886" font-size="11.5">int x = 25; then *p = 30;</text><text x="20" y="162" fill="#667886" font-size="11.5">0x7ffd18</text><rect x="110" y="130" width="170" height="50" fill="#fff3e3" stroke="#f5a13b" stroke-width="2"/><text x="195" y="161" text-anchor="middle" font-weight="700" font-size="15">0x7ffd10</text><text x="295" y="161" font-weight="700">p</text><text x="330" y="161" fill="#667886" font-size="11.5">int *p = &amp;x;</text><path d="M110,155 Q60,120 108,78" fill="none" stroke="#d1495b" stroke-width="2" marker-end="url(#ara)"/><text x="20" y="210" font-size="12">&amp;x = "address of x" (0x7ffd10)     *p = "value at the address in p" (30)</text></g></svg></figure><p>Every variable lives at a memory <strong>address</strong>. A <strong>pointer</strong> is a variable that holds an address.</p>
+<div class="codebox"><div class="codehead"><span>pointers</span><button type="button" class="copybtn" data-target="code2">Copy</button></div><pre class="code" id="code2"><code>int x = 25;
+int *p = &amp;x;     // &amp; = &quot;address of&quot;; p now points to x
+cout &lt;&lt; p;       // prints an address, e.g. 0x7ffd5c
+cout &lt;&lt; *p;      // * = &quot;value at&quot; (dereference): prints 25
+*p = 30;         // changes x to 30
+int *q = nullptr;   // a pointer that points nowhere</code></pre></div>
+<table class="ftable">
+
+<thead>
+<tr class="header">
+<th>Symbol</th>
+<th>In a declaration</th>
+<th>In an expression</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>*</td>
+<td>Declares a pointer: int *p;</td>
+<td>Dereference: value at the address</td>
+</tr>
+<tr class="even">
+<td>&amp;</td>
+<td>Declares a reference: int &amp;r = x;</td>
+<td>Address of a variable: &amp;x</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Pointers and arrays.</strong> An array name is the address of its first element, so a[i] is the same as *(a + i). <strong>Pointer arithmetic</strong> moves by whole elements: if p points to a[0], p + 1 points to a[1].</p>
+<p><strong>Static vs dynamic memory</strong></p>
+<ul>
+<li><p>A normal array's size is fixed when you compile.</p></li>
+<li><p>A <strong>dynamic array</strong> is created at run time, from the <strong>heap</strong> (free store), with new, so its size can come from the user. You must release it with delete[], or the program has a <strong>memory leak</strong>.</p></li>
+</ul>
+<div class="codebox"><div class="codehead"><span>dynamic array</span><button type="button" class="copybtn" data-target="code3">Copy</button></div><pre class="code" id="code3"><code>int n;
+cout &lt;&lt; &quot;Number of nodes: &quot;;
+cin &gt;&gt; n;
+double *temp = new double[n];      // allocate n doubles at run time
+for (int i = 0; i &lt; n; i++)
+    temp[i] = 20.0 + 5.0 * i;      // use it like a normal array
+delete[] temp;                      // free the memory
+temp = nullptr;                     // avoid a dangling pointer</code></pre></div>
+<p>For a single object use new and delete; for an array use new[] and delete[]. In modern C++, prefer vector, which manages its own memory.</p>
+<p><strong>Common pointer errors</strong>: dereferencing an uninitialised or null pointer; using memory after delete (dangling pointer); forgetting delete (leak); deleting twice.</p>
+</section>
+<section id="demo">
+<h2><span class="num">2</span> Pointers in one program</h2>
+<div class="codebox"><div class="codehead"><span>pointers.cpp</span><button type="button" class="copybtn" data-target="code1">Copy</button></div><pre class="code" id="code1"><code>// Pointers: address-of, dereference, pointer arithmetic and a dynamic array
+#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+    int x = 25;
+    int *p = &amp;x;                         // p holds the address of x
+    cout &lt;&lt; &quot;x = &quot; &lt;&lt; x &lt;&lt; &quot;, *p = &quot; &lt;&lt; *p &lt;&lt; endl;
+    *p = 30;                             // changes x through the pointer
+    cout &lt;&lt; &quot;after *p = 30, x = &quot; &lt;&lt; x &lt;&lt; endl;
+
+    int a[] = {10, 20, 30};
+    int *q = a;                          // an array name is the address of a[0]
+    cout &lt;&lt; &quot;*q = &quot; &lt;&lt; *q &lt;&lt; &quot;, *(q + 1) = &quot; &lt;&lt; *(q + 1)
+         &lt;&lt; &quot;, q[2] = &quot; &lt;&lt; q[2] &lt;&lt; &quot;, *a + 1 = &quot; &lt;&lt; *a + 1 &lt;&lt; endl;
+
+    int n = 4;                           // size chosen at run time
+    double *temp = new double[n];        // dynamic array on the heap
+    for (int i = 0; i &lt; n; i++)
+        temp[i] = 20.0 + 5.0 * i;
+    cout &lt;&lt; &quot;Node temperatures: &quot;;
+    for (int i = 0; i &lt; n; i++) cout &lt;&lt; temp[i] &lt;&lt; &quot; &quot;;
+    cout &lt;&lt; endl;
+    delete[] temp;                       // free the memory
+    temp = nullptr;                      // avoid a dangling pointer
+    return 0;
+}</code></pre></div><div class="codeout"><span>Output</span><pre><code>x = 25, *p = 25
+after *p = 30, x = 30
+*q = 10, *(q + 1) = 20, q[2] = 30, *a + 1 = 11
+Node temperatures: 20 25 30 35</code></pre></div>
+</section>
+<section id="try">
+<h2>Try these yourself</h2>
+<p class="muted-note">Revision questions in the style of MEC1205 tests and exams.</p>
+<ol><li>Write a program that asks how many readings there are, creates a dynamic array of that size, reads them, prints the mean and frees the memory.</li><li>Explain the difference between <code>int *p = &amp;x;</code> and <code>int &amp;r = x;</code>.</li></ol>
+</section>
+<section id="practice">
+<h2>Practice quiz</h2>
+<p class="muted-note">10 questions with instant feedback.</p>
+<div class="panel pq" id="quiz-root"></div>
+</section>
+
+
+<nav class="lesson-nav">
+<a class="btn ghost" href="/academy/computer-applications-in-engineering/module-5/arrays-and-strings/">← 5.6 Arrays, strings and vectors</a>
+<a class="btn orange" href="/academy/computer-applications-in-engineering/module-5/files/">Next: 5.8 Files: text, sequential and random access →</a>
+</nav>
+<p class="refline">Further reading: J. N. Arineitwe, MEC1205 lecture notes, Topic 5, Programming in C++ (Lecture 9).</p>
+</article>
+</div></section>
+</main>
+<footer><div class="wrap footmain"><a class="brand brand-image" href="/" aria-label="Kinetra Engineering Solutions home"><img src="/logo.svg" alt="Kinetra Engineering Solutions — Engineering That Delivers"></a><p>Engineering That Delivers.</p><a class="ytlink" href="https://www.youtube.com/@SparkTechUg" target="_blank" rel="noopener">▶ SparkTechUg on YouTube</a><a href="#top" onclick="window.scrollTo(0,0);return false">Back to top ↑</a></div><div class="wrap footbottom"><span>© <span id="year"></span> Kinetra Engineering Solutions</span><span>Electrical • Mechanical • Energy • Water • Automation</span></div></footer>
+<a class="whatsapp-float" href="https://wa.me/256705115418?text=Hello%20Kinetra%20Engineering%20Solutions%2C%20I%20would%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noopener noreferrer" aria-label="Chat with Kinetra Engineering Solutions on WhatsApp"><span class="whatsapp-symbol" aria-hidden="true">✆</span><span>Chat on WhatsApp</span></a>
+<script>
+window.KINETRA_QUIZ = {
+"title": "Computer Applications in Engineering, 5.7 Pointers and dynamic arrays",
+"url": "https://kinetra-engineering-solutions.pages.dev/academy/computer-applications-in-engineering/module-5/pointers/",
+"questions": [
+{
+"type": "mcq",
+"q": "int x = 7; int *p = &x; — what is *p?",
+"o": [
+"The address of x",
+"7",
+"0",
+"p"
+],
+"a": [
+1
+],
+"e": "* dereferences: it gives the value at the address."
+},
+{
+"type": "mcq",
+"q": "&x gives:",
+"o": [
+"The value of x",
+"The address of x",
+"x squared",
+"A reference type"
+],
+"a": [
+1
+],
+"e": "& is the address-of operator; * goes the other way, from an address to the value."
+},
+{
+"type": "mcq",
+"q": "Memory made with new double[n] must be freed with:",
+"o": [
+"delete",
+"delete[]",
+"free",
+"Nothing"
+],
+"a": [
+1
+],
+"e": "Arrays from new[] need delete[]."
+},
+{
+"type": "mcq",
+"q": "Forgetting to free dynamic memory causes:",
+"o": [
+"A memory leak",
+"A syntax error",
+"Faster code",
+"Nothing"
+],
+"a": [
+0
+],
+"e": "The memory stays reserved until the program ends, and a long-running program can run out."
+},
+{
+"type": "mcq",
+"q": "For double a[5]; double *p = a; — *(p + 2) is:",
+"o": [
+"a[0] + 2",
+"a[2]",
+"The address of a[2]",
+"Error"
+],
+"a": [
+1
+],
+"e": "Pointer arithmetic moves by whole elements."
+},
+{
+"type": "mcq",
+"q": "A pointer that points to nothing should be set to:",
+"o": [
+"0 or nullptr",
+"-1",
+"Any number",
+"It doesn't matter"
+],
+"a": [
+0
+],
+"e": "A null pointer can be tested with if (p) before use, so it never points at random memory."
+},
+{
+"type": "mcq",
+"q": "Dynamic memory is allocated on the:",
+"o": [
+"Stack",
+"Heap (free store)",
+"CPU registers",
+"Disk"
+],
+"a": [
+1
+],
+"e": "new takes memory from the heap; local variables live on the stack and vanish when the function returns."
+},
+{
+"type": "mcq",
+"q": "int *p; *p = 5; without initialising p is:",
+"o": [
+"Fine",
+"Undefined behaviour (wild pointer)",
+"A compile error only",
+"Sets p to 5"
+],
+"a": [
+1
+],
+"e": "p holds a random address, so writing through it may overwrite other data or crash the program."
+},
+{
+"type": "num",
+"q": "A double uses 8 bytes. If p holds address 1000, what address does p + 1 hold?",
+"a": 1008,
+"unit": "",
+"e": "Pointer arithmetic adds sizeof(double) = 8."
+},
+{
+"type": "mcq",
+"q": "The main advantage of a dynamic array is:",
+"o": [
+"It is faster",
+"Its size can be chosen at run time",
+"It never needs freeing",
+"It is checked for bounds"
+],
+"a": [
+1
+],
+"e": "With a normal array the size must be fixed when you write the code."
+}
+]
+};
+</script>
+<script src="/academy/quiz.js"></script>
+<script>
+document.querySelectorAll('.copybtn').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.target).innerText;
+if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)})}})});
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c9ba6150a204d418b6484aaf4686e9b"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>

@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Computer Applications in Engineering (MEC1205), Topic 5.3: Decisions: if, if–else and switch. Notes, tested C++ code, worked exam answers and a practice quiz.">
+<meta name="theme-color" content="#0b1f33">
+<meta property="og:title" content="Decisions: if, if–else and switch | Computer Applications in Engineering | Kinetra Academy">
+<meta property="og:description" content="Free C++ notes for engineers: if, if-else, switch and conditions, with tested Reynolds-number and pump-selection exam programs.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kinetra-engineering-solutions.pages.dev/academy/computer-applications-in-engineering/module-5/decisions/">
+<title>5.3 Decisions: if, if–else and switch | Computer Applications in Engineering | Kinetra Academy</title>
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/academy/academy.css"><link rel="stylesheet" href="/academy/vendor/katex/katex.min.css">
+<script src="/script.js" defer></script>
+</head>
+<body>
+<header class="header"><nav class="nav wrap">
+<a class="brand brand-image" href="/" aria-label="Kinetra Engineering Solutions home"><img src="/logo.svg" alt="Kinetra Engineering Solutions — Engineering That Delivers"></a>
+<button id="menuToggle" class="menu" aria-expanded="false" aria-label="Open navigation">☰</button>
+<div id="navLinks" class="links"><a href="/#home">Home</a><a href="/#about">About</a><a href="/#services">Services</a><a href="/#projects">Our Work</a><a class="active" href="/academy/">Academy</a><a class="navcta" href="/#contact">Request a Quote ↗</a></div>
+</nav></header>
+<main>
+<section class="page-hero"><div class="grid"></div><div class="wrap">
+<p class="crumbs"><a href="/academy/">Kinetra Academy</a> / <a href="/academy/computer-applications-in-engineering/">Computer Applications in Engineering</a> / Module 5</p>
+<p class="eyebrow">MEC1205 · MODULE 5 · TOPIC 5.3</p>
+<h1>Decisions: <em>if, if–else and switch.</em></h1>
+<p class="lead">Simple and compound conditions, if–else ladders, nested ifs and switch menus, with the two hands-on exam questions solved and tested.</p>
+</div></section>
+<section class="academy-main"><div class="wrap lesson">
+<aside class="toc" aria-label="On this page">
+<p class="eyebrow dark">ON THIS PAGE</p>
+<ul>
+<li><a href="#outcomes">Learning outcomes</a></li>
+<li><a href="#decisions"><b>1</b> Decision constructs</a></li>
+<li><a href="#ladder"><b>2</b> if–else if ladder</a></li>
+<li><a href="#switch"><b>3</b> switch menu</a></li>
+<li><a href="#examples">Hands-on exam</a></li>
+<li><a href="#try">Try these</a></li>
+<li><a href="#practice">Practice quiz</a></li>
+</ul>
+</aside>
+<article class="notes">
+
+<section id="outcomes" class="card-note">
+<h2>Learning outcomes</h2>
+<p>By the end of this topic you should be able to:</p>
+<ul><li>write if, if–else, if–else if ladders, nested ifs and switch statements;</li><li>write correct compound conditions with &&, || and !;</li><li>use decisions to classify engineering results, for example the flow regime or pump size.</li></ul>
+<p class="muted-note">Both hands-on exam questions (May 2026) are decision problems.</p></section>
+<section id="decisions">
+<h2><span class="num">1</span> Decision constructs</h2>
+<p>A <strong>Boolean expression</strong> gives true or false. It is built from relational operators (&lt; &lt;= &gt; &gt;= == !=) and logical operators (! &amp;&amp; ||).</p>
+<table class="ftable">
+
+<thead>
+<tr class="header">
+<th>Condition in words</th>
+<th>C++</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Stress exceeds the allowable value</td>
+<td>stress &gt; sigmaAllow</td>
+</tr>
+<tr class="even">
+<td>Age is between 21 and 60 inclusive</td>
+<td>(age &gt;= 21) &amp;&amp; (age &lt;= 60)</td>
+</tr>
+<tr class="odd">
+<td>Temperature ≤ 75 or humidity &lt; 70%</td>
+<td>(temp &lt;= 75) || (humidity &lt; 0.70)</td>
+</tr>
+<tr class="even">
+<td>Not a senior</td>
+<td>!isSenior</td>
+</tr>
+</tbody>
+</table>
+<p><strong>1. Simple if</strong> – run a statement or block only when the condition is true.</p>
+<div class="codebox"><div class="codehead"><span>simple if</span><button type="button" class="copybtn" data-target="code3">Copy</button></div><pre class="code" id="code3"><code>if (pressure &gt; maxPressure)
+    cout &lt;&lt; &quot;WARNING: over-pressure!\n&quot;;</code></pre></div>
+<p><strong>2. if–else</strong> – choose one of two blocks. Always use braces { } when a branch has more than one statement.</p>
+<div class="codebox"><div class="codehead"><span>if-else</span><button type="button" class="copybtn" data-target="code4">Copy</button></div><pre class="code" id="code4"><code>if (a &lt;= b)
+    cout &lt;&lt; &quot;min is &quot; &lt;&lt; a &lt;&lt; endl;
+else
+    cout &lt;&lt; &quot;min is &quot; &lt;&lt; b &lt;&lt; endl;</code></pre></div>
+<p><strong>3. if–else if ladder</strong> – choose one of many ranges. Conditions are tested top to bottom; the first true one runs.</p>
+<div class="codebox"><div class="codehead"><span>if-else if ladder</span><button type="button" class="copybtn" data-target="code5">Copy</button></div><pre class="code" id="code5"><code>if (mark &lt; 0 || mark &gt; 100)  cout &lt;&lt; &quot;Invalid mark&quot;;
+else if (mark &gt;= 80)         cout &lt;&lt; &quot;A&quot;;
+else if (mark &gt;= 70)         cout &lt;&lt; &quot;B&quot;;
+else if (mark &gt;= 60)         cout &lt;&lt; &quot;C&quot;;
+else if (mark &gt;= 50)         cout &lt;&lt; &quot;D&quot;;
+else                         cout &lt;&lt; &quot;F&quot;;</code></pre></div>
+<p><strong>4. Nested if</strong> – an if inside another. An else always pairs with the nearest unmatched if, so use braces to make the meaning clear.</p>
+<p><strong>5. switch</strong> – choose by matching an integer or char value against constant cases.</p>
+<div class="codebox"><div class="codehead"><span>switch</span><button type="button" class="copybtn" data-target="code6">Copy</button></div><pre class="code" id="code6"><code>char shape;
+cout &lt;&lt; &quot;Cross-section (r = rectangle, c = circle): &quot;;
+cin &gt;&gt; shape;
+switch (shape) {
+    case &#x27;r&#x27;: case &#x27;R&#x27;:
+        cout &lt;&lt; &quot;Area = b*h\n&quot;;
+        break;                 // without break, execution falls through
+    case &#x27;c&#x27;: case &#x27;C&#x27;:
+        cout &lt;&lt; &quot;Area = pi*d*d/4\n&quot;;
+        break;
+    default:
+        cout &lt;&lt; &quot;Unknown shape\n&quot;;
+}</code></pre></div>
+<p>switch cannot test ranges or double values; use an if–else ladder for those.</p>
+</section>
+<section id="ladder">
+<h2><span class="num">2</span> An if–else if ladder</h2>
+<div class="codebox"><div class="codehead"><span>grade_ladder.cpp</span><button type="button" class="copybtn" data-target="code1">Copy</button></div><pre class="code" id="code1"><code>// Grade from a mark using an if-else-if ladder
+#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+    int mark;
+    cout &lt;&lt; &quot;Enter the mark (0-100): &quot;;
+    cin &gt;&gt; mark;
+    if (mark &lt; 0 || mark &gt; 100)
+        cout &lt;&lt; &quot;Invalid mark\n&quot;;
+    else if (mark &gt;= 80)
+        cout &lt;&lt; &quot;Grade A\n&quot;;
+    else if (mark &gt;= 70)
+        cout &lt;&lt; &quot;Grade B\n&quot;;
+    else if (mark &gt;= 60)
+        cout &lt;&lt; &quot;Grade C\n&quot;;
+    else if (mark &gt;= 50)
+        cout &lt;&lt; &quot;Grade D\n&quot;;
+    else
+        cout &lt;&lt; &quot;Grade F\n&quot;;
+    return 0;
+}</code></pre></div><div class="codeout"><span>Sample run (what you type is shown after each prompt)</span><pre><code>Enter the mark (0-100): 73
+Grade B</code></pre></div>
+</section>
+<section id="switch">
+<h2><span class="num">3</span> A menu with switch</h2>
+<div class="codebox"><div class="codehead"><span>shape_switch.cpp</span><button type="button" class="copybtn" data-target="code2">Copy</button></div><pre class="code" id="code2"><code>// Area of a cross-section chosen with switch
+#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+    const double PI = 3.14159265;
+    char shape;
+    cout &lt;&lt; &quot;Cross-section (r = rectangle, c = circle): &quot;;
+    cin &gt;&gt; shape;
+    switch (shape) {
+        case &#x27;r&#x27;: case &#x27;R&#x27;: {
+            double b, h;
+            cout &lt;&lt; &quot;Breadth and depth (mm): &quot;;
+            cin &gt;&gt; b &gt;&gt; h;
+            cout &lt;&lt; &quot;Area = &quot; &lt;&lt; b * h &lt;&lt; &quot; mm^2\n&quot;;
+            break;                       // without break, execution falls through
+        }
+        case &#x27;c&#x27;: case &#x27;C&#x27;: {
+            double d;
+            cout &lt;&lt; &quot;Diameter (mm): &quot;;
+            cin &gt;&gt; d;
+            cout &lt;&lt; &quot;Area = &quot; &lt;&lt; PI * d * d / 4.0 &lt;&lt; &quot; mm^2\n&quot;;
+            break;
+        }
+        default:
+            cout &lt;&lt; &quot;Unknown shape\n&quot;;
+    }
+    return 0;
+}</code></pre></div><div class="codeout"><span>Sample run (what you type is shown after each prompt)</span><pre><code>Cross-section (r = rectangle, c = circle): c
+Diameter (mm): 50
+Area = 1963.5 mm^2</code></pre></div>
+</section>
+<section id="examples">
+<h2>Hands-on exam questions with tested answers</h2>
+<p class="muted-note">From the MEC1205 hands-on paper, 25 May 2026 (attempt one question).</p>
+<div class="example">
+<h3>Hands-on Q1 · Reynolds number and flow regime (20 marks) <span class="src">Hands-on paper 2025/26</span></h3>
+<p>Write a C++ program that reads the fluid density, velocity, pipe diameter and viscosity, computes the Reynolds number <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mord mathnormal">e</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">ρ</span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="mord">/</span><span class="mord mathnormal">μ</span></span></span></span> and states whether the flow is laminar, transitional or turbulent.</p>
+<details><summary>Show answer</summary><div class="sol">
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mord mathnormal">e</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.2408em;vertical-align:-0.8804em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">μ</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">ρ</span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.8804em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></p>
+<p>Classification: laminar if Re &lt; 2300; transitional if 2300 ≤ Re ≤ 4000; turbulent if Re &gt; 4000. The paper writes "2300 &lt; Re &lt; 4000" for transitional, which leaves exactly 2300 and 4000 unclassified, so the program puts both boundary values in the transitional band and says so in a comment.</p>
+<div class="codebox"><div class="codehead"><span>handson_q1_reynolds.cpp</span><button type="button" class="copybtn" data-target="code7">Copy</button></div><pre class="code" id="code7"><code>/*
+ * File   : MEC1205_Surname_Question1.cpp
+ * Purpose: Reynolds number of pipe flow and flow regime
+ * Formula: Re = rho * V * D / mu
+ * Inputs : rho (kg/m^3), V (m/s), D (m), mu (Pa.s)
+ * Output : Re and the regime (laminar / transitional / turbulent)
+ */
+#include &lt;iostream&gt;
+#include &lt;iomanip&gt;
+using namespace std;
+
+// Reads a value and repeats the prompt until it is greater than zero
+double readPositive(const char *prompt)
+{
+    double x;
+    do {
+        cout &lt;&lt; prompt;
+        cin &gt;&gt; x;
+        if (x &lt;= 0) cout &lt;&lt; &quot;  Value must be greater than zero.\n&quot;;
+    } while (x &lt;= 0);
+    return x;
+}
+
+int main()
+{
+    double rho = readPositive(&quot;Density of the fluid, rho (kg/m^3): &quot;);
+    double V   = readPositive(&quot;Average velocity, V (m/s): &quot;);
+    double D   = readPositive(&quot;Pipe diameter, D (m): &quot;);
+    double mu  = readPositive(&quot;Dynamic viscosity, mu (Pa.s): &quot;);
+
+    double Re = rho * V * D / mu;
+
+    cout &lt;&lt; fixed &lt;&lt; setprecision(1);
+    cout &lt;&lt; &quot;\nReynolds number, Re = &quot; &lt;&lt; Re &lt;&lt; endl;
+
+    if (Re &lt; 2300)
+        cout &lt;&lt; &quot;Flow regime: LAMINAR\n&quot;;
+    else if (Re &lt;= 4000)              // 2300 &lt;= Re &lt;= 4000
+        cout &lt;&lt; &quot;Flow regime: TRANSITIONAL\n&quot;;
+    else
+        cout &lt;&lt; &quot;Flow regime: TURBULENT\n&quot;;
+    return 0;
+}</code></pre></div><div class="codeout"><span>Sample run (what you type is shown after each prompt)</span><pre><code>Density of the fluid, rho (kg/m^3): 1000
+Average velocity, V (m/s): 0.06
+Pipe diameter, D (m): 0.05
+Dynamic viscosity, mu (Pa.s): 0.001
+
+Reynolds number, Re = 3000.0
+Flow regime: TRANSITIONAL</code></pre></div>
+<p><strong>Test runs</strong> (water: ρ = 1000 kg/m³, μ = 0.001 Pa·s, D = 0.05 m):</p>
+<table class="ftable">
+
+<thead>
+<tr class="header">
+<th>V (m/s)</th>
+<th>Re</th>
+<th>Regime printed</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0.03</td>
+<td>1 500</td>
+<td>LAMINAR</td>
+</tr>
+<tr class="even">
+<td>0.06</td>
+<td>3 000</td>
+<td>TRANSITIONAL</td>
+</tr>
+<tr class="odd">
+<td>1.5</td>
+<td>75 000</td>
+<td>TURBULENT</td>
+</tr>
+</tbody>
+</table>
+<p>Testing one value in each band (and ideally the boundaries 2300 and 4000) is exactly the path testing described in section 3.8, and it is worth showing on a slide.</p>
+
+</div></details>
+</div>
+<div class="example">
+<h3>Hands-on Q2 · Hydraulic power and pump selection (20 marks) <span class="src">Hands-on paper 2025/26</span></h3>
+<p>Write a C++ program that computes the hydraulic power <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">ρ</span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mord mathnormal">Q</span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span></span></span></span> and selects a pump class.</p>
+<details><summary>Show answer</summary><div class="sol">
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">ρ</span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mord mathnormal">Q</span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span></span></span></span></span></p>
+<p>Pump category: small-capacity if P &lt; 5000 W; medium-capacity if 5000 ≤ P &lt; 20 000 W; high-capacity industrial if P ≥ 20 000 W.</p>
+<div class="codebox"><div class="codehead"><span>handson_q2_pump.cpp</span><button type="button" class="copybtn" data-target="code8">Copy</button></div><pre class="code" id="code8"><code>/*
+ * File   : MEC1205_Surname_Question2.cpp
+ * Purpose: Hydraulic power of a pump and recommended pump category
+ * Formula: P = rho * g * Q * H
+ * Inputs : rho (kg/m^3), g (m/s^2), Q (m^3/s), H (m)
+ * Output : P (W) and pump category
+ */
+#include &lt;iostream&gt;
+#include &lt;iomanip&gt;
+using namespace std;
+
+int main()
+{
+    double rho, g, Q, H;
+
+    cout &lt;&lt; &quot;Density of water, rho (kg/m^3) [e.g. 1000]: &quot;;
+    cin &gt;&gt; rho;
+    cout &lt;&lt; &quot;Acceleration due to gravity, g (m/s^2) [e.g. 9.81]: &quot;;
+    cin &gt;&gt; g;
+    cout &lt;&lt; &quot;Volumetric flow rate, Q (m^3/s): &quot;;
+    cin &gt;&gt; Q;
+    cout &lt;&lt; &quot;Pumping head, H (m): &quot;;
+    cin &gt;&gt; H;
+
+    if (rho &lt;= 0 || g &lt;= 0 || Q &lt;= 0 || H &lt;= 0) {
+        cout &lt;&lt; &quot;Error: all values must be greater than zero.\n&quot;;
+        return 1;
+    }
+
+    double P = rho * g * Q * H;          // hydraulic power, W
+
+    cout &lt;&lt; fixed &lt;&lt; setprecision(1);
+    cout &lt;&lt; &quot;\nHydraulic power required, P = &quot; &lt;&lt; P &lt;&lt; &quot; W (&quot;
+         &lt;&lt; P / 1000.0 &lt;&lt; &quot; kW)\n&quot;;
+
+    cout &lt;&lt; &quot;Recommended pump: &quot;;
+    if (P &lt; 5000)
+        cout &lt;&lt; &quot;small-capacity pump\n&quot;;
+    else if (P &lt; 20000)
+        cout &lt;&lt; &quot;medium-capacity pump\n&quot;;
+    else
+        cout &lt;&lt; &quot;high-capacity industrial pump\n&quot;;
+    return 0;
+}</code></pre></div><div class="codeout"><span>Sample run (what you type is shown after each prompt)</span><pre><code>Density of water, rho (kg/m^3) [e.g. 1000]: 1000
+Acceleration due to gravity, g (m/s^2) [e.g. 9.81]: 9.81
+Volumetric flow rate, Q (m^3/s): 0.02
+Pumping head, H (m): 30
+
+Hydraulic power required, P = 5886.0 W (5.9 kW)
+Recommended pump: medium-capacity pump</code></pre></div>
+<p><strong>Test runs</strong> (ρ = 1000 kg/m³, g = 9.81 m/s²):</p>
+<table class="ftable">
+
+<thead>
+<tr class="header">
+<th>Q (m³/s)</th>
+<th>H (m)</th>
+<th>P (W)</th>
+<th>Pump recommended</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0.01</td>
+<td>30</td>
+<td>2 943</td>
+<td>Small-capacity</td>
+</tr>
+<tr class="even">
+<td>0.02</td>
+<td>30</td>
+<td>5 886</td>
+<td>Medium-capacity</td>
+</tr>
+<tr class="odd">
+<td>0.10</td>
+<td>40</td>
+<td>39 240</td>
+<td>High-capacity industrial</td>
+</tr>
+</tbody>
+</table>
+<p>Check the second case by hand: 1000 × 9.81 × 0.02 × 30 = 5886 W, which lies between 5000 and 20 000 W, so medium-capacity.</p>
+
+</div></details>
+</div>
+</section>
+<section id="try">
+<h2>Try these yourself</h2>
+<p class="muted-note">Revision questions in the style of MEC1205 tests and exams.</p>
+<ol><li>Write a program that reads the three coefficients of a quadratic and prints its roots, real or complex.</li><li>Write a program that reads a temperature and prints 'too cold', 'normal' or 'overheating' for a bearing (normal 20–80 °C).</li><li>Use switch to print the name of a month from its number 1–12.</li></ol>
+</section>
+<section id="practice">
+<h2>Practice quiz</h2>
+<p class="muted-note">10 questions with instant feedback.</p>
+<div class="panel pq" id="quiz-root"></div>
+</section>
+
+
+<nav class="lesson-nav">
+<a class="btn ghost" href="/academy/computer-applications-in-engineering/module-5/io-and-operators/">← 5.2 Input, output, expressions and operators</a>
+<a class="btn orange" href="/academy/computer-applications-in-engineering/module-5/loops/">Next: 5.4 Loops: while, do–while and for →</a>
+</nav>
+<p class="refline">Further reading: J. N. Arineitwe, MEC1205 lecture notes, Topic 5, Programming in C++ (Lecture 7).</p>
+</article>
+</div></section>
+</main>
+<footer><div class="wrap footmain"><a class="brand brand-image" href="/" aria-label="Kinetra Engineering Solutions home"><img src="/logo.svg" alt="Kinetra Engineering Solutions — Engineering That Delivers"></a><p>Engineering That Delivers.</p><a class="ytlink" href="https://www.youtube.com/@SparkTechUg" target="_blank" rel="noopener">▶ SparkTechUg on YouTube</a><a href="#top" onclick="window.scrollTo(0,0);return false">Back to top ↑</a></div><div class="wrap footbottom"><span>© <span id="year"></span> Kinetra Engineering Solutions</span><span>Electrical • Mechanical • Energy • Water • Automation</span></div></footer>
+<a class="whatsapp-float" href="https://wa.me/256705115418?text=Hello%20Kinetra%20Engineering%20Solutions%2C%20I%20would%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noopener noreferrer" aria-label="Chat with Kinetra Engineering Solutions on WhatsApp"><span class="whatsapp-symbol" aria-hidden="true">✆</span><span>Chat on WhatsApp</span></a>
+<script>
+window.KINETRA_QUIZ = {
+"title": "Computer Applications in Engineering, 5.3 Decisions: if, if–else and switch",
+"url": "https://kinetra-engineering-solutions.pages.dev/academy/computer-applications-in-engineering/module-5/decisions/",
+"questions": [
+{
+"type": "mcq",
+"q": "Re = 3000. Using laminar below 2300 and turbulent above 4000 (as in the exam answer), the flow is:",
+"o": [
+"Laminar",
+"Transitional",
+"Turbulent",
+"Undefined"
+],
+"a": [
+1
+],
+"e": "2300 ≤ 3000 ≤ 4000, so it is transitional."
+},
+{
+"type": "num",
+"q": "ρ = 1000 kg/m³, v = 0.06 m/s, D = 0.05 m, μ = 0.001 Pa·s. Find Re.",
+"a": 3000,
+"unit": "",
+"e": "Re = 1000 × 0.06 × 0.05 / 0.001 = 3000."
+},
+{
+"type": "num",
+"q": "ρ = 1000, g = 9.81, Q = 0.02 m³/s, H = 30 m. Find the hydraulic power in W.",
+"a": 5886,
+"unit": "W",
+"e": "P = 1000 × 9.81 × 0.02 × 30 = 5886 W."
+},
+{
+"type": "mcq",
+"q": "In a switch, what happens if break is left out of a case?",
+"o": [
+"Compile error",
+"Execution falls through to the next case",
+"The program stops",
+"Nothing"
+],
+"a": [
+1
+],
+"e": "Fall-through runs the next case's statements too."
+},
+{
+"type": "mcq",
+"q": "switch can test values of type:",
+"o": [
+"double",
+"string",
+"int or char",
+"any type"
+],
+"a": [
+2
+],
+"e": "switch works with integer types and char, not floating-point or string."
+},
+{
+"type": "mcq",
+"q": "mark = 73. In the ladder 'if (mark >= 80) A; else if (mark >= 70) B+; else if (mark >= 60) B …', the grade is:",
+"o": [
+"A",
+"B+",
+"B",
+"C"
+],
+"a": [
+1
+],
+"e": "The first true condition wins: 73 ≥ 70."
+},
+{
+"type": "mcq",
+"q": "Which condition is true when x is outside 0–100?",
+"o": [
+"x < 0 && x > 100",
+"x < 0 || x > 100",
+"!(x < 0)",
+"x >= 0 && x <= 100"
+],
+"a": [
+1
+],
+"e": "It can't be both below 0 and above 100, so use ||."
+},
+{
+"type": "mcq",
+"q": "if (x = 0) { … } is:",
+"o": [
+"A comparison with 0",
+"An assignment that makes the condition false",
+"A syntax error",
+"A switch"
+],
+"a": [
+1
+],
+"e": "x = 0 assigns 0, which is false; == was intended."
+},
+{
+"type": "mcq",
+"q": "The default label in a switch runs when:",
+"o": [
+"Always",
+"No case matches",
+"The first case matches",
+"Never"
+],
+"a": [
+1
+],
+"e": "default is like the final else."
+},
+{
+"type": "mcq",
+"q": "For b² − 4ac < 0 a quadratic has:",
+"o": [
+"Two real roots",
+"One repeated root",
+"Two complex roots",
+"No roots at all"
+],
+"a": [
+2
+],
+"e": "A negative discriminant gives a complex-conjugate pair."
+}
+]
+};
+</script>
+<script src="/academy/quiz.js"></script>
+<script>
+document.querySelectorAll('.copybtn').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.target).innerText;
+if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)})}})});
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c9ba6150a204d418b6484aaf4686e9b"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>

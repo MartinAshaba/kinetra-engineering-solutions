@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Computer Applications in Engineering (MEC1205), Topic 1.2: Machine and software design principles. Notes, tested C++ code, worked exam answers and a practice quiz.">
+<meta name="theme-color" content="#0b1f33">
+<meta property="og:title" content="Machine and software design principles | Computer Applications in Engineering | Kinetra Academy">
+<meta property="og:description" content="Free notes and a practice quiz on software design: abstraction, modularity, the design process, cohesion and coupling.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kinetra-engineering-solutions.pages.dev/academy/computer-applications-in-engineering/module-1/software-design/">
+<title>1.2 Machine and software design principles | Computer Applications in Engineering | Kinetra Academy</title>
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/academy/academy.css"><link rel="stylesheet" href="/academy/vendor/katex/katex.min.css">
+<script src="/script.js" defer></script>
+</head>
+<body>
+<header class="header"><nav class="nav wrap">
+<a class="brand brand-image" href="/" aria-label="Kinetra Engineering Solutions home"><img src="/logo.svg" alt="Kinetra Engineering Solutions — Engineering That Delivers"></a>
+<button id="menuToggle" class="menu" aria-expanded="false" aria-label="Open navigation">☰</button>
+<div id="navLinks" class="links"><a href="/#home">Home</a><a href="/#about">About</a><a href="/#services">Services</a><a href="/#projects">Our Work</a><a class="active" href="/academy/">Academy</a><a class="navcta" href="/#contact">Request a Quote ↗</a></div>
+</nav></header>
+<main>
+<section class="page-hero"><div class="grid"></div><div class="wrap">
+<p class="crumbs"><a href="/academy/">Kinetra Academy</a> / <a href="/academy/computer-applications-in-engineering/">Computer Applications in Engineering</a> / Module 1</p>
+<p class="eyebrow">MEC1205 · MODULE 1 · TOPIC 1.2</p>
+<h1>Machine and software <em>design principles.</em></h1>
+<p class="lead">Abstraction, refinement, modularity and information hiding; the design process and its documents; and the principles of good design, above all high cohesion and low coupling.</p>
+</div></section>
+<section class="academy-main"><div class="wrap lesson">
+<aside class="toc" aria-label="On this page">
+<p class="eyebrow dark">ON THIS PAGE</p>
+<ul>
+<li><a href="#outcomes">Learning outcomes</a></li>
+<li><a href="#concepts"><b>1</b> Design concepts</a></li>
+<li><a href="#process"><b>2</b> Design process</a></li>
+<li><a href="#principles"><b>3</b> Good design</a></li>
+<li><a href="#cohesion"><b>4</b> Cohesion and coupling</a></li>
+<li><a href="#try">Try these</a></li>
+<li><a href="#practice">Practice quiz</a></li>
+</ul>
+</aside>
+<article class="notes">
+
+<section id="outcomes" class="card-note">
+<h2>Learning outcomes</h2>
+<p>By the end of this topic you should be able to:</p>
+<ul><li>explain abstraction, refinement, modularity, information hiding and refactoring;</li><li>describe the stages and phases of the software design process;</li><li>apply the principles of good design, especially high cohesion and low coupling.</li></ul>
+<p class="muted-note">This topic covers the software-design half of Module 1 (Lecture 2).</p></section>
+<section id="concepts">
+<h2><span class="num">1</span> Software design: concepts</h2>
+<p>Software design is the process of working out a software solution that meets a set of requirements.</p>
+<table class="ftable">
+
+<thead>
+<tr class="header">
+<th>Concept</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Abstraction</td>
+<td>Model the essential features of a system and ignore irrelevant detail</td>
+</tr>
+<tr class="even">
+<td>Refinement</td>
+<td>Add detail step by step to a high-level design (the opposite direction to abstraction)</td>
+</tr>
+<tr class="odd">
+<td>Modularity</td>
+<td>Split the program into independent pieces (functions, classes, files)</td>
+</tr>
+<tr class="even">
+<td>Information hiding</td>
+<td>Keep design decisions likely to change inside one module, so changing them does not ripple through the program</td>
+</tr>
+<tr class="odd">
+<td>Refactoring</td>
+<td>Improve the internal structure of code without changing what it does</td>
+</tr>
+<tr class="even">
+<td>Pattern</td>
+<td>A reusable, proven solution to a common design problem</td>
+</tr>
+<tr class="odd">
+<td>Architecture</td>
+<td>The overall structure of the system and how its parts interact</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Terms</strong></p>
+<ul>
+<li><p><strong>Component</strong>: any piece of hardware or software with a clear role that can be replaced by another with the same function.</p></li>
+<li><p><strong>Module</strong>: a component defined at programming-language level, such as a function or class.</p></li>
+<li><p><strong>System</strong>: a logical whole with defined responsibilities, made of hardware, software or both. It keeps existing even when its components are replaced.</p></li>
+<li><p><strong>Subsystem</strong>: a system that is part of a larger system and has a defined interface.</p></li>
+<li><p><strong>Design space</strong>: all the designs you could reach by choosing different options. For example, <strong>client–server</strong> (the server provides services, clients use them over a network) versus <strong>monolithic</strong> (everything on one machine, linked by function calls).</p></li>
+</ul>
+</section>
+<section id="process">
+<h2><span class="num">2</span> The design process</h2>
+<p>Design is problem solving. The designer meets a series of design issues, lists the options for each, and makes a decision using knowledge of the requirements, the design so far, available technology, design principles and past experience.</p>
+<p>Stages: understand the problem → identify one or more solutions → describe the solution abstractions (diagrams, notation) → repeat for each abstraction until the design is in primitive terms.</p>
+<p>Phases, each producing a document:</p>
+<ol type="1">
+<li><p>Architectural design → system architecture (identify subsystems).</p></li>
+<li><p>Abstract specification → software specification (what each subsystem must do).</p></li>
+<li><p>Interface design → interface specification (how subsystems talk).</p></li>
+<li><p>Component design → component specification.</p></li>
+<li><p>Data structure design → data structure specification.</p></li>
+<li><p>Algorithm design → algorithm specification.</p></li>
+</ol>
+<p><strong>Top-down design</strong> starts at the system level and works down level by level. In practice, large systems are never purely top-down: some branches are designed first and designers reuse earlier components.</p>
+</section>
+<section id="principles">
+<h2><span class="num">3</span> Principles of good software design</h2>
+<p>Goals: meet the requirements, speed up development, and improve usability, efficiency, reliability, maintainability and reusability.</p>
+<ol type="1">
+<li><p><strong>Divide and conquer.</strong> Smaller parts are easier to understand, can be built by different people, and can be replaced without changing the rest. A system divides into subsystems → packages → classes → methods (functions).</p></li>
+<li><p><strong>Increase cohesion.</strong> Keep related things together in one module and unrelated things out. Types include functional, layer, communicational, sequential, procedural, temporal and utility cohesion. Functional cohesion (a module does one job) is the strongest.</p></li>
+<li><p><strong>Reduce coupling.</strong> Coupling is how much one module depends on another. High coupling means a change in one place forces changes elsewhere. Types include content, common, control, stamp, data, routine-call and type-use coupling. Data coupling (passing only the values needed) is the loosest and best.</p></li>
+<li><p><strong>Keep abstraction high.</strong> Hide details so a reader can understand what a part does without knowing how.</p></li>
+<li><p><strong>Increase reusability.</strong> Generalise designs and add <em>hooks</em> (points where behaviour can be changed without editing the source code).</p></li>
+<li><p><strong>Reuse existing designs and code</strong> where possible ("don't reinvent the wheel").</p></li>
+<li><p><strong>Design for flexibility and anticipate obsolescence</strong>: avoid hard-coded values and platform-specific features.</p></li>
+<li><p><strong>Design for testability and design defensively</strong>: check inputs, never trust that callers pass valid data.</p></li>
+</ol>
+</section>
+<section id="cohesion">
+<h2><span class="num">4</span> Cohesion and coupling in code</h2>
+<p>The two most examined principles are easiest to see in code. Compare two ways to write a beam calculator:</p><table class="ftable"><tr><th>Poor design</th><th>Good design</th></tr><tr><td>One long <code>main()</code> reads inputs, computes stress, deflection and cost, and prints everything.</td><td>Separate functions: <code>readBeam()</code>, <code>bendingStress()</code>, <code>deflection()</code>, <code>printReport()</code>. Each does one job (functional cohesion).</td></tr><tr><td>Global variables <code>L</code>, <code>E</code>, <code>I</code> shared by every function: a change to one breaks others (common coupling).</td><td>Each function receives only the values it needs as parameters (data coupling): <code>deflection(P, L, E, I)</code>.</td></tr><tr><td>Numbers such as 200e9 typed inside formulas.</td><td>Named constants: <code>const double E_STEEL = 200e9;</code> (design for flexibility).</td></tr><tr><td>Assumes inputs are valid.</td><td>Checks that <code>L &gt; 0</code> before dividing (design defensively).</td></tr></table><p>Module 5 shows how functions (5.5) and classes (5.10) put these principles into practice.</p>
+</section>
+<section id="try">
+<h2>Try these yourself</h2>
+<p class="muted-note">Revision questions in the style of MEC1205 tests and exams.</p>
+<ol><li>Explain cohesion and coupling, and why good design aims for high cohesion and low coupling.</li><li>List the six phases of the design process and the document each produces.</li><li>Distinguish abstraction from refinement, with an engineering example.</li><li>Compare a client–server design with a monolithic design.</li></ol>
+</section>
+<section id="practice">
+<h2>Practice quiz</h2>
+<p class="muted-note">10 questions with instant feedback.</p>
+<div class="panel pq" id="quiz-root"></div>
+</section>
+
+
+<nav class="lesson-nav">
+<a class="btn ghost" href="/academy/computer-applications-in-engineering/module-1/computer-organisation/">← 1.1 Computer organisation and hardware</a>
+<a class="btn orange" href="/academy/computer-applications-in-engineering/module-2/numerical-modelling/">Next: 2.1 Mathematical and numerical modelling →</a>
+</nav>
+<p class="refline">Further reading: J. N. Arineitwe, MEC1205 lecture notes, Topic 1, Machine and Software Design (Lecture 2).</p>
+</article>
+</div></section>
+</main>
+<footer><div class="wrap footmain"><a class="brand brand-image" href="/" aria-label="Kinetra Engineering Solutions home"><img src="/logo.svg" alt="Kinetra Engineering Solutions — Engineering That Delivers"></a><p>Engineering That Delivers.</p><a class="ytlink" href="https://www.youtube.com/@SparkTechUg" target="_blank" rel="noopener">▶ SparkTechUg on YouTube</a><a href="#top" onclick="window.scrollTo(0,0);return false">Back to top ↑</a></div><div class="wrap footbottom"><span>© <span id="year"></span> Kinetra Engineering Solutions</span><span>Electrical • Mechanical • Energy • Water • Automation</span></div></footer>
+<a class="whatsapp-float" href="https://wa.me/256705115418?text=Hello%20Kinetra%20Engineering%20Solutions%2C%20I%20would%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noopener noreferrer" aria-label="Chat with Kinetra Engineering Solutions on WhatsApp"><span class="whatsapp-symbol" aria-hidden="true">✆</span><span>Chat on WhatsApp</span></a>
+<script>
+window.KINETRA_QUIZ = {
+"title": "Computer Applications in Engineering, 1.2 Machine and software design principles",
+"url": "https://kinetra-engineering-solutions.pages.dev/academy/computer-applications-in-engineering/module-1/software-design/",
+"questions": [
+{
+"type": "mcq",
+"q": "Good software design aims for:",
+"o": [
+"High coupling and high cohesion",
+"Low coupling and high cohesion",
+"High coupling and low cohesion",
+"Low coupling and low cohesion"
+],
+"a": [
+1
+],
+"e": "Modules should do one related job (high cohesion) and depend on each other as little as possible (low coupling)."
+},
+{
+"type": "mcq",
+"q": "Which type of cohesion is the strongest?",
+"o": [
+"Temporal",
+"Procedural",
+"Functional",
+"Utility"
+],
+"a": [
+2
+],
+"e": "Functional cohesion: the module performs exactly one job."
+},
+{
+"type": "mcq",
+"q": "Which type of coupling is the loosest (best)?",
+"o": [
+"Content coupling",
+"Common coupling",
+"Control coupling",
+"Data coupling"
+],
+"a": [
+3
+],
+"e": "Data coupling passes only the values needed, as parameters."
+},
+{
+"type": "mcq",
+"q": "Modelling the essential features of a system and ignoring irrelevant detail is called:",
+"o": [
+"Refinement",
+"Abstraction",
+"Refactoring",
+"Modularity"
+],
+"a": [
+1
+],
+"e": "Abstraction hides detail; refinement adds it step by step."
+},
+{
+"type": "mcq",
+"q": "Improving the internal structure of code without changing what it does is:",
+"o": [
+"Refactoring",
+"Debugging",
+"Abstraction",
+"Deployment"
+],
+"a": [
+0
+],
+"e": "Refactoring keeps behaviour the same but makes the code cleaner."
+},
+{
+"type": "mcq",
+"q": "Keeping design decisions that are likely to change inside one module is called:",
+"o": [
+"Information hiding",
+"Polymorphism",
+"Top-down design",
+"Coupling"
+],
+"a": [
+0
+],
+"e": "Information hiding stops a change from rippling through the whole program."
+},
+{
+"type": "mcq",
+"q": "Which phase of the design process comes first?",
+"o": [
+"Interface design",
+"Algorithm design",
+"Architectural design",
+"Component design"
+],
+"a": [
+2
+],
+"e": "Architectural design identifies the subsystems; the later phases work inside them."
+},
+{
+"type": "mcq",
+"q": "A design where everything runs on one machine, linked by function calls, is:",
+"o": [
+"Client–server",
+"Monolithic",
+"Distributed",
+"Layered"
+],
+"a": [
+1
+],
+"e": "Monolithic: one program, one machine. Client–server splits services between machines over a network."
+},
+{
+"type": "mcq",
+"q": "Adding 'hooks' so behaviour can be changed without editing source code supports:",
+"o": [
+"Reusability",
+"Coupling",
+"Obsolescence",
+"Testing only"
+],
+"a": [
+0
+],
+"e": "Hooks make a design easier to reuse in new situations."
+},
+{
+"type": "multi",
+"q": "Which are principles of good software design? Select all that apply.",
+"o": [
+"Divide and conquer",
+"Design defensively",
+"Avoid hard-coded values",
+"Increase coupling between modules"
+],
+"a": [
+0,
+1,
+2
+],
+"e": "Coupling should be reduced, not increased."
+}
+]
+};
+</script>
+<script src="/academy/quiz.js"></script>
+<script>
+document.querySelectorAll('.copybtn').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.target).innerText;
+if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)})}})});
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c9ba6150a204d418b6484aaf4686e9b"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>

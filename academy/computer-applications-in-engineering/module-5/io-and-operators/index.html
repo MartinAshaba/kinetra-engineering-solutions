@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Computer Applications in Engineering (MEC1205), Topic 5.2: Input, output, expressions and operators. Notes, tested C++ code, worked exam answers and a practice quiz.">
+<meta name="theme-color" content="#0b1f33">
+<meta property="og:title" content="Input, output, expressions and operators | Computer Applications in Engineering | Kinetra Academy">
+<meta property="og:description" content="Free C++ notes for engineers: input and output, formatting, operators and precedence, with tested code, an exam answer and a quiz.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kinetra-engineering-solutions.pages.dev/academy/computer-applications-in-engineering/module-5/io-and-operators/">
+<title>5.2 Input, output, expressions and operators | Computer Applications in Engineering | Kinetra Academy</title>
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/academy/academy.css"><link rel="stylesheet" href="/academy/vendor/katex/katex.min.css">
+<script src="/script.js" defer></script>
+</head>
+<body>
+<header class="header"><nav class="nav wrap">
+<a class="brand brand-image" href="/" aria-label="Kinetra Engineering Solutions home"><img src="/logo.svg" alt="Kinetra Engineering Solutions — Engineering That Delivers"></a>
+<button id="menuToggle" class="menu" aria-expanded="false" aria-label="Open navigation">☰</button>
+<div id="navLinks" class="links"><a href="/#home">Home</a><a href="/#about">About</a><a href="/#services">Services</a><a href="/#projects">Our Work</a><a class="active" href="/academy/">Academy</a><a class="navcta" href="/#contact">Request a Quote ↗</a></div>
+</nav></header>
+<main>
+<section class="page-hero"><div class="grid"></div><div class="wrap">
+<p class="crumbs"><a href="/academy/">Kinetra Academy</a> / <a href="/academy/computer-applications-in-engineering/">Computer Applications in Engineering</a> / Module 5</p>
+<p class="eyebrow">MEC1205 · MODULE 5 · TOPIC 5.2</p>
+<h1>Input, output, expressions <em>and operators.</em></h1>
+<p class="lead">cin and cout, formatted output with iomanip, the C++ operators and their precedence, integer division and the cmath library, with the past exam question on operators.</p>
+</div></section>
+<section class="academy-main"><div class="wrap lesson">
+<aside class="toc" aria-label="On this page">
+<p class="eyebrow dark">ON THIS PAGE</p>
+<ul>
+<li><a href="#outcomes">Learning outcomes</a></li>
+<li><a href="#io"><b>1</b> Input and output</a></li>
+<li><a href="#formatting"><b>2</b> Formatting</a></li>
+<li><a href="#operators"><b>3</b> Operators</a></li>
+<li><a href="#demo"><b>4</b> Operators in code</a></li>
+<li><a href="#examples">Exam question</a></li>
+<li><a href="#try">Try these</a></li>
+<li><a href="#practice">Practice quiz</a></li>
+</ul>
+</aside>
+<article class="notes">
+
+<section id="outcomes" class="card-note">
+<h2>Learning outcomes</h2>
+<p>By the end of this topic you should be able to:</p>
+<ul><li>read input with cin and print output with cout, formatted with &lt;iomanip&gt;;</li><li>use the arithmetic, relational, logical, assignment and increment operators;</li><li>apply operator precedence and avoid integer-division mistakes;</li><li>write engineering formulas with the &lt;cmath&gt; library.</li></ul>
+<p class="muted-note">Exam Q5 (May 2026) was set on this topic.</p></section>
+<section id="io">
+<h2><span class="num">1</span> Basic input and output</h2>
+<p>C++ treats I/O as <strong>streams</strong> of characters. cout (type ostream) sends data to the screen with the <strong>insertion operator</strong> &lt;&lt; ("put to"). cin (type istream) reads from the keyboard with the <strong>extraction operator</strong> &gt;&gt; ("get from"), skipping spaces and newlines.</p>
+<div class="codebox"><div class="codehead"><span>input and output</span><button type="button" class="copybtn" data-target="code3">Copy</button></div><pre class="code" id="code3"><code>int i, j; double x;
+cin &gt;&gt; i &gt;&gt; j &gt;&gt; x;                       // typed: 1 2 4.5
+cout &lt;&lt; i &lt;&lt; &#x27;,&#x27; &lt;&lt; j &lt;&lt; endl             // prints: 1,2
+     &lt;&lt; x &lt;&lt; &quot; cm&quot; &lt;&lt; endl;               // prints: 4.5 cm</code></pre></div>
+<ul>
+<li><p>endl and '\n' both start a new line; endl also flushes the output buffer.</p></li>
+<li><p>To read a whole line including spaces: getline(cin, name);.</p></li>
+<li><p><strong>Escape sequences</strong>: \n newline, \t tab, \\ backslash, \" double quote, \' single quote, \a beep.</p></li>
+</ul>
+<p><strong>Formatting output</strong> (needs #include &lt;iomanip&gt;):</p>
+<div class="codebox"><div class="codehead"><span>formatting with iomanip</span><button type="button" class="copybtn" data-target="code4">Copy</button></div><pre class="code" id="code4"><code>cout &lt;&lt; fixed &lt;&lt; setprecision(3) &lt;&lt; 3.14159265;   // 3.142
+cout &lt;&lt; setw(10) &lt;&lt; 25 &lt;&lt; endl;                  // right-justified in 10 columns
+cout &lt;&lt; scientific &lt;&lt; 0.000123 &lt;&lt; endl;          // 1.230e-04</code></pre></div>
+</section>
+<section id="formatting">
+<h2><span class="num">2</span> Formatting numbers for engineering output</h2>
+<p><code>fixed</code> and <code>setprecision(n)</code> fix the number of decimal places; <code>setw(n)</code> sets the column width so tables line up.</p><div class="codebox"><div class="codehead"><span>formatting.cpp</span><button type="button" class="copybtn" data-target="code1">Copy</button></div><pre class="code" id="code1"><code>// Formatting numbers with &lt;iomanip&gt;
+#include &lt;iostream&gt;
+#include &lt;iomanip&gt;
+using namespace std;
+
+int main()
+{
+    double stress = 145.6789, strain = 0.000123;
+    cout &lt;&lt; fixed &lt;&lt; setprecision(2) &lt;&lt; &quot;Stress = &quot; &lt;&lt; stress &lt;&lt; &quot; MPa\n&quot;;
+    cout &lt;&lt; scientific &lt;&lt; setprecision(3) &lt;&lt; &quot;Strain = &quot; &lt;&lt; strain &lt;&lt; &quot;\n&quot;;
+    cout &lt;&lt; fixed &lt;&lt; setprecision(1);
+    cout &lt;&lt; setw(8) &lt;&lt; &quot;Load&quot; &lt;&lt; setw(10) &lt;&lt; &quot;Stress&quot; &lt;&lt; endl;
+    for (int P = 10; P &lt;= 30; P += 10)
+        cout &lt;&lt; setw(8) &lt;&lt; P &lt;&lt; setw(10) &lt;&lt; P * 4.5 &lt;&lt; endl;
+    cout &lt;&lt; &quot;Tab\tseparated\tvalues\n&quot;;
+    cout &lt;&lt; &quot;A quote: \&quot;MEC1205\&quot;\n&quot;;
+    return 0;
+}</code></pre></div><div class="codeout"><span>Output</span><pre><code>Stress = 145.68 MPa
+Strain = 1.230e-04
+    Load    Stress
+      10      45.0
+      20      90.0
+      30     135.0
+Tab	separated	values
+A quote: &quot;MEC1205&quot;</code></pre></div>
+</section>
+<section id="operators">
+<h2><span class="num">3</span> Expressions and operators</h2>
+<p>An <strong>expression</strong> is a combination of variables, constants, operators and function calls that produces a value: count, a + b, sqrt(b*b - 4*a*c).</p>
+<p><strong>Assignment</strong> variable = expression; evaluates the right side first, then stores the result in the variable on the left. Only a variable can be on the left.</p>
+<table class="ftable">
+
+<thead>
+<tr class="header">
+<th>Group</th>
+<th>Operators</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Arithmetic</td>
+<td>+ - * / %</td>
+<td>% (remainder) works on integers only: 17 % 5 = 2</td>
+</tr>
+<tr class="even">
+<td>Increment / decrement</td>
+<td>++ --</td>
+<td>++a adds 1 <em>before</em> use; a++ adds 1 <em>after</em> use</td>
+</tr>
+<tr class="odd">
+<td>Compound assignment</td>
+<td>+= -= *= /= %=</td>
+<td>x += 5; means x = x + 5;</td>
+</tr>
+<tr class="even">
+<td>Relational</td>
+<td>&lt; &lt;= &gt; &gt;= == !=</td>
+<td>Give true (1) or false (0)</td>
+</tr>
+<tr class="odd">
+<td>Logical</td>
+<td>! &amp;&amp; ||</td>
+<td>NOT, AND, OR</td>
+</tr>
+<tr class="even">
+<td>Conditional</td>
+<td>? :</td>
+<td>max = (a &gt; b) ? a : b;</td>
+</tr>
+<tr class="odd">
+<td>Bitwise</td>
+<td>&amp; | ^ ~ &lt;&lt; &gt;&gt;</td>
+<td>Act on individual bits: 8 &gt;&gt; 1 = 4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Integer division truncates.</strong> 7 / 2 gives 3, but 7.0 / 2 gives 3.5. A common bug: double avg = sum / n; with both int gives a truncated answer. Fix it with a <strong>cast</strong>: double avg = static_cast&lt;double&gt;(sum) / n;.</p>
+<p><strong>Pre vs post increment</strong></p>
+<div class="codebox"><div class="codehead"><span>pre- and post-increment</span><button type="button" class="copybtn" data-target="code5">Copy</button></div><pre class="code" id="code5"><code>int a = 5, b;
+b = ++a;   // a becomes 6, then b = 6
+b = a++;   // b = 6, then a becomes 7</code></pre></div>
+<p><strong>Precedence (highest first)</strong>: () → ! ++ -- (unary) → * / % → + - → &lt; &lt;= &gt; &gt;= → == != → &amp;&amp; → || → ?: → = += -=. Use brackets when in doubt. Example: 10 &gt; 8 + 1 means 10 &gt; (8 + 1), which is true.</p>
+<p><strong>Common pitfalls</strong></p>
+<ul>
+<li><p>= assigns; == compares. if (x = 5) is always true.</p></li>
+<li><p>You cannot chain inequalities: write (x &gt; 4) &amp;&amp; (x &lt; 6), not 4 &lt; x &lt; 6.</p></li>
+<li><p>Any non-zero value counts as true; zero counts as false.</p></li>
+</ul>
+<p><strong>Maths library</strong> (#include &lt;cmath&gt;): sqrt(x), pow(x, y), fabs(x), exp(x), log(x) (natural log), log10(x), sin(x), cos(x), tan(x) (angles in <strong>radians</strong>), atan2(y, x), ceil(x), floor(x).</p>
+<p><strong>Worked example – roots of a quadratic equation</strong></p>
+<div class="codebox"><div class="codehead"><span>quadratic.cpp</span><button type="button" class="copybtn" data-target="code6">Copy</button></div><pre class="code" id="code6"><code>#include &lt;iostream&gt;
+#include &lt;cmath&gt;
+using namespace std;
+
+int main()
+{
+    double a, b, c;
+    cout &lt;&lt; &quot;Enter a, b, c: &quot;;
+    cin &gt;&gt; a &gt;&gt; b &gt;&gt; c;
+
+    double d = b * b - 4.0 * a * c;          // discriminant
+    if (a == 0)
+        cout &lt;&lt; &quot;Not a quadratic.\n&quot;;
+    else if (d &gt;= 0) {
+        double x1 = (-b + sqrt(d)) / (2.0 * a);
+        double x2 = (-b - sqrt(d)) / (2.0 * a);
+        cout &lt;&lt; &quot;x1 = &quot; &lt;&lt; x1 &lt;&lt; &quot;, x2 = &quot; &lt;&lt; x2 &lt;&lt; endl;
+    } else {
+        double re = -b / (2.0 * a), im = sqrt(-d) / (2.0 * a);
+        cout &lt;&lt; &quot;x = &quot; &lt;&lt; re &lt;&lt; &quot; +/- &quot; &lt;&lt; im &lt;&lt; &quot;i\n&quot;;
+    }
+    return 0;
+}</code></pre></div><div class="codeout"><span>Sample run (what you type is shown after each prompt)</span><pre><code>Enter a, b, c: 1 -3 2
+x1 = 2, x2 = 1</code></pre></div>
+<p>Check: a = 1, b = −3, c = 2 gives d = 9 − 8 = 1, so x1 = (3 + 1)/2 = 2 and x2 = (3 − 1)/2 = 1.</p>
+</section>
+<section id="demo">
+<h2><span class="num">4</span> Operators in one program</h2>
+<p>Watch for integer division (<code>7/2</code> is 3), the modulus operator, and the difference between <code>++i</code> and <code>i++</code>:</p><div class="codebox"><div class="codehead"><span>operators.cpp</span><button type="button" class="copybtn" data-target="code2">Copy</button></div><pre class="code" id="code2"><code>// The main groups of C++ operators, with their results
+#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+    int a = 17, b = 5;
+    cout &lt;&lt; &quot;a + b = &quot; &lt;&lt; a + b &lt;&lt; &quot;,  a / b = &quot; &lt;&lt; a / b
+         &lt;&lt; &quot;,  a % b = &quot; &lt;&lt; a % b &lt;&lt; endl;              // arithmetic
+    cout &lt;&lt; &quot;(double)a / b = &quot; &lt;&lt; static_cast&lt;double&gt;(a) / b &lt;&lt; endl;
+    cout &lt;&lt; &quot;a &gt; b gives &quot; &lt;&lt; (a &gt; b) &lt;&lt; endl;            // relational: 1 = true
+    cout &lt;&lt; &quot;(a &gt; 10) &amp;&amp; (b &gt; 10) gives &quot;
+         &lt;&lt; ((a &gt; 10) &amp;&amp; (b &gt; 10)) &lt;&lt; endl;               // logical: 0 = false
+    a += 3;                                              // compound assignment
+    cout &lt;&lt; &quot;after a += 3, a = &quot; &lt;&lt; a &lt;&lt; endl;
+    int x = 5, y;
+    y = ++x;                                             // pre-increment
+    cout &lt;&lt; &quot;y = ++x gives y = &quot; &lt;&lt; y &lt;&lt; &quot;, x = &quot; &lt;&lt; x &lt;&lt; endl;
+    y = x++;                                             // post-increment
+    cout &lt;&lt; &quot;y = x++ gives y = &quot; &lt;&lt; y &lt;&lt; &quot;, x = &quot; &lt;&lt; x &lt;&lt; endl;
+    int big = (a &gt; b) ? a : b;                           // conditional operator
+    cout &lt;&lt; &quot;larger of a and b = &quot; &lt;&lt; big &lt;&lt; endl;
+    cout &lt;&lt; &quot;2 + 3 * 4 = &quot; &lt;&lt; 2 + 3 * 4 &lt;&lt; &quot;,  (2 + 3) * 4 = &quot; &lt;&lt; (2 + 3) * 4 &lt;&lt; endl;
+    return 0;
+}</code></pre></div><div class="codeout"><span>Output</span><pre><code>a + b = 22,  a / b = 3,  a % b = 2
+(double)a / b = 3.4
+a &gt; b gives 1
+(a &gt; 10) &amp;&amp; (b &gt; 10) gives 0
+after a += 3, a = 20
+y = ++x gives y = 6, x = 6
+y = x++ gives y = 6, x = 7
+larger of a and b = 20
+2 + 3 * 4 = 14,  (2 + 3) * 4 = 20</code></pre></div>
+</section>
+<section id="examples">
+<h2>Exam question with model answer</h2>
+<p class="muted-note">From the MEC1205 theory paper, 25 May 2026.</p>
+<div class="example">
+<h3>Exam Q5 · Operators and the if statement (20 marks) <span class="src">Theory paper 2025/26</span></h3>
+<p>Explain the categories of C++ operators with examples, and the use of the if statement, with code.</p>
+<details><summary>Show answer</summary><div class="sol">
+<p><strong>(a) Define an operator in C++. (2 marks)</strong> An operator is a symbol that tells the compiler to perform a specific mathematical, relational, logical or other operation on one or more operands (variables or values) and produce a result. In sum = a + b;, both = and + are operators.</p>
+<p><strong>(b) Four types of operators, with examples (12 marks)</strong></p>
+<table class="ftable">
+
+<thead>
+<tr class="header">
+<th>Type</th>
+<th>Operators</th>
+<th>Example</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Arithmetic</td>
+<td>+ - * / %</td>
+<td>17 / 5 and 17 % 5</td>
+<td>3 (integer division) and 2 (remainder)</td>
+</tr>
+<tr class="even">
+<td>Relational (comparison)</td>
+<td>== != &lt; &gt; &lt;= &gt;=</td>
+<td>stress &gt; 250</td>
+<td>true or false</td>
+</tr>
+<tr class="odd">
+<td>Logical</td>
+<td>&amp;&amp; || !</td>
+<td>(T &gt; 20) &amp;&amp; (T &lt; 80)</td>
+<td>true only if both conditions are true</td>
+</tr>
+<tr class="even">
+<td>Assignment</td>
+<td>= += -= *= /= %=</td>
+<td>total += x;</td>
+<td>Same as total = total + x;</td>
+</tr>
+<tr class="odd">
+<td>Increment / decrement</td>
+<td>++ --</td>
+<td>count++;</td>
+<td>Adds 1 to count</td>
+</tr>
+</tbody>
+</table>
+<p>A complete answer explains what each type does and gives working examples, as in this program:</p>
+<div class="codebox"><div class="codehead"><span>operators</span><button type="button" class="copybtn" data-target="code7">Copy</button></div><pre class="code" id="code7"><code>int a = 17, b = 5;
+cout &lt;&lt; a + b &lt;&lt; &quot; &quot; &lt;&lt; a % b &lt;&lt; endl;      // arithmetic: 22 2
+cout &lt;&lt; (a &gt; b) &lt;&lt; endl;                     // relational: 1 (true)
+cout &lt;&lt; ((a &gt; 10) &amp;&amp; (b &gt; 10)) &lt;&lt; endl;      // logical: 0 (false)
+a += 3;                                      // assignment: a is now 20
+a++;                                         // increment: a is now 21</code></pre></div>
+<p><strong>(c) What is an if statement, and what is its purpose in the production-monitoring program? (6 marks)</strong> An if statement is a <strong>selection (decision) control structure</strong>. It tests a Boolean condition and runs a statement or block only when the condition is true; with else, it runs a different block when the condition is false.</p>
+<p>In the production-monitoring program, its purpose is to <strong>compare each machine's output with the production target and act on the result</strong>: flag machines below target and confirm those that met it, so the program takes the right action for each record. Combined with a loop that reads each record, it processes every production record entered by the operator.</p>
+<div class="codebox"><div class="codehead"><span>production check</span><button type="button" class="copybtn" data-target="code8">Copy</button></div><pre class="code" id="code8"><code>if (output &gt;= target)
+    cout &lt;&lt; &quot;Machine &quot; &lt;&lt; id &lt;&lt; &quot;: target met\n&quot;;
+else
+    cout &lt;&lt; &quot;Machine &quot; &lt;&lt; id &lt;&lt; &quot;: BELOW target by &quot; &lt;&lt; target - output &lt;&lt; &quot; units\n&quot;;</code></pre></div>
+
+</div></details>
+</div>
+</section>
+<section id="try">
+<h2>Try these yourself</h2>
+<p class="muted-note">Revision questions in the style of MEC1205 tests and exams.</p>
+<ol><li>Evaluate by hand: <code>10 / 4</code>, <code>10.0 / 4</code>, <code>10 % 4</code>, <code>2 + 3 * 4</code>, <code>(2 + 3) * 4</code>.</li><li>Write a program that reads the diameter of a pipe (m) and flow velocity (m/s) and prints the flow rate Q = πd²v/4 to 4 decimal places.</li><li>Rewrite <code>x = x + 5;</code>, <code>y = y * 2;</code> and <code>n = n + 1;</code> with compound and increment operators.</li></ol>
+</section>
+<section id="practice">
+<h2>Practice quiz</h2>
+<p class="muted-note">10 questions with instant feedback. Several questions are from the MEC1205 online quiz of 12 April 2024.</p>
+<div class="panel pq" id="quiz-root"></div>
+</section>
+
+
+<nav class="lesson-nav">
+<a class="btn ghost" href="/academy/computer-applications-in-engineering/module-5/first-program/">← 5.1 First program: structure, identifiers and data types</a>
+<a class="btn orange" href="/academy/computer-applications-in-engineering/module-5/decisions/">Next: 5.3 Decisions: if, if–else and switch →</a>
+</nav>
+<p class="refline">Further reading: J. N. Arineitwe, MEC1205 lecture notes, Topic 5, Programming in C++ (Lecture 6).</p>
+</article>
+</div></section>
+</main>
+<footer><div class="wrap footmain"><a class="brand brand-image" href="/" aria-label="Kinetra Engineering Solutions home"><img src="/logo.svg" alt="Kinetra Engineering Solutions — Engineering That Delivers"></a><p>Engineering That Delivers.</p><a class="ytlink" href="https://www.youtube.com/@SparkTechUg" target="_blank" rel="noopener">▶ SparkTechUg on YouTube</a><a href="#top" onclick="window.scrollTo(0,0);return false">Back to top ↑</a></div><div class="wrap footbottom"><span>© <span id="year"></span> Kinetra Engineering Solutions</span><span>Electrical • Mechanical • Energy • Water • Automation</span></div></footer>
+<a class="whatsapp-float" href="https://wa.me/256705115418?text=Hello%20Kinetra%20Engineering%20Solutions%2C%20I%20would%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noopener noreferrer" aria-label="Chat with Kinetra Engineering Solutions on WhatsApp"><span class="whatsapp-symbol" aria-hidden="true">✆</span><span>Chat on WhatsApp</span></a>
+<script>
+window.KINETRA_QUIZ = {
+"title": "Computer Applications in Engineering, 5.2 Input, output, expressions and operators",
+"url": "https://kinetra-engineering-solutions.pages.dev/academy/computer-applications-in-engineering/module-5/io-and-operators/",
+"questions": [
+{
+"type": "num",
+"q": "What is the value of 7 / 2 in C++ when both are int?",
+"a": 3,
+"unit": "",
+"e": "Integer division throws away the fraction."
+},
+{
+"type": "num",
+"q": "What is 17 % 5?",
+"a": 2,
+"unit": "",
+"e": "17 = 3×5 + 2, so the remainder is 2."
+},
+{
+"type": "num",
+"q": "What is 2 + 3 * 4?",
+"a": 14,
+"unit": "",
+"e": "* is done before +: 2 + 12 = 14."
+},
+{
+"type": "mcq",
+"q": "Which operator tests equality?",
+"o": [
+"=",
+"==",
+"!=",
+"=>"
+],
+"a": [
+1
+],
+"e": "= assigns; == compares. Writing if (x = 5) is a classic logic error."
+},
+{
+"type": "mcq",
+"q": "If i = 5, what does cout << i++; print?",
+"o": [
+"5",
+"6",
+"4",
+"Error"
+],
+"a": [
+0
+],
+"e": "Post-increment uses the old value, then adds 1; ++i would print 6."
+},
+{
+"type": "mcq",
+"q": "Which header is needed for setprecision and setw?",
+"o": [
+"<cmath>",
+"<iomanip>",
+"<string>",
+"<fstream>"
+],
+"a": [
+1
+],
+"e": "<iomanip> holds the I/O manipulators."
+},
+{
+"type": "mcq",
+"q": "(x > 0 && x < 10) is true when:",
+"o": [
+"x is between 0 and 10 (exclusive)",
+"x is 0 or 10",
+"x is negative",
+"always"
+],
+"a": [
+0
+],
+"e": "&& needs both conditions to be true."
+},
+{
+"type": "mcq",
+"q": "Which function gives the square root?",
+"o": [
+"sqr(x)",
+"sqrt(x)",
+"root(x)",
+"pow(x)"
+],
+"a": [
+1
+],
+"e": "sqrt is in <cmath>; pow(x, 2) gives x²."
+},
+{
+"type": "mcq",
+"q": "The output of cout << \"Sum: \" << 4 + 5; is:",
+"o": [
+"Sum: 45",
+"Sum: 9",
+"Sum: 4 + 5",
+"Error"
+],
+"a": [
+1
+],
+"e": "The expression is evaluated before it is printed."
+},
+{
+"type": "num",
+"q": "x is 10. After x += 5; x *= 2; what is x?",
+"a": 30,
+"unit": "",
+"e": "(10 + 5) × 2 = 30."
+}
+]
+};
+</script>
+<script src="/academy/quiz.js"></script>
+<script>
+document.querySelectorAll('.copybtn').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.target).innerText;
+if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)})}})});
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c9ba6150a204d418b6484aaf4686e9b"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>

@@ -209,3 +209,4 @@ td code,p code,li code{font:0.92em ui-monospace,Consolas,monospace;background:#e
 .ytlink{color:#d62828;font-weight:600;text-decoration:none;margin-right:16px}
 .ytlink:hover{text-decoration:underline}
 @media(max-width:700px){.btn.yt{margin:10px 0 0 0}}
+.katex-display{overflow-x:auto;overflow-y:hidden;max-width:100%;padding:2px 0}

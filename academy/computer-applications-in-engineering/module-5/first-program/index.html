@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Computer Applications in Engineering (MEC1205), Topic 5.1: First program: structure, identifiers and data types. Notes, tested C++ code, worked exam answers and a practice quiz.">
+<meta name="theme-color" content="#0b1f33">
+<meta property="og:title" content="First program: structure, identifiers and data types | Computer Applications in Engineering | Kinetra Academy">
+<meta property="og:description" content="Free C++ notes for engineers: program structure, identifiers, keywords, data types and variables, with tested code and a practice quiz.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kinetra-engineering-solutions.pages.dev/academy/computer-applications-in-engineering/module-5/first-program/">
+<title>5.1 First program: structure, identifiers and data types | Computer Applications in Engineering | Kinetra Academy</title>
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/academy/academy.css"><link rel="stylesheet" href="/academy/vendor/katex/katex.min.css">
+<script src="/script.js" defer></script>
+</head>
+<body>
+<header class="header"><nav class="nav wrap">
+<a class="brand brand-image" href="/" aria-label="Kinetra Engineering Solutions home"><img src="/logo.svg" alt="Kinetra Engineering Solutions — Engineering That Delivers"></a>
+<button id="menuToggle" class="menu" aria-expanded="false" aria-label="Open navigation">☰</button>
+<div id="navLinks" class="links"><a href="/#home">Home</a><a href="/#about">About</a><a href="/#services">Services</a><a href="/#projects">Our Work</a><a class="active" href="/academy/">Academy</a><a class="navcta" href="/#contact">Request a Quote ↗</a></div>
+</nav></header>
+<main>
+<section class="page-hero"><div class="grid"></div><div class="wrap">
+<p class="crumbs"><a href="/academy/">Kinetra Academy</a> / <a href="/academy/computer-applications-in-engineering/">Computer Applications in Engineering</a> / Module 5</p>
+<p class="eyebrow">MEC1205 · MODULE 5 · TOPIC 5.1</p>
+<h1>First program: structure, identifiers <em>and data types.</em></h1>
+<p class="lead">The structure of a C++ program, identifiers and keywords, constants, data types and variables, with tested programs and their output.</p>
+</div></section>
+<section class="academy-main"><div class="wrap lesson">
+<aside class="toc" aria-label="On this page">
+<p class="eyebrow dark">ON THIS PAGE</p>
+<ul>
+<li><a href="#outcomes">Learning outcomes</a></li>
+<li><a href="#structure"><b>1</b> Program structure</a></li>
+<li><a href="#identifiers"><b>2</b> Identifiers</a></li>
+<li><a href="#types"><b>3</b> Data types</a></li>
+<li><a href="#sizes"><b>4</b> Type sizes</a></li>
+<li><a href="#try">Try these</a></li>
+<li><a href="#practice">Practice quiz</a></li>
+</ul>
+</aside>
+<article class="notes">
+
+<section id="outcomes" class="card-note">
+<h2>Learning outcomes</h2>
+<p>By the end of this topic you should be able to:</p>
+<ul><li>explain the structure of a C++ program, line by line;</li><li>write valid identifiers and recognise keywords;</li><li>choose a data type for a quantity and declare and initialise variables and constants;</li><li>compile and run a first program.</li></ul>
+<p class="muted-note">Module 5 is the largest part of the course (Lectures 6–11). This topic is the starting point for every program you write.</p></section>
+<section id="structure">
+<h2><span class="num">1</span> Programs, compilers and program structure</h2>
+<p><strong>History.</strong> C++ grew out of C (Dennis Ritchie, Bell Labs, 1972), which grew out of BCPL and B. Bjarne Stroustrup added classes in 1979–83 ("C with Classes"). C++ programs are made of <strong>functions</strong> and <strong>classes</strong>, and the <strong>C++ Standard Library</strong> supplies many ready-made ones.</p>
+<p><strong>Structure of a C++ program</strong></p>
+<div class="codebox"><div class="codehead"><span>weight.cpp</span><button type="button" class="copybtn" data-target="code2">Copy</button></div><pre class="code" id="code2"><code>// Program: weight conversion (lb to kg)       &lt;- comment
+#include &lt;iostream&gt;                            // pre-processor directive
+using namespace std;                           // use names from std
+
+int main()                                     // execution starts here
+{
+    float w_lb, w_kg;                          // declaration
+    cout &lt;&lt; &quot;Enter weight (lb): &quot;;            // output (prompt)
+    cin &gt;&gt; w_lb;                               // input
+    w_kg = w_lb * 0.454;                       // assignment / calculation
+    cout &lt;&lt; &quot;Weight is &quot; &lt;&lt; w_kg &lt;&lt; &quot; kg\n&quot;;   // output result
+    return 0;                                  // 0 = ended successfully
+}</code></pre></div><div class="codeout"><span>Sample run (what you type is shown after each prompt)</span><pre><code>Enter weight (lb): 150
+Weight is 68.1 kg</code></pre></div>
+<table class="ftable">
+
+<thead>
+<tr class="header">
+<th>Part</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>// and /* */</td>
+<td>Comments; ignored by the compiler</td>
+</tr>
+<tr class="even">
+<td>#include &lt;iostream&gt;</td>
+<td>Pre-processor copies in the header that defines cin and cout</td>
+</tr>
+<tr class="odd">
+<td>using namespace std;</td>
+<td>Lets you write cout instead of std::cout. A namespace is a named group of identifiers that stops name clashes</td>
+</tr>
+<tr class="even">
+<td>int main()</td>
+<td>The one function every program must have; it returns an integer to the operating system</td>
+</tr>
+<tr class="odd">
+<td>{ }</td>
+<td>Start and end of a block (function body)</td>
+</tr>
+<tr class="even">
+<td>;</td>
+<td>Ends every statement; the compiler ignores spaces and line breaks</td>
+</tr>
+<tr class="odd">
+<td>return 0;</td>
+<td>Ends main and reports success</td>
+</tr>
+</tbody>
+</table>
+<p>C++ is <strong>case-sensitive</strong>: Main, MAIN and main are different names.</p>
+</section>
+<section id="identifiers">
+<h2><span class="num">2</span> Identifiers, keywords and constants</h2>
+<p>An <strong>identifier</strong> names a variable, constant, function or type. Rules: start with a letter or underscore; then letters, digits or underscores only; no spaces or symbols; not a keyword.</p>
+<table class="ftable">
+
+<thead>
+<tr class="header">
+<th>Valid</th>
+<th>Invalid</th>
+<th>Why invalid</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>age_of_dog</td>
+<td>age#</td>
+<td># not allowed</td>
+</tr>
+<tr class="even">
+<td>_taxRateY2K</td>
+<td>2000TaxRate</td>
+<td>Starts with a digit</td>
+</tr>
+<tr class="odd">
+<td>flowRate</td>
+<td>Age-Of-Dog</td>
+<td>- is the minus operator</td>
+</tr>
+<tr class="even">
+<td>beam2</td>
+<td>int</td>
+<td>Keyword</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Keywords</strong> are reserved words such as int, double, char, bool, if, else, switch, case, for, while, do, break, continue, return, const, class, struct, public, private, protected, new, delete, try, catch, throw, true, false, void, namespace, using, virtual, template.</p>
+<p><strong>Constants</strong>: const double PI = 3.14159265; A const must be initialised and cannot be changed later. The older C form #define PI 3.14159 also works but has no type checking.</p>
+</section>
+<section id="types">
+<h2><span class="num">3</span> Data types and variables</h2>
+<table class="ftable">
+
+<thead>
+<tr class="header">
+<th>Type</th>
+<th>Typical size</th>
+<th>Range / precision</th>
+<th>Example literal</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>bool</td>
+<td>1 byte</td>
+<td>true or false</td>
+<td>true</td>
+</tr>
+<tr class="even">
+<td>char</td>
+<td>1 byte</td>
+<td>−128 to 127 (one ASCII character)</td>
+<td>'A', '7', '\n'</td>
+</tr>
+<tr class="odd">
+<td>short</td>
+<td>2 bytes</td>
+<td>−32 768 to 32 767</td>
+<td>120</td>
+</tr>
+<tr class="even">
+<td>int</td>
+<td>4 bytes</td>
+<td>about ±2.1 × 10⁹</td>
+<td>4578, -4578</td>
+</tr>
+<tr class="odd">
+<td>long long</td>
+<td>8 bytes</td>
+<td>about ±9.2 × 10¹⁸</td>
+<td>9000000000LL</td>
+</tr>
+<tr class="even">
+<td>float</td>
+<td>4 bytes</td>
+<td>about 7 significant digits</td>
+<td>95.274f</td>
+</tr>
+<tr class="odd">
+<td>double</td>
+<td>8 bytes</td>
+<td>about 15 significant digits</td>
+<td>2.1e11 (= 2.1 × 10¹¹)</td>
+</tr>
+<tr class="even">
+<td>long double</td>
+<td>10–16 bytes</td>
+<td>18+ digits</td>
+<td>3.0L</td>
+</tr>
+</tbody>
+</table>
+<p>Modifiers signed, unsigned, short and long change the range; unsigned int holds 0 to about 4.29 × 10⁹. Sizes depend on the compiler; check with sizeof(int). Use <strong>double</strong> for engineering calculations.</p>
+<p>C++ also has <strong>structured types</strong> (arrays, struct, class, union), <strong>address types</strong> (pointers, references), <strong>enum</strong> (named integer constants) and the library type <strong>string</strong>.</p>
+<p>A <strong>variable</strong> is a named memory location whose value can change. Declare it before use; you may initialise it at the same time:</p>
+<div class="codebox"><div class="codehead"><span>declarations</span><button type="button" class="copybtn" data-target="code3">Copy</button></div><pre class="code" id="code3"><code>int count = 0, age;          // age holds garbage until assigned
+double E = 200e9;            // Young&#x27;s modulus of steel, Pa
+char grade = &#x27;A&#x27;;
+string units = &quot; cm&quot;;        // needs #include &lt;string&gt;
+bool hasFever = false;</code></pre></div>
+</section>
+<section id="sizes">
+<h2><span class="num">4</span> How big is each type?</h2>
+<p>The <code>sizeof</code> operator gives the number of bytes a type uses. This program prints the sizes and ranges on a typical 64-bit compiler (g++ or Code::Blocks):</p><div class="codebox"><div class="codehead"><span>sizes.cpp</span><button type="button" class="copybtn" data-target="code1">Copy</button></div><pre class="code" id="code1"><code>// Sizes and ranges of the basic data types on this compiler
+#include &lt;iostream&gt;
+#include &lt;climits&gt;
+#include &lt;cfloat&gt;
+using namespace std;
+
+int main()
+{
+    cout &lt;&lt; &quot;bool        &quot; &lt;&lt; sizeof(bool)        &lt;&lt; &quot; byte\n&quot;;
+    cout &lt;&lt; &quot;char        &quot; &lt;&lt; sizeof(char)        &lt;&lt; &quot; byte\n&quot;;
+    cout &lt;&lt; &quot;short       &quot; &lt;&lt; sizeof(short)       &lt;&lt; &quot; bytes\n&quot;;
+    cout &lt;&lt; &quot;int         &quot; &lt;&lt; sizeof(int)         &lt;&lt; &quot; bytes, max &quot; &lt;&lt; INT_MAX &lt;&lt; &quot;\n&quot;;
+    cout &lt;&lt; &quot;long long   &quot; &lt;&lt; sizeof(long long)   &lt;&lt; &quot; bytes, max &quot; &lt;&lt; LLONG_MAX &lt;&lt; &quot;\n&quot;;
+    cout &lt;&lt; &quot;float       &quot; &lt;&lt; sizeof(float)       &lt;&lt; &quot; bytes, &quot; &lt;&lt; FLT_DIG &lt;&lt; &quot; significant digits\n&quot;;
+    cout &lt;&lt; &quot;double      &quot; &lt;&lt; sizeof(double)      &lt;&lt; &quot; bytes, &quot; &lt;&lt; DBL_DIG &lt;&lt; &quot; significant digits\n&quot;;
+
+    const double E = 200e9;          // Young&#x27;s modulus of steel (Pa)
+    char grade = &#x27;A&#x27;;
+    cout &lt;&lt; &quot;E = &quot; &lt;&lt; E &lt;&lt; &quot; Pa, grade = &quot; &lt;&lt; grade
+         &lt;&lt; &quot; (ASCII code &quot; &lt;&lt; static_cast&lt;int&gt;(grade) &lt;&lt; &quot;)\n&quot;;
+    return 0;
+}</code></pre></div><div class="codeout"><span>Output</span><pre><code>bool        1 byte
+char        1 byte
+short       2 bytes
+int         4 bytes, max 2147483647
+long long   8 bytes, max 9223372036854775807
+float       4 bytes, 6 significant digits
+double      8 bytes, 15 significant digits
+E = 2e+11 Pa, grade = A (ASCII code 65)</code></pre></div><p>Use <code>int</code> for counts, <code>double</code> for measured quantities, <code>char</code> for single characters, <code>bool</code> for true/false and <code>string</code> for text.</p>
+</section>
+<section id="try">
+<h2>Try these yourself</h2>
+<p class="muted-note">Revision questions in the style of MEC1205 tests and exams.</p>
+<ol><li>Which of these identifiers are valid: <code>2ndValue</code>, <code>flow_rate</code>, <code>float</code>, <code>_temp</code>, <code>pipe diameter</code>? Give a reason for each.</li><li>Write declarations, with suitable types and initial values, for: the number of bolts in a joint, the yield stress of steel, a grade letter, and whether a pump is running.</li><li>Write a program that reads a length in inches and prints it in millimetres (1 in = 25.4 mm).</li></ol>
+</section>
+<section id="practice">
+<h2>Practice quiz</h2>
+<p class="muted-note">10 questions with instant feedback. Several questions are from the MEC1205 online quiz of 12 April 2024.</p>
+<div class="panel pq" id="quiz-root"></div>
+</section>
+
+
+<nav class="lesson-nav">
+<a class="btn ghost" href="/academy/computer-applications-in-engineering/module-4/program-documentation/">← 4.1 Program documentation</a>
+<a class="btn orange" href="/academy/computer-applications-in-engineering/module-5/io-and-operators/">Next: 5.2 Input, output, expressions and operators →</a>
+</nav>
+<p class="refline">Further reading: J. N. Arineitwe, MEC1205 lecture notes, Topic 5, Programming in C++ (Lecture 6).</p>
+</article>
+</div></section>
+</main>
+<footer><div class="wrap footmain"><a class="brand brand-image" href="/" aria-label="Kinetra Engineering Solutions home"><img src="/logo.svg" alt="Kinetra Engineering Solutions — Engineering That Delivers"></a><p>Engineering That Delivers.</p><a class="ytlink" href="https://www.youtube.com/@SparkTechUg" target="_blank" rel="noopener">▶ SparkTechUg on YouTube</a><a href="#top" onclick="window.scrollTo(0,0);return false">Back to top ↑</a></div><div class="wrap footbottom"><span>© <span id="year"></span> Kinetra Engineering Solutions</span><span>Electrical • Mechanical • Energy • Water • Automation</span></div></footer>
+<a class="whatsapp-float" href="https://wa.me/256705115418?text=Hello%20Kinetra%20Engineering%20Solutions%2C%20I%20would%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noopener noreferrer" aria-label="Chat with Kinetra Engineering Solutions on WhatsApp"><span class="whatsapp-symbol" aria-hidden="true">✆</span><span>Chat on WhatsApp</span></a>
+<script>
+window.KINETRA_QUIZ = {
+"title": "Computer Applications in Engineering, 5.1 First program: structure, identifiers and data types",
+"url": "https://kinetra-engineering-solutions.pages.dev/academy/computer-applications-in-engineering/module-5/first-program/",
+"questions": [
+{
+"type": "mcq",
+"q": "Which of these is a valid identifier?",
+"o": [
+"2ndValue",
+"flow_rate",
+"float",
+"pipe diameter"
+],
+"a": [
+1
+],
+"e": "Identifiers start with a letter or underscore, contain no spaces, and cannot be keywords such as float."
+},
+{
+"type": "mcq",
+"q": "Every C++ program must have exactly one function called:",
+"o": [
+"start()",
+"main()",
+"begin()",
+"program()"
+],
+"a": [
+1
+],
+"e": "Execution starts at main()."
+},
+{
+"type": "mcq",
+"q": "#include <iostream> is a:",
+"o": [
+"Comment",
+"Pre-processor directive",
+"Function call",
+"Variable declaration"
+],
+"a": [
+1
+],
+"e": "Lines starting with # are handled by the pre-processor before compilation."
+},
+{
+"type": "mcq",
+"q": "Which type is best for the yield stress of steel, 250.5 MPa?",
+"o": [
+"int",
+"char",
+"double",
+"bool"
+],
+"a": [
+2
+],
+"e": "A real (decimal) quantity needs a floating-point type; double gives about 15 significant digits."
+},
+{
+"type": "num",
+"q": "How many bytes does a double normally use?",
+"a": 8,
+"unit": "bytes",
+"e": "sizeof(double) is 8 on almost every compiler; int and float are 4."
+},
+{
+"type": "mcq",
+"q": "Which statement declares a constant?",
+"o": [
+"double g = 9.81;",
+"const double G = 9.81;",
+"#G 9.81",
+"double const;"
+],
+"a": [
+1
+],
+"e": "const stops the value being changed; #define G 9.81 is the older pre-processor way."
+},
+{
+"type": "mcq",
+"q": "C++ is case sensitive, so Mass and mass are:",
+"o": [
+"The same variable",
+"Two different identifiers",
+"A syntax error",
+"Keywords"
+],
+"a": [
+1
+],
+"e": "Upper and lower case letters are different."
+},
+{
+"type": "mcq",
+"q": "A statement in C++ ends with:",
+"o": [
+"A full stop",
+"A colon",
+"A semicolon",
+"A new line"
+],
+"a": [
+2
+],
+"e": "Forgetting the semicolon is the most common syntax error."
+},
+{
+"type": "mcq",
+"q": "Which is a keyword (reserved word)?",
+"o": [
+"mass",
+"while",
+"Total",
+"_x"
+],
+"a": [
+1
+],
+"e": "while is reserved for loops; the others are user-chosen names."
+},
+{
+"type": "mcq",
+"q": "What does return 0; at the end of main() tell the operating system?",
+"o": [
+"The program failed",
+"The program ended successfully",
+"Print zero",
+"Restart the program"
+],
+"a": [
+1
+],
+"e": "A non-zero value signals an error."
+}
+]
+};
+</script>
+<script src="/academy/quiz.js"></script>
+<script>
+document.querySelectorAll('.copybtn').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.target).innerText;
+if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)})}})});
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c9ba6150a204d418b6484aaf4686e9b"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>

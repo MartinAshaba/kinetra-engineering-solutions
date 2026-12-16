@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Computer Applications in Engineering (MEC1205), Topic 6.1: Lab 1: Roots of equations. Notes, tested C++ code, worked exam answers and a practice quiz.">
+<meta name="theme-color" content="#0b1f33">
+<meta property="og:title" content="Lab 1: Roots of equations | Computer Applications in Engineering | Kinetra Academy">
+<meta property="og:description" content="C++ lab for engineers: bisection and Newton-Raphson root finding with tested code, worked examples and a quiz.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kinetra-engineering-solutions.pages.dev/academy/computer-applications-in-engineering/module-6/roots-of-equations/">
+<title>6.1 Lab 1: Roots of equations | Computer Applications in Engineering | Kinetra Academy</title>
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/academy/academy.css"><link rel="stylesheet" href="/academy/vendor/katex/katex.min.css">
+<script src="/script.js" defer></script>
+</head>
+<body>
+<header class="header"><nav class="nav wrap">
+<a class="brand brand-image" href="/" aria-label="Kinetra Engineering Solutions home"><img src="/logo.svg" alt="Kinetra Engineering Solutions — Engineering That Delivers"></a>
+<button id="menuToggle" class="menu" aria-expanded="false" aria-label="Open navigation">☰</button>
+<div id="navLinks" class="links"><a href="/#home">Home</a><a href="/#about">About</a><a href="/#services">Services</a><a href="/#projects">Our Work</a><a class="active" href="/academy/">Academy</a><a class="navcta" href="/#contact">Request a Quote ↗</a></div>
+</nav></header>
+<main>
+<section class="page-hero"><div class="grid"></div><div class="wrap">
+<p class="crumbs"><a href="/academy/">Kinetra Academy</a> / <a href="/academy/computer-applications-in-engineering/">Computer Applications in Engineering</a> / Module 6</p>
+<p class="eyebrow">MEC1205 · MODULE 6 · TOPIC 6.1</p>
+<h1>Lab 1: Roots of equations, <em>bisection and Newton–Raphson.</em></h1>
+<p class="lead">Find the root of x³ − 2x − 5 = 0 by bisection and by Newton–Raphson in C++, and compare how fast they converge.</p>
+</div></section>
+<section class="academy-main"><div class="wrap lesson">
+<aside class="toc" aria-label="On this page">
+<p class="eyebrow dark">ON THIS PAGE</p>
+<ul>
+<li><a href="#outcomes">Learning outcomes</a></li>
+<li><a href="#lab"><b>1</b> The lab</a></li>
+<li><a href="#compare"><b>2</b> Comparing the two methods</a></li>
+<li><a href="#examples">Worked examples</a></li>
+<li><a href="#try">Try these</a></li>
+<li><a href="#practice">Practice quiz</a></li>
+</ul>
+</aside>
+<article class="notes">
+
+<section id="outcomes" class="card-note">
+<h2>Learning outcomes</h2>
+<p>By the end of this topic you should be able to:</p>
+<ul><li>explain how bisection and Newton–Raphson find a root;</li><li>program both methods with a stopping tolerance;</li><li>compare their convergence and know when each fails.</li></ul>
+<p class="muted-note">Every program was compiled with g++ and the output shown is from a real run.</p></section>
+<section id="lab">
+<h2><span class="num">1</span> The lab: problem, method and program</h2>
+<div class="callout"><b>Lab report format.</b> For each exercise write: aim; theory and formula; algorithm (flowchart or pseudocode); documented code; output; a check against the exact or hand answer; and a discussion of errors.</div><figure class="fig beamfig"><svg viewBox="0 0 720 320" role="img" aria-label="Graph of f(x) = x cubed minus 2x minus 5 with the bisection interval and Newton tangent"><defs><marker id="ara" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#0b1f33"/></marker></defs><g font-family="DM Sans,Arial" font-size="12.5" fill="#172b3b"><rect x="60" y="20" width="640" height="255" fill="#fbfdfd" stroke="#d8e3e8"/><line x1="60" y1="205.45454545454544" x2="700" y2="205.45454545454544" stroke="#9fb3bf"/><text x="60.0" y="291" text-anchor="middle" font-size="11" fill="#667886">1.5</text><text x="273.3333333333333" y="291" text-anchor="middle" font-size="11" fill="#667886">2</text><text x="486.66666666666663" y="291" text-anchor="middle" font-size="11" fill="#667886">2.5</text><text x="700.0" y="291" text-anchor="middle" font-size="11" fill="#667886">3</text><text x="54" y="267.40909090909093" text-anchor="end" font-size="11" fill="#667886">-5</text><text x="54" y="209.45454545454544" text-anchor="end" font-size="11" fill="#667886">0</text><text x="54" y="151.5" text-anchor="end" font-size="11" fill="#667886">5</text><text x="54" y="93.54545454545453" text-anchor="end" font-size="11" fill="#667886">10</text><text x="54" y="35.59090909090909" text-anchor="end" font-size="11" fill="#667886">15</text><text x="380.0" y="312" text-anchor="middle">x</text><text x="14" y="147.5" text-anchor="middle" transform="rotate(-90 14 147.5)">f(x)</text><polyline points="60.0,259.1 64.3,258.5 68.5,257.9 72.8,257.4 77.1,256.8 81.3,256.2 85.6,255.6 89.9,254.9 94.1,254.3 98.4,253.7 102.7,253.0 106.9,252.4 111.2,251.7 115.5,251.0 119.7,250.3 124.0,249.6 128.3,248.9 132.5,248.1 136.8,247.4 141.1,246.6 145.3,245.9 149.6,245.1 153.9,244.3 158.1,243.5 162.4,242.7 166.7,241.9 170.9,241.0 175.2,240.2 179.5,239.3 183.7,238.4 188.0,237.5 192.3,236.6 196.5,235.7 200.8,234.8 205.1,233.9 209.3,232.9 213.6,231.9 217.9,231.0 222.1,230.0 226.4,229.0 230.7,228.0 234.9,226.9 239.2,225.9 243.5,224.8 247.7,223.8 252.0,222.7 256.3,221.6 260.5,220.5 264.8,219.3 269.1,218.2 273.3,217.0 277.6,215.9 281.9,214.7 286.1,213.5 290.4,212.3 294.7,211.1 298.9,209.8 303.2,208.6 307.5,207.3 311.7,206.0 316.0,204.7 320.3,203.4 324.5,202.1 328.8,200.8 333.1,199.4 337.3,198.1 341.6,196.7 345.9,195.3 350.1,193.9 354.4,192.4 358.7,191.0 362.9,189.5 367.2,188.1 371.5,186.6 375.7,185.1 380.0,183.5 384.3,182.0 388.5,180.5 392.8,178.9 397.1,177.3 401.3,175.7 405.6,174.1 409.9,172.5 414.1,170.8 418.4,169.1 422.7,167.5 426.9,165.8 431.2,164.1 435.5,162.3 439.7,160.6 444.0,158.8 448.3,157.0 452.5,155.2 456.8,153.4 461.1,151.6 465.3,149.7 469.6,147.9 473.9,146.0 478.1,144.1 482.4,142.2 486.7,140.3 490.9,138.3 495.2,136.3 499.5,134.4 503.7,132.3 508.0,130.3 512.3,128.3 516.5,126.2 520.8,124.2 525.1,122.1 529.3,120.0 533.6,117.8 537.9,115.7 542.1,113.5 546.4,111.3 550.7,109.1 554.9,106.9 559.2,104.7 563.5,102.4 567.7,100.1 572.0,97.9 576.3,95.5 580.5,93.2 584.8,90.9 589.1,88.5 593.3,86.1 597.6,83.7 601.9,81.3 606.1,78.8 610.4,76.4 614.7,73.9 618.9,71.4 623.2,68.8 627.5,66.3 631.7,63.7 636.0,61.2 640.3,58.6 644.5,55.9 648.8,53.3 653.1,50.6 657.3,47.9 661.6,45.2 665.9,42.5 670.1,39.8 674.4,37.0 678.7,34.2 682.9,31.4 687.2,28.6 691.5,25.8 695.7,22.9 700.0,20.0" fill="none" stroke="#0d9b91" stroke-width="2.5"/><line x1="273.3" y1="275.0" x2="273.3" y2="20.0" stroke="#f5a13b" stroke-dasharray="4 3"/><line x1="700.0" y1="275.0" x2="700.0" y2="20.0" stroke="#f5a13b" stroke-dasharray="4 3"/><text x="277.3" y="43.2" fill="#b4600a" font-weight="700">a = 2</text><text x="650.0" y="251.8" fill="#b4600a" font-weight="700">b = 3</text><line x1="188.0" y1="240.2" x2="529.3" y2="147.5" stroke="#d1495b" stroke-width="2" stroke-dasharray="6 4"/><circle cx="273.3" cy="217.0" r="4.5" fill="#d1495b"/><circle cx="313.7" cy="205.5" r="5" fill="#0b1f33"/><text x="321.7" y="223.5" font-weight="700">root x = 2.094551</text><text x="358.7" y="242.5" fill="#d1495b" font-size="11.5">tangent at x₀ = 2 crosses zero at x₁ = 2.1</text></g></svg></figure><p><strong>Problem.</strong> Find the root of f(x) = x³ − 2x − 5 = 0 (a classic test equation) to a tolerance of 10⁻⁶.</p>
+<p><strong>Bisection</strong> needs an interval [a, b] where f(a) and f(b) have opposite signs. Halve the interval each time and keep the half where the sign changes. It always converges, but slowly: the error halves each step.</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0574em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">b</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></p>
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">if </span></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mopen">(</span><span class="mord mathnormal">a</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mopen">(</span><span class="mord mathnormal">c</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord">0</span><span class="mord text"><span class="mord"> then </span></span><span class="mord mathnormal">b</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">c</span><span class="mord text"><span class="mord">, else </span></span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span></span></span></span></span></p>
+<p><strong>Newton–Raphson</strong> follows the tangent line from the current guess. It converges very fast near the root but needs f′(x) and can fail if f′(x) ≈ 0.</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6389em;vertical-align:-0.2083em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span><span class="mbin mtight">+</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:2.363em;vertical-align:-0.936em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mord">′</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">(</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose delimcenter" style="top:0em;">)</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">(</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose delimcenter" style="top:0em;">)</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></p>
+<div class="codebox"><div class="codehead"><span>lab1_roots.cpp</span><button type="button" class="copybtn" data-target="code1">Copy</button></div><pre class="code" id="code1"><code>// Lab 1: roots of f(x) = x^3 - 2x - 5 = 0 by bisection and Newton-Raphson
+#include &lt;iostream&gt;
+#include &lt;iomanip&gt;
+#include &lt;cmath&gt;
+using namespace std;
+
+double f(double x)  { return x * x * x - 2.0 * x - 5.0; }
+double df(double x) { return 3.0 * x * x - 2.0; }
+
+int main()
+{
+    const double TOL = 1e-6;
+    const int MAXIT = 100;
+
+    // --- Bisection on [2, 3] ---
+    double a = 2.0, b = 3.0, c = a;
+    if (f(a) * f(b) &gt; 0) { cout &lt;&lt; &quot;No sign change in [a, b]\n&quot;; return 1; }
+    int it = 0;
+    while ((b - a) / 2.0 &gt; TOL &amp;&amp; it &lt; MAXIT) {
+        c = (a + b) / 2.0;
+        if (f(a) * f(c) &lt; 0) b = c;   // root in left half
+        else                 a = c;   // root in right half
+        it++;
+    }
+    c = (a + b) / 2.0;
+    cout &lt;&lt; fixed &lt;&lt; setprecision(6);
+    cout &lt;&lt; &quot;Bisection:      x = &quot; &lt;&lt; c &lt;&lt; &quot; after &quot; &lt;&lt; it &lt;&lt; &quot; iterations\n&quot;;
+
+    // --- Newton-Raphson from x0 = 2 ---
+    double x = 2.0, xNew;
+    cout &lt;&lt; &quot;\n iter        x            f(x)\n&quot;;
+    for (it = 1; it &lt;= MAXIT; it++) {
+        if (fabs(df(x)) &lt; 1e-12) { cout &lt;&lt; &quot;Zero derivative\n&quot;; return 1; }
+        xNew = x - f(x) / df(x);
+        cout &lt;&lt; setw(5) &lt;&lt; it &lt;&lt; setw(14) &lt;&lt; xNew &lt;&lt; setw(16) &lt;&lt; f(xNew) &lt;&lt; endl;
+        if (fabs(xNew - x) &lt; TOL) break;
+        x = xNew;
+    }
+    cout &lt;&lt; &quot;Newton-Raphson: x = &quot; &lt;&lt; xNew &lt;&lt; &quot; after &quot; &lt;&lt; it &lt;&lt; &quot; iterations\n&quot;;
+    return 0;
+}</code></pre></div><div class="codeout"><span>Output</span><pre><code>Bisection:      x = 2.094552 after 19 iterations
+
+ iter        x            f(x)
+    1      2.100000        0.061000
+    2      2.094568        0.000186
+    3      2.094551        0.000000
+    4      2.094551       -0.000000
+Newton-Raphson: x = 2.094551 after 4 iterations</code></pre></div>
+<p><strong>Output</strong></p>
+
+<p><strong>Discussion.</strong> Both give x = 2.094551. Newton–Raphson needed 4 iterations against 19 for bisection, because its error roughly squares at each step (quadratic convergence). Bisection is safer when you have no good starting guess. Engineering use: friction factor from the Colebrook equation; normal depth in an open channel.</p>
+</section>
+<section id="compare">
+<h2><span class="num">2</span> Comparing the two methods</h2>
+<table class="ftable"><tr><th></th><th>Bisection</th><th>Newton–Raphson</th></tr><tr><td>Needs</td><td>An interval [a, b] with a sign change</td><td>A starting guess and f′(x)</td></tr><tr><td>Iterations here</td><td>19</td><td>4</td></tr><tr><td>Convergence</td><td>Linear; always converges</td><td>Quadratic near the root; can diverge if f′(x) ≈ 0</td></tr></table>
+</section>
+<section id="examples">
+<h2>Worked examples (by hand)</h2>
+<p class="muted-note">Do these by hand first; the program must agree with them.</p>
+<div class="example">
+<h3>Example 1 · Bisection by hand </h3>
+<p>Do three bisection steps for <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8974em;vertical-align:-0.0833em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">3</span></span></span></span> on <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">2</span><span class="mclose">]</span></span></span></span>.</p>
+<details><summary>Show answer</summary><div class="sol">
+<p><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">−</span><span class="mord">2</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mopen">(</span><span class="mord">2</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>. Midpoint 1.5: <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">0.75</span></span></span></span>, root in [1.5, 2]. Midpoint 1.75: <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.0625</span></span></span></span>, root in [1.5, 1.75]. Midpoint 1.625.</p>
+<p class="ans">1.5, 1.75, 1.625 (√3 = 1.7321)</p>
+</div></details>
+</div>
+<div class="example">
+<h3>Example 2 · Newton–Raphson by hand </h3>
+<p>Find <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.04em;vertical-align:-0.1328em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9072em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;">2</span></span><span style="top:-2.8672em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1328em;"><span></span></span></span></span></span></span></span></span> from <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8974em;vertical-align:-0.0833em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span> with <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>.</p>
+<details><summary>Show answer</summary><div class="sol">
+<p><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6389em;vertical-align:-0.2083em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span><span class="mbin mtight">+</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:2.3271em;vertical-align:-0.836em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.4911em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-2.453em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.247em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.836em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span>: <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1.5</span></span></span></span>, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1.41667</span></span></span></span>, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1.414216</span></span></span></span>.</p>
+<p class="ans">1.414216</p>
+</div></details>
+</div>
+</section>
+<section id="try">
+<h2>Try these yourself</h2>
+<p class="muted-note">Revision questions in the style of MEC1205 tests and exams.</p>
+<ol><li>Change Lab 1 to use the secant method and compare the number of iterations.</li><li>Use Newton–Raphson to solve the Colebrook equation for the friction factor when Re = 10⁵ and ε/D = 0.001.</li></ol>
+</section>
+<section id="practice">
+<h2>Practice quiz</h2>
+<p class="muted-note">10 questions with instant feedback.</p>
+<div class="panel pq" id="quiz-root"></div>
+</section>
+
+
+<nav class="lesson-nav">
+<a class="btn ghost" href="/academy/computer-applications-in-engineering/module-5/inheritance-and-ood/">← 5.11 Inheritance and object-oriented design</a>
+<a class="btn orange" href="/academy/computer-applications-in-engineering/module-6/numerical-integration/">Next: 6.2 Lab 2: Numerical integration →</a>
+</nav>
+<p class="refline">Further reading: J. N. Arineitwe, MEC1205 lecture notes, Topic 6, Laboratory exercises (Lectures 12–14).</p>
+</article>
+</div></section>
+</main>
+<footer><div class="wrap footmain"><a class="brand brand-image" href="/" aria-label="Kinetra Engineering Solutions home"><img src="/logo.svg" alt="Kinetra Engineering Solutions — Engineering That Delivers"></a><p>Engineering That Delivers.</p><a class="ytlink" href="https://www.youtube.com/@SparkTechUg" target="_blank" rel="noopener">▶ SparkTechUg on YouTube</a><a href="#top" onclick="window.scrollTo(0,0);return false">Back to top ↑</a></div><div class="wrap footbottom"><span>© <span id="year"></span> Kinetra Engineering Solutions</span><span>Electrical • Mechanical • Energy • Water • Automation</span></div></footer>
+<a class="whatsapp-float" href="https://wa.me/256705115418?text=Hello%20Kinetra%20Engineering%20Solutions%2C%20I%20would%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noopener noreferrer" aria-label="Chat with Kinetra Engineering Solutions on WhatsApp"><span class="whatsapp-symbol" aria-hidden="true">✆</span><span>Chat on WhatsApp</span></a>
+<script>
+window.KINETRA_QUIZ = {
+"title": "Computer Applications in Engineering, 6.1 Lab 1: Roots of equations",
+"url": "https://kinetra-engineering-solutions.pages.dev/academy/computer-applications-in-engineering/module-6/roots-of-equations/",
+"questions": [
+{
+"type": "num",
+"q": "Bisection on x² − 3 in [1, 2]: what is the second midpoint?",
+"a": 1.75,
+"unit": "",
+"e": "1.5 gives f < 0, so the root is in [1.5, 2]; midpoint 1.75."
+},
+{
+"type": "num",
+"q": "Newton for √2 from x₀ = 1: what is x₁?",
+"a": 1.5,
+"unit": "",
+"e": "1 − (1 − 2)/2 = 1.5."
+},
+{
+"type": "num",
+"q": "Newton for √2: what is x₂ (4 d.p.)?",
+"a": 1.4167,
+"unit": "",
+"e": "1.5 − 0.25/3 = 1.41667."
+},
+{
+"type": "num",
+"q": "The root of x³ − 2x − 5 = 0 (4 d.p.):",
+"a": 2.0946,
+"unit": "",
+"e": "2.094551…"
+},
+{
+"type": "mcq",
+"q": "Bisection needs:",
+"o": [
+"f′(x)",
+"f(a) and f(b) of opposite sign",
+"Two roots",
+"A matrix"
+],
+"a": [
+1
+],
+"e": "The sign change shows that a root lies between a and b, and bisection keeps a sign change in every half."
+},
+{
+"type": "mcq",
+"q": "Newton–Raphson may fail when:",
+"o": [
+"f′(x) is close to zero",
+"f(x) is a polynomial",
+"The guess is near the root",
+"Always"
+],
+"a": [
+0
+],
+"e": "Dividing by a tiny f′(x) throws the next guess far away from the root."
+},
+{
+"type": "num",
+"q": "How many bisection steps halve an interval of width 1 to below 0.001?",
+"a": 10,
+"unit": "steps",
+"e": "2¹⁰ = 1024 > 1000."
+},
+{
+"type": "mcq",
+"q": "Newton–Raphson's convergence near a simple root is:",
+"o": [
+"Linear",
+"Quadratic",
+"Cubic",
+"None"
+],
+"a": [
+1
+],
+"e": "Near the root, the number of correct digits roughly doubles with each step."
+},
+{
+"type": "mcq",
+"q": "The Newton–Raphson formula is:",
+"o": [
+"x₁ = x₀ − f(x₀)/f′(x₀)",
+"x₁ = (a + b)/2",
+"x₁ = x₀ + f(x₀)",
+"x₁ = f(x₀)"
+],
+"a": [
+0
+],
+"e": "Follow the tangent line at x₀ down to where it crosses the x-axis."
+},
+{
+"type": "mcq",
+"q": "Which method needs no derivative but uses two previous points?",
+"o": [
+"Bisection",
+"Secant",
+"Newton",
+"Euler"
+],
+"a": [
+1
+],
+"e": "The secant method replaces f′(x) with the slope through the last two points."
+}
+]
+};
+</script>
+<script src="/academy/quiz.js"></script>
+<script>
+document.querySelectorAll('.copybtn').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.target).innerText;
+if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)})}})});
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c9ba6150a204d418b6484aaf4686e9b"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>

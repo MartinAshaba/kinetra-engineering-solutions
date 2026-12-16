@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Computer Applications in Engineering (MEC1205), Topic 4.1: Program documentation. Notes, tested C++ code, worked exam answers and a practice quiz.">
+<meta name="theme-color" content="#0b1f33">
+<meta property="og:title" content="Program documentation | Computer Applications in Engineering | Kinetra Academy">
+<meta property="og:description" content="Free notes, a fully documented C++ program, a past exam answer and a practice quiz on program documentation.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kinetra-engineering-solutions.pages.dev/academy/computer-applications-in-engineering/module-4/program-documentation/">
+<title>4.1 Program documentation | Computer Applications in Engineering | Kinetra Academy</title>
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/academy/academy.css"><link rel="stylesheet" href="/academy/vendor/katex/katex.min.css">
+<script src="/script.js" defer></script>
+</head>
+<body>
+<header class="header"><nav class="nav wrap">
+<a class="brand brand-image" href="/" aria-label="Kinetra Engineering Solutions home"><img src="/logo.svg" alt="Kinetra Engineering Solutions — Engineering That Delivers"></a>
+<button id="menuToggle" class="menu" aria-expanded="false" aria-label="Open navigation">☰</button>
+<div id="navLinks" class="links"><a href="/#home">Home</a><a href="/#about">About</a><a href="/#services">Services</a><a href="/#projects">Our Work</a><a class="active" href="/academy/">Academy</a><a class="navcta" href="/#contact">Request a Quote ↗</a></div>
+</nav></header>
+<main>
+<section class="page-hero"><div class="grid"></div><div class="wrap">
+<p class="crumbs"><a href="/academy/">Kinetra Academy</a> / <a href="/academy/computer-applications-in-engineering/">Computer Applications in Engineering</a> / Module 4</p>
+<p class="eyebrow">MEC1205 · MODULE 4 · TOPIC 4.1</p>
+<h1>Program <em>documentation.</em></h1>
+<p class="lead">Why programs are documented; process, system and user documentation; header, function and in-line comments; programming style; technical writing, user manuals and standards, with the past exam question.</p>
+</div></section>
+<section class="academy-main"><div class="wrap lesson">
+<aside class="toc" aria-label="On this page">
+<p class="eyebrow dark">ON THIS PAGE</p>
+<ul>
+<li><a href="#outcomes">Learning outcomes</a></li>
+<li><a href="#why"><b>1</b> Why document?</a></li>
+<li><a href="#types"><b>2</b> Types</a></li>
+<li><a href="#incode"><b>3</b> Comments and style</a></li>
+<li><a href="#fullexample"><b>4</b> A documented program</a></li>
+<li><a href="#writing"><b>5</b> Technical writing</a></li>
+<li><a href="#standards"><b>6</b> Standards</a></li>
+<li><a href="#examples">Exam question</a></li>
+<li><a href="#try">Try these</a></li>
+<li><a href="#practice">Practice quiz</a></li>
+</ul>
+</aside>
+<article class="notes">
+
+<section id="outcomes" class="card-note">
+<h2>Learning outcomes</h2>
+<p>By the end of this topic you should be able to:</p>
+<ul><li>explain why programs are documented;</li><li>distinguish process, system and user documentation, with examples;</li><li>write header, function and in-line comments and self-documenting code;</li><li>describe good technical writing, user manuals and documentation standards.</li></ul>
+<p class="muted-note">This topic covers Module 4 (Lecture 5).</p></section>
+<section id="why">
+<h2><span class="num">1</span> Why document?</h2>
+<p>Good documentation:</p>
+<ul>
+<li><p>lets team members communicate;</p></li>
+<li><p>is the information store for the engineers who maintain the program later (often not the original author);</p></li>
+<li><p>gives managers what they need to plan, cost and track the work;</p></li>
+<li><p>tells users how to install, operate and administer the system.</p></li>
+</ul>
+</section>
+<section id="types">
+<h2><span class="num">2</span> Types of documentation</h2>
+<table class="ftable">
+
+<thead>
+<tr class="header">
+<th>Type</th>
+<th>Also called</th>
+<th>Purpose</th>
+<th>Examples</th>
+<th>Lifespan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Process documentation</td>
+<td>Internal</td>
+<td>Record and manage the development process</td>
+<td>Plans, cost estimates, schedules, standards, meeting notes, source-code comments</td>
+<td>Short; mainly for the team</td>
+</tr>
+<tr class="even">
+<td>System documentation</td>
+<td>Product (technical)</td>
+<td>Describe how the system works inside</td>
+<td>Requirements specification, architectural and detailed design, commented source code, test plans and test cases, list of known bugs</td>
+<td>Lives with the product</td>
+</tr>
+<tr class="odd">
+<td>User documentation</td>
+<td>Product (external)</td>
+<td>Describe how to use the system</td>
+<td>Functional description, installation guide, user manual, system administrator's guide</td>
+<td>Lives with the product</td>
+</tr>
+</tbody>
+</table>
+<p>User documentation serves two readers: the <strong>end user</strong> (runs the program) and the <strong>system administrator</strong> (installs and maintains it). For a formal release, cover four areas: functional description, set-up and installation, user manual, and administrator's guide.</p>
+</section>
+<section id="incode">
+<h2><span class="num">3</span> Documenting inside the code</h2>
+<p>This is the part examined most often in programming questions.</p>
+<p><strong>1. Header (prologue) comment</strong> at the top of each file:</p>
+<div class="codebox"><div class="codehead"><span>header (prologue) comment</span><button type="button" class="copybtn" data-target="code2">Copy</button></div><pre class="code" id="code2"><code>/*
+ * File:        beam_deflection.cpp
+ * Author:      A. Student, BSc Mech. Eng. Yr 1
+ * Date:        14 Dec 2026
+ * Course:      MEC1205 Computer Applications in Engineering
+ * Purpose:     Computes the maximum deflection of a simply supported
+ *              beam under a central point load: d = P*L^3 / (48*E*I).
+ * Inputs:      P (N), L (m), E (Pa), I (m^4) from the keyboard
+ * Outputs:     Maximum deflection (mm) on the screen
+ * Assumptions: Linear elastic material, small deflections
+ * Revisions:   v1.0 first version
+ */</code></pre></div>
+<p><strong>2. Function comment</strong> above each function: what it does, its parameters (with units), what it returns, and any conditions.</p>
+<div class="codebox"><div class="codehead"><span>function comment</span><button type="button" class="copybtn" data-target="code3">Copy</button></div><pre class="code" id="code3"><code>// Returns the maximum deflection (m) of a simply supported beam
+// with a central point load.
+// P = load (N), L = span (m), E = Young&#x27;s modulus (Pa), I = 2nd moment of area (m^4)
+// Pre-condition: L, E and I must be greater than zero.
+double beamDeflection(double P, double L, double E, double I)
+{
+    return P * L * L * L / (48.0 * E * I);
+}</code></pre></div>
+<p><strong>3. In-line comments</strong> explain <em>why</em>, not what the code obviously does.</p>
+<div class="codebox"><div class="codehead"><span>in-line comments</span><button type="button" class="copybtn" data-target="code4">Copy</button></div><pre class="code" id="code4"><code>total = total + x;      // poor: repeats the code
+total = total + x;      // good: running sum of all readings so far</code></pre></div>
+<p>C++ has two comment styles: // to end of line and /* block, can span lines */. The compiler ignores both.</p>
+<p><strong>4. Self-documenting code</strong> (programming style)</p>
+<ul>
+<li><p>Meaningful names: flowRate, pipeDiameter, not x1, q.</p></li>
+<li><p>Named constants instead of "magic numbers": const double G = 9.81;.</p></li>
+<li><p>Consistent indentation (3–4 spaces) inside every { } block.</p></li>
+<li><p>One statement per line; blank lines between logical sections.</p></li>
+<li><p>Consistent naming convention, for example camelCase for variables and functions and UPPER_CASE for constants.</p></li>
+<li><p>Short functions that do one job.</p></li>
+<li><p>Units in names or comments (lengthMm, // kPa).</p></li>
+</ul>
+</section>
+<section id="fullexample">
+<h2><span class="num">4</span> A fully documented program</h2>
+<p>Header comment, function comments, named constants, meaningful names and units, all in one program. Compare it with the exam answers in Topics 5.3 and 5.4.</p><div class="codebox"><div class="codehead"><span>documented_beam.cpp</span><button type="button" class="copybtn" data-target="code1">Copy</button></div><pre class="code" id="code1"><code>/*
+ * File:        beam_deflection.cpp
+ * Author:      A. Student, BSc Mech. Eng. Yr 1
+ * Course:      MEC1205 Computer Applications in Engineering
+ * Purpose:     Maximum deflection of a simply supported beam under a
+ *              central point load: d = P*L^3 / (48*E*I)
+ * Inputs:      P (N), L (m), I (m^4) from the keyboard; E fixed for steel
+ * Outputs:     Maximum deflection (mm) and a check against span/360
+ * Assumptions: Linear elastic material, small deflections
+ * Revisions:   v1.0 first version
+ */
+#include &lt;iostream&gt;
+#include &lt;iomanip&gt;
+using namespace std;
+
+const double E_STEEL = 200e9;   // Young&#x27;s modulus of steel (Pa)
+
+// Returns the maximum deflection (m) of a simply supported beam with a
+// central point load. P = load (N), L = span (m), E = modulus (Pa),
+// I = second moment of area (m^4). Pre-condition: L, E, I &gt; 0.
+double beamDeflection(double P, double L, double E, double I)
+{
+    return P * L * L * L / (48.0 * E * I);
+}
+
+// Reads a value and repeats the prompt until it is greater than zero.
+double readPositive(const char *prompt)
+{
+    double x;
+    do {
+        cout &lt;&lt; prompt;
+        cin &gt;&gt; x;
+    } while (x &lt;= 0);
+    return x;
+}
+
+int main()
+{
+    double loadN = readPositive(&quot;Central load P (N): &quot;);
+    double spanM = readPositive(&quot;Span L (m): &quot;);
+    double inertia = readPositive(&quot;Second moment of area I (m^4): &quot;);
+
+    double deflMm = beamDeflection(loadN, spanM, E_STEEL, inertia) * 1000.0;
+    double limitMm = spanM * 1000.0 / 360.0;     // serviceability limit, span/360
+
+    cout &lt;&lt; fixed &lt;&lt; setprecision(2);
+    cout &lt;&lt; &quot;Maximum deflection = &quot; &lt;&lt; deflMm &lt;&lt; &quot; mm (limit &quot; &lt;&lt; limitMm &lt;&lt; &quot; mm): &quot;
+         &lt;&lt; (deflMm &lt;= limitMm ? &quot;OK&quot; : &quot;TOO LARGE&quot;) &lt;&lt; endl;
+    return 0;
+}</code></pre></div><div class="codeout"><span>Sample run (what you type is shown after each prompt)</span><pre><code>Central load P (N): 10000
+Span L (m): 4
+Second moment of area I (m^4): 8e-6
+Maximum deflection = 8.33 mm (limit 11.11 mm): OK</code></pre></div>
+</section>
+<section id="writing">
+<h2><span class="num">5</span> Writing good technical documents</h2>
+<ul>
+<li><p>Readers <strong>browse</strong> (skim for an overall idea) or <strong>search</strong> (look for one fact). Structure helps both.</p></li>
+<li><p>Assume the reader may know nothing about the topic. Define terms either in-line or in a glossary.</p></li>
+<li><p>A good definition uses words the reader already knows, says what distinguishes the item from similar ones, is not circular, and does not only say what the thing is used for. Add an example or a diagram.</p></li>
+<li><p>Use a common structure across all documents for a product: cover page; chapters, sections and subsections; table of contents; index if there is much reference material; glossary.</p></li>
+</ul>
+<p><strong>Writing instructions</strong></p>
+<ol type="1">
+<li><p>Start with a short paragraph saying what the instructions achieve.</p></li>
+<li><p>Give numbered steps, each starting with a command word (click, enter, select).</p></li>
+<li><p>Keep explanatory notes separate from the steps.</p></li>
+<li><p>Validate the instructions by actually following them.</p></li>
+</ol>
+<p><strong>User manuals</strong> contain <strong>tutorial material</strong> (teaches concepts and walks through tasks) and <strong>reference material</strong> (details of every command, button or function). Both are usually needed.</p>
+<p><strong>Do's and don'ts</strong>: use correct grammar and a spellchecker; remember the audience; keep one consistent style and person; introduce each chapter and section with a summary; use fonts consistently and explain what each means.</p>
+</section>
+<section id="standards">
+<h2><span class="num">6</span> Documentation standards</h2>
+<ul>
+<li><p><strong>Process standards</strong> set how documents are produced (drafting, review, approval, version control).</p></li>
+<li><p><strong>Document standards</strong> set structure and presentation (identification, layout, numbering). Example: IEEE Std 1063 for software user documentation.</p></li>
+<li><p><strong>Interchange standards</strong> let documents move between tools and organisations (agreed file formats and templates).</p></li>
+</ul>
+</section>
+<section id="examples">
+<h2>Exam question with model answer</h2>
+<p class="muted-note">From the MEC1205 end-of-semester theory paper, 25 May 2026.</p>
+<div class="example">
+<h3>Exam Q4 · Software documentation (20 marks) <span class="src">Theory paper 2025/26</span></h3>
+<p>(a) What is software documentation? (2) (b) Give four importances of software documentation. (4) (c) Differentiate between user documentation and technical documentation. (8) (d) Explain the purposes of the two kinds of material in a user manual. (6)</p>
+<details><summary>Show answer</summary><div class="sol">
+<p><strong>(a) What is software documentation? (2 marks)</strong> Software documentation is the written text, illustrations and comments that accompany a software product, or are embedded in its source code, and explain how the software was developed, how it works, and how to install, use and maintain it.</p>
+<p><strong>(b) Four importances of software documentation (4 marks)</strong></p>
+<ol type="1">
+<li><p><strong>Communication:</strong> it lets team members (analysts, programmers, testers) share requirements and design decisions.</p></li>
+<li><p><strong>Maintenance:</strong> maintenance engineers use it to understand, fix and extend the code, often long after the original authors have left.</p></li>
+<li><p><strong>Training and use:</strong> user manuals teach users how to operate the system correctly, reducing errors and support calls.</p></li>
+<li><p><strong>Project management:</strong> plans, schedules and progress reports let managers track cost and progress.</p></li>
+</ol>
+<p>(Also acceptable: quality assurance and testing, legal and contractual evidence, onboarding of new developers.)</p>
+<p><strong>(c) User documentation vs technical documentation (8 marks)</strong></p>
+<table class="ftable">
+
+<thead>
+<tr class="header">
+<th>Aspect</th>
+<th>User documentation</th>
+<th>Technical (system) documentation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Audience</td>
+<td>End users and system administrators</td>
+<td>Developers, testers and maintenance engineers</td>
+</tr>
+<tr class="even">
+<td>Purpose</td>
+<td>Explains <em>how to use</em> the software</td>
+<td>Explains <em>how the software works</em> and how it was built</td>
+</tr>
+<tr class="odd">
+<td>Content</td>
+<td>Installation guide, user manual, tutorials, FAQs, administrator's guide</td>
+<td>Requirements specification, architecture and design documents, commented source code, API references, test plans, list of known bugs</td>
+</tr>
+<tr class="even">
+<td>Language</td>
+<td>Plain, non-technical, task-oriented ("Click Save")</td>
+<td>Technical: diagrams, data structures, algorithms, code</td>
+</tr>
+<tr class="odd">
+<td>Example for the inventory system</td>
+<td>"How to record goods received at the store"</td>
+<td>The database design and the module that updates stock levels</td>
+</tr>
+</tbody>
+</table>
+<p><strong>(d) Purposes of the two kinds of material in a user manual (6 marks)</strong></p>
+<ol type="1">
+<li><p><strong>Tutorial material</strong> teaches the user the concepts needed to use the product and walks them step by step through common tasks, for example "Adding a new item to the inventory". It is read from start to finish by new users and builds an overall picture of how the system is used.</p></li>
+<li><p><strong>Reference material</strong> gives the full details of every command, menu option, button, field or function, and what each is for. It is not read in order; experienced users search it to find one specific fact quickly.</p></li>
+</ol>
+<p>Both are needed. Without tutorial material, users cannot piece together how the features fit together. Without reference material, they cannot find the details of a particular feature.</p>
+
+</div></details>
+</div>
+</section>
+<section id="try">
+<h2>Try these yourself</h2>
+<p class="muted-note">Revision questions in the style of MEC1205 tests and exams.</p>
+<ol><li>Distinguish process documentation from product documentation.</li><li>Write a full header comment for a program that computes the power of a pump.</li><li>List five rules of good programming style.</li><li>Distinguish tutorial material from reference material in a user manual.</li></ol>
+</section>
+<section id="practice">
+<h2>Practice quiz</h2>
+<p class="muted-note">10 questions with instant feedback. Several questions are from the MEC1205 online quiz of 19 April 2024.</p>
+<div class="panel pq" id="quiz-root"></div>
+</section>
+
+
+<nav class="lesson-nav">
+<a class="btn ghost" href="/academy/computer-applications-in-engineering/module-3/compiling-errors-and-sdlc/">← 3.3 From source code to program: errors and the SDLC</a>
+<a class="btn orange" href="/academy/computer-applications-in-engineering/module-5/first-program/">Next: 5.1 First program: structure, identifiers and data types →</a>
+</nav>
+<p class="refline">Further reading: J. N. Arineitwe, MEC1205 lecture notes, Topic 4, Program Documentation (Lecture 5).</p>
+</article>
+</div></section>
+</main>
+<footer><div class="wrap footmain"><a class="brand brand-image" href="/" aria-label="Kinetra Engineering Solutions home"><img src="/logo.svg" alt="Kinetra Engineering Solutions — Engineering That Delivers"></a><p>Engineering That Delivers.</p><a class="ytlink" href="https://www.youtube.com/@SparkTechUg" target="_blank" rel="noopener">▶ SparkTechUg on YouTube</a><a href="#top" onclick="window.scrollTo(0,0);return false">Back to top ↑</a></div><div class="wrap footbottom"><span>© <span id="year"></span> Kinetra Engineering Solutions</span><span>Electrical • Mechanical • Energy • Water • Automation</span></div></footer>
+<a class="whatsapp-float" href="https://wa.me/256705115418?text=Hello%20Kinetra%20Engineering%20Solutions%2C%20I%20would%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noopener noreferrer" aria-label="Chat with Kinetra Engineering Solutions on WhatsApp"><span class="whatsapp-symbol" aria-hidden="true">✆</span><span>Chat on WhatsApp</span></a>
+<script>
+window.KINETRA_QUIZ = {
+"title": "Computer Applications in Engineering, 4.1 Program documentation",
+"url": "https://kinetra-engineering-solutions.pages.dev/academy/computer-applications-in-engineering/module-4/program-documentation/",
+"questions": [
+{
+"type": "multi",
+"q": "Examples of user documents include (select all that apply):",
+"o": [
+"User manual",
+"Installation manual",
+"Maintenance manual",
+"Reference manual"
+],
+"a": [
+0,
+1,
+2,
+3
+],
+"e": "Past quiz 3, Q6: all four are written for people who install, operate and look after the system."
+},
+{
+"type": "mcq",
+"q": "The two main types of software documentation are:",
+"o": [
+"Development documents and user documents",
+"Code and comments",
+"Tests and bugs",
+"Plans and budgets"
+],
+"a": [
+0
+],
+"e": "Past quiz 3, Q7."
+},
+{
+"type": "mcq",
+"q": "The document development cycle phases are similar to the software development cycle phases.",
+"o": [
+"True",
+"False"
+],
+"a": [
+0
+],
+"e": "Past quiz 3, Q8: True. Documents are planned, drafted, reviewed, published and maintained."
+},
+{
+"type": "mcq",
+"q": "Which comment style can span several lines?",
+"o": [
+"// comment",
+"/* comment */",
+"# comment",
+"-- comment"
+],
+"a": [
+1
+],
+"e": "/* … */ is a block comment; // runs to the end of the line; # starts a pre-processor directive."
+},
+{
+"type": "mcq",
+"q": "A good in-line comment explains:",
+"o": [
+"What the code obviously does",
+"Why the code does it",
+"The compiler version",
+"Nothing; comments are bad"
+],
+"a": [
+1
+],
+"e": "Comments should add meaning, such as 'running sum of all readings so far'."
+},
+{
+"type": "mcq",
+"q": "Which belongs in process (internal) documentation?",
+"o": [
+"User manual",
+"Project schedule and cost estimate",
+"Installation guide",
+"Administrator's guide"
+],
+"a": [
+1
+],
+"e": "Process documentation records and manages development."
+},
+{
+"type": "mcq",
+"q": "Writing const double G = 9.81; instead of typing 9.81 in formulas avoids:",
+"o": [
+"Magic numbers",
+"Indentation",
+"Recursion",
+"Linking"
+],
+"a": [
+0
+],
+"e": "Named constants make code self-documenting and easy to change."
+},
+{
+"type": "mcq",
+"q": "In a user manual, the material experienced users search for one specific fact is:",
+"o": [
+"Tutorial material",
+"Reference material",
+"A glossary only",
+"The cover page"
+],
+"a": [
+1
+],
+"e": "Tutorial material teaches tasks step by step; reference material gives full details to look up."
+},
+{
+"type": "mcq",
+"q": "IEEE Std 1063 is an example of a:",
+"o": [
+"Process standard",
+"Document standard (software user documentation)",
+"Interchange standard",
+"Programming language"
+],
+"a": [
+1
+],
+"e": "It sets the structure and content of software user documentation."
+},
+{
+"type": "mcq",
+"q": "Which naming style is recommended in these notes for C++ variables?",
+"o": [
+"x1, q, t2",
+"camelCase names with meaning, e.g. flowRate",
+"ALL CAPS for everything",
+"Names with spaces"
+],
+"a": [
+1
+],
+"e": "camelCase for variables and functions, UPPER_CASE for constants."
+}
+]
+};
+</script>
+<script src="/academy/quiz.js"></script>
+<script>
+document.querySelectorAll('.copybtn').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.target).innerText;
+if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)})}})});
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c9ba6150a204d418b6484aaf4686e9b"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>

@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Computer Applications in Engineering (MEC1205), Topic 5.5: Functions and recursion. Notes, tested C++ code, worked exam answers and a practice quiz.">
+<meta name="theme-color" content="#0b1f33">
+<meta property="og:title" content="Functions and recursion | Computer Applications in Engineering | Kinetra Academy">
+<meta property="og:description" content="Free C++ notes for engineers: functions, pass by reference, overloading and recursion, with tested code and a quiz.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kinetra-engineering-solutions.pages.dev/academy/computer-applications-in-engineering/module-5/functions-and-recursion/">
+<title>5.5 Functions and recursion | Computer Applications in Engineering | Kinetra Academy</title>
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/academy/academy.css"><link rel="stylesheet" href="/academy/vendor/katex/katex.min.css">
+<script src="/script.js" defer></script>
+</head>
+<body>
+<header class="header"><nav class="nav wrap">
+<a class="brand brand-image" href="/" aria-label="Kinetra Engineering Solutions home"><img src="/logo.svg" alt="Kinetra Engineering Solutions — Engineering That Delivers"></a>
+<button id="menuToggle" class="menu" aria-expanded="false" aria-label="Open navigation">☰</button>
+<div id="navLinks" class="links"><a href="/#home">Home</a><a href="/#about">About</a><a href="/#services">Services</a><a href="/#projects">Our Work</a><a class="active" href="/academy/">Academy</a><a class="navcta" href="/#contact">Request a Quote ↗</a></div>
+</nav></header>
+<main>
+<section class="page-hero"><div class="grid"></div><div class="wrap">
+<p class="crumbs"><a href="/academy/">Kinetra Academy</a> / <a href="/academy/computer-applications-in-engineering/">Computer Applications in Engineering</a> / Module 5</p>
+<p class="eyebrow">MEC1205 · MODULE 5 · TOPIC 5.5</p>
+<h1>Functions <em>and recursion.</em></h1>
+<p class="lead">Prototypes, definitions and calls; passing by value and by reference; default arguments, overloading and scope; and recursion, with tested programs.</p>
+</div></section>
+<section class="academy-main"><div class="wrap lesson">
+<aside class="toc" aria-label="On this page">
+<p class="eyebrow dark">ON THIS PAGE</p>
+<ul>
+<li><a href="#outcomes">Learning outcomes</a></li>
+<li><a href="#functions"><b>1</b> Functions</a></li>
+<li><a href="#byref"><b>2</b> Value vs reference</a></li>
+<li><a href="#recursion"><b>3</b> Recursion</a></li>
+<li><a href="#try">Try these</a></li>
+<li><a href="#practice">Practice quiz</a></li>
+</ul>
+</aside>
+<article class="notes">
+
+<section id="outcomes" class="card-note">
+<h2>Learning outcomes</h2>
+<p>By the end of this topic you should be able to:</p>
+<ul><li>declare (prototype), define and call functions;</li><li>pass arguments by value and by reference, and return values;</li><li>use default arguments, overloading and local/global scope;</li><li>write recursive functions with a base case.</li></ul>
+<p class="muted-note">Functions put the 'divide and conquer' and 'high cohesion' principles of Topic 1.2 into practice.</p></section>
+<section id="functions">
+<h2><span class="num">1</span> Functions</h2>
+<p>A <strong>function</strong> is a named block of code that does one task. Functions let you divide and conquer, reuse code, and test parts separately. main() is itself a function.</p>
+<p><strong>Three parts of a function</strong></p>
+<div class="codebox"><div class="codehead"><span>circle_area.cpp</span><button type="button" class="copybtn" data-target="code3">Copy</button></div><pre class="code" id="code3"><code>#include &lt;iostream&gt;
+using namespace std;
+
+double circleArea(double d);          // 1. prototype (declaration)
+
+int main()
+{
+    double dia = 0.05;
+    cout &lt;&lt; circleArea(dia) &lt;&lt; endl;  // 2. call (dia is the argument)
+    return 0;
+}
+
+double circleArea(double d)           // 3. definition (d is the parameter)
+{
+    const double PI = 3.14159265;
+    return PI * d * d / 4.0;
+}</code></pre></div><div class="codeout"><span>Output</span><pre><code>0.0019635</code></pre></div>
+<ul>
+<li><p>The <strong>return type</strong> is the type of value sent back; void means nothing is returned.</p></li>
+<li><p>A <strong>prototype</strong> tells the compiler the name, return type and parameter types before the function is used. It is needed when the definition comes after main.</p></li>
+<li><p><strong>Arguments</strong> (actual parameters) are the values in the call; <strong>parameters</strong> (formal parameters) are the variables in the definition.</p></li>
+</ul>
+<p><strong>Passing arguments</strong></p>
+<table class="ftable">
+
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>Syntax</th>
+<th>Effect</th>
+<th>Use when</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>By value</td>
+<td>void f(double x)</td>
+<td>Function gets a copy; the caller's variable cannot change</td>
+<td>Inputs only</td>
+</tr>
+<tr class="even">
+<td>By reference</td>
+<td>void f(double &amp;x)</td>
+<td>Function works on the caller's variable itself</td>
+<td>The function must return more than one result, or change the argument</td>
+</tr>
+<tr class="odd">
+<td>By const reference</td>
+<td>void f(const string &amp;s)</td>
+<td>No copy, but cannot be changed</td>
+<td>Large objects passed as inputs</td>
+</tr>
+<tr class="even">
+<td>By pointer</td>
+<td>void f(double *p)</td>
+<td>Function gets the address</td>
+<td>C-style code; arrays</td>
+</tr>
+</tbody>
+</table>
+<div class="codebox"><div class="codehead"><span>pass by reference</span><button type="button" class="copybtn" data-target="code4">Copy</button></div><pre class="code" id="code4"><code>void swapValues(double &amp;a, double &amp;b)   // by reference
+{
+    double temp = a;
+    a = b;
+    b = temp;
+}
+
+void polarToCart(double r, double th, double &amp;x, double &amp;y)
+{
+    x = r * cos(th);    // two results returned through references
+    y = r * sin(th);
+}</code></pre></div>
+<p><strong>Default arguments</strong>: double pressure(double h, double rho = 1000.0, double g = 9.81) { return rho * g * h; } can be called as pressure(2.0) or pressure(2.0, 850.0).</p>
+<p><strong>Function overloading</strong>: several functions may share a name if their parameter lists differ.</p>
+<div class="codebox"><div class="codehead"><span>overloading</span><button type="button" class="copybtn" data-target="code5">Copy</button></div><pre class="code" id="code5"><code>double area(double r);                 // circle
+double area(double b, double h);       // rectangle</code></pre></div>
+<p><strong>Scope and lifetime</strong></p>
+<ul>
+<li><p>A <strong>local variable</strong> is declared inside a block and exists only there.</p></li>
+<li><p>A <strong>global variable</strong> is declared outside all functions and is visible everywhere after its declaration. Avoid globals: they increase coupling.</p></li>
+<li><p>A <strong>static local variable</strong> keeps its value between calls.</p></li>
+</ul>
+<p><strong>inline functions</strong> ask the compiler to paste the body at the call point to save call overhead for very short functions.</p>
+</section>
+<section id="byref">
+<h2><span class="num">2</span> By value vs by reference</h2>
+<div class="codebox"><div class="codehead"><span>functions_ref.cpp</span><button type="button" class="copybtn" data-target="code1">Copy</button></div><pre class="code" id="code1"><code>// Pass by value vs by reference, default arguments and overloading
+#include &lt;iostream&gt;
+#include &lt;cmath&gt;
+using namespace std;
+
+void swapValues(double &amp;a, double &amp;b)          // by reference: changes the caller&#x27;s variables
+{
+    double temp = a;
+    a = b;
+    b = temp;
+}
+
+void polarToCart(double r, double th, double &amp;x, double &amp;y)
+{
+    x = r * cos(th);                           // two results returned through references
+    y = r * sin(th);
+}
+
+double pressure(double h, double rho = 1000.0, double g = 9.81)   // default arguments
+{
+    return rho * g * h;                        // hydrostatic pressure (Pa)
+}
+
+double area(double r)            { return 3.14159265 * r * r; }   // circle
+double area(double b, double h)  { return b * h; }                // rectangle (overload)
+
+int main()
+{
+    double p = 2.0, q = 5.0;
+    swapValues(p, q);
+    cout &lt;&lt; &quot;After swap: p = &quot; &lt;&lt; p &lt;&lt; &quot;, q = &quot; &lt;&lt; q &lt;&lt; endl;
+
+    double x, y;
+    polarToCart(10.0, 3.14159265 / 6.0, x, y);      // 10 N at 30 degrees
+    cout &lt;&lt; &quot;Components: x = &quot; &lt;&lt; x &lt;&lt; &quot;, y = &quot; &lt;&lt; y &lt;&lt; endl;
+
+    cout &lt;&lt; &quot;Water, 2 m deep: &quot; &lt;&lt; pressure(2.0) &lt;&lt; &quot; Pa\n&quot;;
+    cout &lt;&lt; &quot;Oil (850 kg/m^3), 2 m deep: &quot; &lt;&lt; pressure(2.0, 850.0) &lt;&lt; &quot; Pa\n&quot;;
+
+    cout &lt;&lt; &quot;Circle r = 1: &quot; &lt;&lt; area(1.0) &lt;&lt; &quot;,  rectangle 2 x 3: &quot; &lt;&lt; area(2.0, 3.0) &lt;&lt; endl;
+    return 0;
+}</code></pre></div><div class="codeout"><span>Output</span><pre><code>After swap: p = 5, q = 2
+Components: x = 8.66025, y = 5
+Water, 2 m deep: 19620 Pa
+Oil (850 kg/m^3), 2 m deep: 16677 Pa
+Circle r = 1: 3.14159,  rectangle 2 x 3: 6</code></pre></div>
+</section>
+<section id="recursion">
+<h2><span class="num">3</span> Recursion</h2>
+<p>A <strong>recursive function</strong> calls itself. Every recursive function needs:</p>
+<ol type="1">
+<li><p>a <strong>base case</strong> that returns an answer without recursion (otherwise it never stops and the stack overflows); and</p></li>
+<li><p>a <strong>recursive case</strong> that moves closer to the base case.</p></li>
+</ol>
+<div class="codebox"><div class="codehead"><span>recursion</span><button type="button" class="copybtn" data-target="code6">Copy</button></div><pre class="code" id="code6"><code>long long factorial(int n)          // n! = n * (n-1)!
+{
+    if (n &lt;= 1) return 1;           // base case
+    return n * factorial(n - 1);    // recursive case
+}
+
+int fibonacci(int n)                // 0 1 1 2 3 5 8 ...
+{
+    if (n &lt; 2) return n;
+    return fibonacci(n - 1) + fibonacci(n - 2);
+}
+
+int gcd(int a, int b)               // Euclid: gcd(48, 18) = 6
+{
+    return (b == 0) ? a : gcd(b, a % b);
+}</code></pre></div>
+<p>Trace of factorial(4): 4 × factorial(3) → 4 × 3 × factorial(2) → 4 × 3 × 2 × factorial(1) → 4 × 3 × 2 × 1 = 24.</p>
+<p><strong>Recursion vs iteration</strong>: recursion is often shorter and matches the mathematics (factorials, tree structures, binary search, divide-and-conquer sorting). Iteration (loops) uses less memory and is usually faster. The recursive Fibonacci above repeats work many times; a loop is far faster for large n.</p><p>A tested program with factorial, Fibonacci, the greatest common divisor and powers:</p><div class="codebox"><div class="codehead"><span>recursion.cpp</span><button type="button" class="copybtn" data-target="code2">Copy</button></div><pre class="code" id="code2"><code>// Recursive functions: factorial, Fibonacci, greatest common divisor, power
+#include &lt;iostream&gt;
+using namespace std;
+
+long long factorial(int n)               // n! = n * (n-1)!
+{
+    if (n &lt;= 1) return 1;                // base case
+    return n * factorial(n - 1);         // recursive case
+}
+
+int fibonacci(int n)                     // 0 1 1 2 3 5 8 ...
+{
+    if (n &lt; 2) return n;
+    return fibonacci(n - 1) + fibonacci(n - 2);
+}
+
+int gcd(int a, int b)                    // Euclid&#x27;s algorithm
+{
+    return (b == 0) ? a : gcd(b, a % b);
+}
+
+double power(double x, int n)            // x^n for n &gt;= 0
+{
+    if (n == 0) return 1.0;              // base case
+    return x * power(x, n - 1);
+}
+
+int main()
+{
+    cout &lt;&lt; &quot;4! = &quot; &lt;&lt; factorial(4) &lt;&lt; &quot;,  10! = &quot; &lt;&lt; factorial(10) &lt;&lt; endl;
+    cout &lt;&lt; &quot;First 10 Fibonacci numbers: &quot;;
+    for (int i = 0; i &lt; 10; i++) cout &lt;&lt; fibonacci(i) &lt;&lt; &quot; &quot;;
+    cout &lt;&lt; &quot;\ngcd(48, 18) = &quot; &lt;&lt; gcd(48, 18) &lt;&lt; endl;
+    cout &lt;&lt; &quot;2^3 = &quot; &lt;&lt; power(2.0, 3) &lt;&lt; endl;
+    return 0;
+}</code></pre></div><div class="codeout"><span>Output</span><pre><code>4! = 24,  10! = 3628800
+First 10 Fibonacci numbers: 0 1 1 2 3 5 8 13 21 34 
+gcd(48, 18) = 6
+2^3 = 8</code></pre></div>
+</section>
+<section id="try">
+<h2>Try these yourself</h2>
+<p class="muted-note">Revision questions in the style of MEC1205 tests and exams.</p>
+<ol><li>Write a function <code>double stress(double F, double A)</code> and use it in main.</li><li>Write a function that swaps two doubles. Why must it use references?</li><li>Write a recursive function for the sum 1 + 2 + … + n. What is the base case?</li></ol>
+</section>
+<section id="practice">
+<h2>Practice quiz</h2>
+<p class="muted-note">10 questions with instant feedback.</p>
+<div class="panel pq" id="quiz-root"></div>
+</section>
+
+
+<nav class="lesson-nav">
+<a class="btn ghost" href="/academy/computer-applications-in-engineering/module-5/loops/">← 5.4 Loops: while, do–while and for</a>
+<a class="btn orange" href="/academy/computer-applications-in-engineering/module-5/arrays-and-strings/">Next: 5.6 Arrays, strings and vectors →</a>
+</nav>
+<p class="refline">Further reading: J. N. Arineitwe, MEC1205 lecture notes, Topic 5, Programming in C++ (Lecture 8).</p>
+</article>
+</div></section>
+</main>
+<footer><div class="wrap footmain"><a class="brand brand-image" href="/" aria-label="Kinetra Engineering Solutions home"><img src="/logo.svg" alt="Kinetra Engineering Solutions — Engineering That Delivers"></a><p>Engineering That Delivers.</p><a class="ytlink" href="https://www.youtube.com/@SparkTechUg" target="_blank" rel="noopener">▶ SparkTechUg on YouTube</a><a href="#top" onclick="window.scrollTo(0,0);return false">Back to top ↑</a></div><div class="wrap footbottom"><span>© <span id="year"></span> Kinetra Engineering Solutions</span><span>Electrical • Mechanical • Energy • Water • Automation</span></div></footer>
+<a class="whatsapp-float" href="https://wa.me/256705115418?text=Hello%20Kinetra%20Engineering%20Solutions%2C%20I%20would%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noopener noreferrer" aria-label="Chat with Kinetra Engineering Solutions on WhatsApp"><span class="whatsapp-symbol" aria-hidden="true">✆</span><span>Chat on WhatsApp</span></a>
+<script>
+window.KINETRA_QUIZ = {
+"title": "Computer Applications in Engineering, 5.5 Functions and recursion",
+"url": "https://kinetra-engineering-solutions.pages.dev/academy/computer-applications-in-engineering/module-5/functions-and-recursion/",
+"questions": [
+{
+"type": "mcq",
+"q": "A function prototype tells the compiler:",
+"o": [
+"The function's body",
+"Its name, return type and parameter types",
+"Where the .exe is",
+"Nothing"
+],
+"a": [
+1
+],
+"e": "e.g. double area(double r); placed before main."
+},
+{
+"type": "mcq",
+"q": "A function that returns nothing has return type:",
+"o": [
+"int",
+"null",
+"void",
+"empty"
+],
+"a": [
+2
+],
+"e": "void means the function only does a job, such as printing, and gives nothing back."
+},
+{
+"type": "mcq",
+"q": "void f(int &x) { x = 10; } — after f(a), a is:",
+"o": [
+"Unchanged",
+"10",
+"0",
+"An error"
+],
+"a": [
+1
+],
+"e": "Pass by reference changes the caller's variable."
+},
+{
+"type": "mcq",
+"q": "void g(int x) { x = 10; } — after g(a) with a = 3, a is:",
+"o": [
+"3",
+"10",
+"0",
+"Error"
+],
+"a": [
+0
+],
+"e": "Pass by value works on a copy."
+},
+{
+"type": "num",
+"q": "Recursive fact(n) = n × fact(n − 1) with fact(0) = 1. What is fact(5)?",
+"a": 120,
+"unit": "",
+"e": "5 × 4 × 3 × 2 × 1 = 120."
+},
+{
+"type": "num",
+"q": "fib(0) = 0, fib(1) = 1, fib(n) = fib(n−1) + fib(n−2). What is fib(7)?",
+"a": 13,
+"unit": "",
+"e": "0, 1, 1, 2, 3, 5, 8, 13."
+},
+{
+"type": "mcq",
+"q": "A recursive function without a base case causes:",
+"o": [
+"Faster code",
+"Infinite recursion (stack overflow)",
+"A syntax error",
+"Nothing"
+],
+"a": [
+1
+],
+"e": "Each call waits on the next one, so the call stack fills up until the program crashes."
+},
+{
+"type": "mcq",
+"q": "Two functions called area with different parameter lists is:",
+"o": [
+"Overriding",
+"Overloading",
+"Recursion",
+"An error"
+],
+"a": [
+1
+],
+"e": "The compiler chooses by the argument types."
+},
+{
+"type": "num",
+"q": "double f(double x, double k = 2) { return k*x; } — what is f(5)?",
+"a": 10,
+"unit": "",
+"e": "The default argument k = 2 is used."
+},
+{
+"type": "mcq",
+"q": "A variable declared inside a function is:",
+"o": [
+"Global",
+"Local to that function",
+"Static by default",
+"Visible everywhere"
+],
+"a": [
+1
+],
+"e": "It exists only while the function runs and can't be seen from other functions."
+}
+]
+};
+</script>
+<script src="/academy/quiz.js"></script>
+<script>
+document.querySelectorAll('.copybtn').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.target).innerText;
+if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)})}})});
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c9ba6150a204d418b6484aaf4686e9b"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>

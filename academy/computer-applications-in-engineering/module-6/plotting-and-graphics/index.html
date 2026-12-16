@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Computer Applications in Engineering (MEC1205), Topic 6.6: Lab 6: Computer graphics and plotting. Notes, tested C++ code, worked exam answers and a practice quiz.">
+<meta name="theme-color" content="#0b1f33">
+<meta property="og:title" content="Lab 6: Computer graphics and plotting | Computer Applications in Engineering | Kinetra Academy">
+<meta property="og:description" content="C++ lab for engineers: text-mode plotting and computer graphics basics, with tested code and a quiz.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kinetra-engineering-solutions.pages.dev/academy/computer-applications-in-engineering/module-6/plotting-and-graphics/">
+<title>6.6 Lab 6: Computer graphics and plotting | Computer Applications in Engineering | Kinetra Academy</title>
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/academy/academy.css"><link rel="stylesheet" href="/academy/vendor/katex/katex.min.css">
+<script src="/script.js" defer></script>
+</head>
+<body>
+<header class="header"><nav class="nav wrap">
+<a class="brand brand-image" href="/" aria-label="Kinetra Engineering Solutions home"><img src="/logo.svg" alt="Kinetra Engineering Solutions — Engineering That Delivers"></a>
+<button id="menuToggle" class="menu" aria-expanded="false" aria-label="Open navigation">☰</button>
+<div id="navLinks" class="links"><a href="/#home">Home</a><a href="/#about">About</a><a href="/#services">Services</a><a href="/#projects">Our Work</a><a class="active" href="/academy/">Academy</a><a class="navcta" href="/#contact">Request a Quote ↗</a></div>
+</nav></header>
+<main>
+<section class="page-hero"><div class="grid"></div><div class="wrap">
+<p class="crumbs"><a href="/academy/">Kinetra Academy</a> / <a href="/academy/computer-applications-in-engineering/">Computer Applications in Engineering</a> / Module 6</p>
+<p class="eyebrow">MEC1205 · MODULE 6 · TOPIC 6.6</p>
+<h1>Lab 6: Computer graphics and <em>plotting results.</em></h1>
+<p class="lead">Plot y = sin x as a text-mode graph in C++, and learn how engineers plot results from CSV files with Excel, gnuplot or graphics libraries.</p>
+</div></section>
+<section class="academy-main"><div class="wrap lesson">
+<aside class="toc" aria-label="On this page">
+<p class="eyebrow dark">ON THIS PAGE</p>
+<ul>
+<li><a href="#outcomes">Learning outcomes</a></li>
+<li><a href="#lab"><b>1</b> The lab</a></li>
+<li><a href="#tools"><b>2</b> Plotting real results</a></li>
+<li><a href="#try">Try these</a></li>
+<li><a href="#practice">Practice quiz</a></li>
+</ul>
+</aside>
+<article class="notes">
+
+<section id="outcomes" class="card-note">
+<h2>Learning outcomes</h2>
+<p>By the end of this topic you should be able to:</p>
+<ul><li>map data coordinates to screen (character) coordinates;</li><li>produce a text-mode plot of a function;</li><li>describe ways to plot results from C++ (CSV + Excel, gnuplot, graphics libraries).</li></ul>
+<p class="muted-note">Every program was compiled with g++ and the output shown is from a real run.</p></section>
+<section id="lab">
+<h2><span class="num">1</span> The lab: problem, method and program</h2>
+<div class="callout"><b>Lab report format.</b> For each exercise write: aim; theory and formula; algorithm (flowchart or pseudocode); documented code; output; a check against the exact or hand answer; and a discussion of errors.</div><p>Engineers present results as graphs. From C++ there are three practical routes:</p>
+<table class="ftable">
+
+<thead>
+<tr class="header">
+<th>Route</th>
+<th>How</th>
+<th>Best for</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Text-mode plot</td>
+<td>Print characters in rows and columns with cout</td>
+<td>Quick checks in the console; no extra software</td>
+</tr>
+<tr class="even">
+<td>Export to CSV, plot elsewhere</td>
+<td>Write x,y lines with ofstream (as Lab 4 does with cooling.csv), open in Excel or gnuplot</td>
+<td>Report-quality graphs (most common in practice)</td>
+</tr>
+<tr class="odd">
+<td>Graphics library</td>
+<td>Draw pixels, lines and shapes in a window: graphics.h (WinBGIm in Code::Blocks/Dev-C++), SFML, or OpenGL</td>
+<td>Animations, simulations, interactive programs</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Text-mode plot of y = sin x</strong> – the function value is scaled to a screen column:</p>
+<div class="codebox"><div class="codehead"><span>lab6_sine.cpp</span><button type="button" class="copybtn" data-target="code1">Copy</button></div><pre class="code" id="code1"><code>// Lab 6: text-mode graph of y = sin(x) for 0 &lt;= x &lt;= 2*pi
+#include &lt;iostream&gt;
+#include &lt;cmath&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main()
+{
+    const double PI = 3.14159265;
+    const int WIDTH = 41;                       // columns for y = -1 ... +1
+    for (int i = 0; i &lt;= 16; i++) {
+        double x = i * 2.0 * PI / 16.0;
+        double y = sin(x);
+        int col = static_cast&lt;int&gt;(round((y + 1.0) / 2.0 * (WIDTH - 1)));
+        string line(WIDTH, &#x27; &#x27;);
+        line[WIDTH / 2] = &#x27;|&#x27;;                  // the x-axis (y = 0)
+        line[col] = &#x27;*&#x27;;
+        cout &lt;&lt; line &lt;&lt; endl;
+    }
+    return 0;
+}</code></pre></div><div class="codeout"><span>Output</span><pre><code>                    *                    
+                    |       *            
+                    |             *      
+                    |                 *  
+                    |                   *
+                    |                 *  
+                    |             *      
+                    |       *            
+                    *                    
+            *       |                    
+      *             |                    
+  *                 |                    
+*                   |                    
+  *                 |                    
+      *             |                    
+            *       |                    
+                    *</code></pre></div>
+<p>The output is a sine wave drawn sideways (x runs down the page): stars swing to the right of the axis for 0 &lt; x &lt; π and to the left for π &lt; x &lt; 2π.</p>
+<p><strong>With graphics.h (WinBGIm, Windows only)</strong> the core calls are: initwindow(640, 480); to open a window; line(x1, y1, x2, y2);, circle(x, y, r);, rectangle(l, t, r, b);, putpixel(x, y, COLOR);, outtextxy(x, y, "label");, setcolor(RED);; then getch(); closegraph();. Screen y grows <strong>downwards</strong>, so plot a value y at row y0 - scale * y.</p>
+<p><strong>Plotting Lab 4 in Excel</strong>: open cooling.csv → select all columns → Insert → Scatter with smooth lines. The Euler curve sits visibly below the RK4 and exact curves, which lie on top of each other.</p>
+</section>
+<section id="tools">
+<h2><span class="num">2</span> Plotting real results</h2>
+<ul><li><b>CSV + Excel:</b> write <code>t,T</code> rows to a file (Lab 4) and insert a scatter chart.</li><li><b>gnuplot:</b> <code>plot 'cooling.csv' using 1:2 with lines</code>.</li><li><b>Graphics libraries:</b> in Code::Blocks, WinBGIm (<code>graphics.h</code>) draws lines and circles in a window; SFML and SDL are modern options.</li></ul>
+</section>
+<section id="try">
+<h2>Try these yourself</h2>
+<p class="muted-note">Revision questions in the style of MEC1205 tests and exams.</p>
+<ol><li>Change Lab 6 to plot the cooling curve of Lab 4.</li><li>Add x-axis tick marks every π/2.</li></ol>
+</section>
+<section id="practice">
+<h2>Practice quiz</h2>
+<p class="muted-note">10 questions with instant feedback.</p>
+<div class="panel pq" id="quiz-root"></div>
+</section>
+
+
+<nav class="lesson-nav">
+<a class="btn ghost" href="/academy/computer-applications-in-engineering/module-6/curve-fitting/">← 6.5 Lab 5: Curve fitting</a>
+<a class="btn orange" href="/academy/computer-applications-in-engineering/">Next: Back to the course outline →</a>
+</nav>
+<p class="refline">Further reading: J. N. Arineitwe, MEC1205 lecture notes, Topic 6, Laboratory exercises (Lectures 12–14).</p>
+</article>
+</div></section>
+</main>
+<footer><div class="wrap footmain"><a class="brand brand-image" href="/" aria-label="Kinetra Engineering Solutions home"><img src="/logo.svg" alt="Kinetra Engineering Solutions — Engineering That Delivers"></a><p>Engineering That Delivers.</p><a class="ytlink" href="https://www.youtube.com/@SparkTechUg" target="_blank" rel="noopener">▶ SparkTechUg on YouTube</a><a href="#top" onclick="window.scrollTo(0,0);return false">Back to top ↑</a></div><div class="wrap footbottom"><span>© <span id="year"></span> Kinetra Engineering Solutions</span><span>Electrical • Mechanical • Energy • Water • Automation</span></div></footer>
+<a class="whatsapp-float" href="https://wa.me/256705115418?text=Hello%20Kinetra%20Engineering%20Solutions%2C%20I%20would%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noopener noreferrer" aria-label="Chat with Kinetra Engineering Solutions on WhatsApp"><span class="whatsapp-symbol" aria-hidden="true">✆</span><span>Chat on WhatsApp</span></a>
+<script>
+window.KINETRA_QUIZ = {
+"title": "Computer Applications in Engineering, 6.6 Lab 6: Computer graphics and plotting",
+"url": "https://kinetra-engineering-solutions.pages.dev/academy/computer-applications-in-engineering/module-6/plotting-and-graphics/",
+"questions": [
+{
+"type": "mcq",
+"q": "In Lab 6 each row of the plot represents:",
+"o": [
+"A value of y",
+"A step in x",
+"An error",
+"A pixel"
+],
+"a": [
+1
+],
+"e": "The x-axis runs down the screen, one row per x value, and y is shown by the column of the *."
+},
+{
+"type": "num",
+"q": "Mapping y in [−1, 1] onto columns 0–40: which column is y = 0?",
+"a": 20,
+"unit": "",
+"e": "(0 + 1)/2 × 40 = 20."
+},
+{
+"type": "num",
+"q": "…and y = 1?",
+"a": 40,
+"unit": "",
+"e": "Column = (y + 1)/2 × 40 = 40."
+},
+{
+"type": "mcq",
+"q": "The simplest way to plot C++ results in Excel is to:",
+"o": [
+"Write a CSV file",
+"Print to the screen",
+"Use pointers",
+"Use recursion"
+],
+"a": [
+0
+],
+"e": "Write x,y rows, open the file in Excel and insert a scatter chart."
+},
+{
+"type": "mcq",
+"q": "graphics.h (WinBGIm) is used to:",
+"o": [
+"Read files",
+"Draw lines and shapes in a window",
+"Sort arrays",
+"Handle exceptions"
+],
+"a": [
+1
+],
+"e": "WinBGIm opens a graphics window in which you can draw lines, circles and text."
+},
+{
+"type": "mcq",
+"q": "Converting a value to a screen position is called:",
+"o": [
+"Scaling (mapping) coordinates",
+"Compiling",
+"Linking",
+"Hashing"
+],
+"a": [
+0
+],
+"e": "Scale and shift each value so its range fits the rows and columns of the screen."
+},
+{
+"type": "num",
+"q": "sin(π/2) = ?",
+"a": 1,
+"unit": "",
+"e": "The sine wave peaks at x = π/2."
+},
+{
+"type": "mcq",
+"q": "A text-mode plot is drawn with:",
+"o": [
+"Characters such as * and |",
+"Pixels only",
+"Sound",
+"Files only"
+],
+"a": [
+0
+],
+"e": "Each character position acts as one coarse 'pixel'."
+},
+{
+"type": "mcq",
+"q": "Why does an engineer plot results?",
+"o": [
+"To spot trends and errors quickly",
+"To slow the program",
+"Required by C++",
+"No reason"
+],
+"a": [
+0
+],
+"e": "A graph shows a trend, a mistake or an odd value at a glance, which a table of numbers hides."
+},
+{
+"type": "mcq",
+"q": "gnuplot's 'using 1:2' means:",
+"o": [
+"Columns 1 and 2 as x and y",
+"Lines 1 and 2",
+"Two files",
+"Rows 1–2"
+],
+"a": [
+0
+],
+"e": "Column 1 is plotted on the x-axis and column 2 on the y-axis."
+}
+]
+};
+</script>
+<script src="/academy/quiz.js"></script>
+<script>
+document.querySelectorAll('.copybtn').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.target).innerText;
+if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)})}})});
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c9ba6150a204d418b6484aaf4686e9b"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>

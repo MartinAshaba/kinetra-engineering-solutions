@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Computer Applications in Engineering (MEC1205), Topic 1.1: Computer organisation and hardware. Notes, tested C++ code, worked exam answers and a practice quiz.">
+<meta name="theme-color" content="#0b1f33">
+<meta property="og:title" content="Computer organisation and hardware | Computer Applications in Engineering | Kinetra Academy">
+<meta property="og:description" content="Free notes and a practice quiz on computer organisation: hardware components, buses, the instruction cycle, memory types and number systems.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kinetra-engineering-solutions.pages.dev/academy/computer-applications-in-engineering/module-1/computer-organisation/">
+<title>1.1 Computer organisation and hardware | Computer Applications in Engineering | Kinetra Academy</title>
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/academy/academy.css"><link rel="stylesheet" href="/academy/vendor/katex/katex.min.css">
+<script src="/script.js" defer></script>
+</head>
+<body>
+<header class="header"><nav class="nav wrap">
+<a class="brand brand-image" href="/" aria-label="Kinetra Engineering Solutions home"><img src="/logo.svg" alt="Kinetra Engineering Solutions — Engineering That Delivers"></a>
+<button id="menuToggle" class="menu" aria-expanded="false" aria-label="Open navigation">☰</button>
+<div id="navLinks" class="links"><a href="/#home">Home</a><a href="/#about">About</a><a href="/#services">Services</a><a href="/#projects">Our Work</a><a class="active" href="/academy/">Academy</a><a class="navcta" href="/#contact">Request a Quote ↗</a></div>
+</nav></header>
+<main>
+<section class="page-hero"><div class="grid"></div><div class="wrap">
+<p class="crumbs"><a href="/academy/">Kinetra Academy</a> / <a href="/academy/computer-applications-in-engineering/">Computer Applications in Engineering</a> / Module 1</p>
+<p class="eyebrow">MEC1205 · MODULE 1 · TOPIC 1.1</p>
+<h1>Computer organisation <em>and hardware.</em></h1>
+<p class="lead">How a computer is built and how it runs a program: translators, the five classic components, buses, the instruction cycle, memory and number systems.</p>
+</div></section>
+<section class="academy-main"><div class="wrap lesson">
+<aside class="toc" aria-label="On this page">
+<p class="eyebrow dark">ON THIS PAGE</p>
+<ul>
+<li><a href="#outcomes">Learning outcomes</a></li>
+<li><a href="#layers"><b>1</b> Layered view</a></li>
+<li><a href="#software"><b>2</b> Software and languages</a></li>
+<li><a href="#hardware"><b>3</b> Five components</a></li>
+<li><a href="#bus"><b>4</b> System bus</a></li>
+<li><a href="#cycle"><b>5</b> Instruction cycle</a></li>
+<li><a href="#memory"><b>6</b> Memory</a></li>
+<li><a href="#numbers"><b>7</b> Number systems</a></li>
+<li><a href="#arch"><b>8</b> Architecture vs organisation</a></li>
+<li><a href="#examples">Worked examples</a></li>
+<li><a href="#try">Try these</a></li>
+<li><a href="#practice">Practice quiz</a></li>
+</ul>
+</aside>
+<article class="notes">
+
+<section id="outcomes" class="card-note">
+<h2>Learning outcomes</h2>
+<p>By the end of this topic you should be able to:</p>
+<ul><li>describe the layered view of a computer and the job of a compiler, assembler, interpreter and linker;</li><li>name the five classic hardware components and the three buses;</li><li>explain the fetch–decode–execute cycle and the registers it uses;</li><li>compare types of memory, and convert between binary, decimal and hexadecimal;</li><li>distinguish computer architecture from computer organisation.</li></ul>
+<p class="muted-note">This topic covers Module 1 of the course outline (Lectures 1–2).</p></section>
+<section id="layers">
+<h2><span class="num">1</span> The layered view of a computer</h2>
+<p>Think of a computer as three layers, from the user downwards:</p>
+<ol type="1">
+<li><p><strong>Application software</strong>: programs the user writes and runs (a C++ beam calculator, a spreadsheet, CAD).</p></li>
+<li><p><strong>System software</strong>: the operating system, compilers and assemblers. It manages the hardware and translates programs.</p></li>
+<li><p><strong>Hardware</strong>: the physical machine that runs binary instructions.</p></li>
+</ol>
+<p>The same task looks different at each level. A C++ statement such as temp = v[k]; becomes a few assembly instructions (for example lw <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">15</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">0</span><span class="mopen">(</span></span></span></span>2), "load word"), and each assembly instruction becomes a 32-bit binary word such as 10001100011000100000000000000000.</p>
+<table class="ftable">
+
+<thead>
+<tr class="header">
+<th>Translator</th>
+<th>Input</th>
+<th>Output</th>
+<th>How it works</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Compiler</td>
+<td>High-level source (C, C++)</td>
+<td>Object/machine code</td>
+<td>Translates the whole program at once, then runs it; reports all syntax errors before running</td>
+</tr>
+<tr class="even">
+<td>Assembler</td>
+<td>Assembly language</td>
+<td>Machine code</td>
+<td>One-to-one translation of mnemonics (ADD, LW) to binary</td>
+</tr>
+<tr class="odd">
+<td>Interpreter</td>
+<td>High-level source (Python, MATLAB scripts)</td>
+<td>Runs directly</td>
+<td>Translates and runs one statement at a time; stops at the first error</td>
+</tr>
+<tr class="even">
+<td>Linker</td>
+<td>Object files + libraries</td>
+<td>Executable (.exe)</td>
+<td>Joins your object code with library code (for example the code behind cout)</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="software">
+<h2><span class="num">2</span> Types of software and generations of languages</h2>
+<ul>
+<li><p><strong>System software</strong>: operating systems (Windows, Linux, Android), device drivers, utilities, compilers.</p></li>
+<li><p><strong>Application software</strong>: general-purpose (word processors, spreadsheets) and special-purpose (AutoCAD, ANSYS, MATLAB, SolidWorks).</p></li>
+<li><p><strong>Firmware</strong>: software stored permanently in ROM, for example the BIOS or the program in a washing-machine controller or a PLC.</p></li>
+</ul><h3>Generations of programming languages</h3><table class="ftable">
+
+<thead>
+<tr class="header">
+<th>Generation</th>
+<th>Type</th>
+<th>Example</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1GL</td>
+<td>Machine language</td>
+<td>10001100…</td>
+<td>Binary; fastest; machine-dependent; very hard to write</td>
+</tr>
+<tr class="even">
+<td>2GL</td>
+<td>Assembly language</td>
+<td>ADD R1, R2</td>
+<td>Mnemonics; needs an assembler; still machine-dependent</td>
+</tr>
+<tr class="odd">
+<td>3GL</td>
+<td>High-level, procedural</td>
+<td>C, C++, Fortran, Java</td>
+<td>English-like; portable; needs a compiler or interpreter</td>
+</tr>
+<tr class="even">
+<td>4GL</td>
+<td>Very high-level</td>
+<td>SQL, MATLAB</td>
+<td>Say <em>what</em> you want rather than <em>how</em></td>
+</tr>
+<tr class="odd">
+<td>5GL</td>
+<td>Logic / AI</td>
+<td>Prolog</td>
+<td>Problem stated as constraints and rules</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="hardware">
+<h2><span class="num">3</span> Hardware: the five classic components</h2>
+<figure class="fig beamfig"><svg viewBox="0 0 760 340" role="img" aria-label="The five classic components of a computer: input, output, memory, control unit and datapath"><defs><marker id="ara" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#0b1f33"/></marker></defs><g font-family="DM Sans,Arial" font-size="12.5" fill="#172b3b"><rect x="250" y="40" width="260" height="170" rx="8" fill="#f6fafb" stroke="#0b1f33" stroke-width="2"/><text x="380.0" y="129.0" text-anchor="middle" font-size="13" font-weight="700"></text><text x="380" y="30" text-anchor="middle" font-weight="700">CPU (processor)</text><rect x="270" y="60" width="220" height="55" rx="8" fill="#e3f4f2" stroke="#0d9b91" stroke-width="2"/><text x="380.0" y="84.5" text-anchor="middle" font-size="13" font-weight="700">Control unit</text><text x="380.0" y="100.5" text-anchor="middle" font-size="11" fill="#667886">fetches, decodes, sends signals</text><rect x="270" y="135" width="220" height="60" rx="8" fill="#fff3e3" stroke="#f5a13b" stroke-width="2"/><text x="380.0" y="162.0" text-anchor="middle" font-size="13" font-weight="700">Datapath</text><text x="380.0" y="178.0" text-anchor="middle" font-size="11" fill="#667886">ALU + registers (PC, IR, ACC…)</text><rect x="40" y="100" width="150" height="60" rx="8" fill="#e3f4f2" stroke="#0d9b91" stroke-width="2"/><text x="115.0" y="127.0" text-anchor="middle" font-size="13" font-weight="700">Input</text><text x="115.0" y="143.0" text-anchor="middle" font-size="11" fill="#667886">keyboard, sensors</text><rect x="570" y="100" width="150" height="60" rx="8" fill="#e3f4f2" stroke="#0d9b91" stroke-width="2"/><text x="645.0" y="127.0" text-anchor="middle" font-size="13" font-weight="700">Output</text><text x="645.0" y="143.0" text-anchor="middle" font-size="11" fill="#667886">screen, actuators</text><rect x="250" y="260" width="260" height="60" rx="8" fill="#eef1fb" stroke="#5a6fd6" stroke-width="2"/><text x="380.0" y="287.0" text-anchor="middle" font-size="13" font-weight="700">Memory</text><text x="380.0" y="303.0" text-anchor="middle" font-size="11" fill="#667886">instructions + data (RAM, ROM)</text><line x1="190" y1="130" x2="268" y2="130" stroke="#0b1f33" stroke-width="2" marker-end="url(#ara)"/><line x1="510" y1="130" x2="568" y2="130" stroke="#0b1f33" stroke-width="2" marker-end="url(#ara)"/><line x1="380" y1="212" x2="380" y2="258" stroke="#0b1f33" stroke-width="2" marker-start="url(#ara)" marker-end="url(#ara)"/><text x="392" y="240" font-size="11.5" fill="#667886">system bus: address, data, control</text></g></svg></figure><p>Every computer has five parts: <strong>input</strong>, <strong>output</strong>, <strong>memory</strong>, and a CPU made of the <strong>control unit</strong> and the <strong>datapath</strong>.</p>
+
+<p>basic computer organisation · 5 components</p>
+<p>Data enters through input, is processed in the CPU using instructions and data held in memory, and leaves through output; the CPU and memory exchange data both ways over the system bus.</p>
+<ul>
+<li><p><strong>Control unit (CU)</strong>: directs the processor. It fetches instructions, decodes them and sends control signals to the other parts.</p></li>
+<li><p><strong>Datapath</strong>: the arithmetic logic unit (ALU), the registers and the internal buses that let data flow between them. The ALU does arithmetic (+, −, ×, ÷) and logic (AND, OR, NOT, comparisons).</p></li>
+<li><p><strong>Registers</strong>: very small, very fast memory inside the CPU that holds data during an instruction. Examples: the program counter (PC, address of the next instruction), the instruction register (IR), the accumulator, and the memory address and memory data registers (MAR, MDR).</p></li>
+<li><p><strong>Memory subsystem</strong>: holds the instructions and data the CPU needs quickly.</p></li>
+<li><p><strong>I/O subsystem</strong>: sends and receives data between the computer and devices or networks. Without I/O, a computer cannot talk to anything.</p></li>
+</ul>
+<p>The <strong>microprocessor</strong> is a CPU built on a single integrated circuit (IC). A <strong>microcontroller</strong> (for example the ATmega328 in an Arduino, or the ESP32) puts the CPU, memory and I/O on one chip.</p>
+</section>
+<section id="bus">
+<h2><span class="num">4</span> The system bus</h2>
+<p>Components are linked by three buses:</p>
+<table class="ftable">
+
+<thead>
+<tr class="header">
+<th>Bus</th>
+<th>Carries</th>
+<th>Direction</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Address bus</td>
+<td>Memory or I/O addresses from the CPU</td>
+<td>One-way (CPU → memory/I/O)</td>
+</tr>
+<tr class="even">
+<td>Data bus</td>
+<td>The data itself</td>
+<td>Two-way</td>
+</tr>
+<tr class="odd">
+<td>Control bus</td>
+<td>Control and timing signals (read, write, clock, interrupt)</td>
+<td>Two-way</td>
+</tr>
+</tbody>
+</table>
+<p>The width of the address bus sets how much memory the CPU can address: an n-bit address bus reaches 2ⁿ locations. A 32-bit bus therefore reaches 2³² bytes = 4 GB.</p>
+</section>
+<section id="cycle">
+<h2><span class="num">5</span> The instruction (machine) cycle</h2>
+<figure class="fig beamfig"><svg viewBox="0 0 760 280" role="img" aria-label="The fetch, decode, execute instruction cycle"><defs><marker id="ara" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#0b1f33"/></marker></defs><g font-family="DM Sans,Arial" font-size="12.5" fill="#172b3b"><rect x="280" y="28" width="200" height="64" rx="8" fill="#e3f4f2" stroke="#0d9b91" stroke-width="2"/><text x="380.0" y="57.0" text-anchor="middle" font-size="14" font-weight="700">FETCH</text><text x="380.0" y="73.0" text-anchor="middle" font-size="11" fill="#667886">IR ← memory[PC];  PC ← PC + 1</text><rect x="480" y="178" width="200" height="64" rx="8" fill="#e3f4f2" stroke="#0d9b91" stroke-width="2"/><text x="580.0" y="207.0" text-anchor="middle" font-size="14" font-weight="700">DECODE</text><text x="580.0" y="223.0" text-anchor="middle" font-size="11" fill="#667886">CU works out the operation</text><rect x="80" y="178" width="200" height="64" rx="8" fill="#e3f4f2" stroke="#0d9b91" stroke-width="2"/><text x="180.0" y="207.0" text-anchor="middle" font-size="14" font-weight="700">EXECUTE</text><text x="180.0" y="223.0" text-anchor="middle" font-size="11" fill="#667886">ALU acts; result stored</text><path d="M482,85 Q585,110 585,176" fill="none" stroke="#0b1f33" stroke-width="2" marker-end="url(#ara)"/><path d="M478,226 Q380,270 282,226" fill="none" stroke="#0b1f33" stroke-width="2" marker-end="url(#ara)"/><path d="M178,176 Q178,110 278,85" fill="none" stroke="#0b1f33" stroke-width="2" marker-end="url(#ara)"/><text x="380" y="138" text-anchor="middle" fill="#667886" font-size="11.5">repeated for every instruction;</text><text x="380" y="154" text-anchor="middle" fill="#667886" font-size="11.5">at 3 GHz: 3 × 10⁹ clock cycles</text><text x="380" y="170" text-anchor="middle" fill="#667886" font-size="11.5">per second</text></g></svg></figure><p>The CPU repeats three steps for every instruction:</p>
+<ol type="1">
+<li><p><strong>Fetch</strong>: copy the instruction at the address in the PC from memory into the IR, then advance the PC.</p></li>
+<li><p><strong>Decode</strong>: the CU works out which operation is needed and how many operands to fetch.</p></li>
+<li><p><strong>Execute</strong>: the ALU or another unit carries out the operation, using operands from registers or memory, and stores the result.</p></li>
+</ol>
+<p>The clock speed (for example 3 GHz = 3 × 10⁹ cycles per second) sets how fast this cycle runs.</p>
+</section>
+<section id="memory">
+<h2><span class="num">6</span> Types of memory</h2>
+<table class="ftable">
+
+<thead>
+<tr class="header">
+<th>Memory</th>
+<th>Volatile?</th>
+<th>Key fact</th>
+<th>Typical use</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>SRAM (static RAM)</td>
+<td>Yes</td>
+<td>Holds data while powered; fast; uses flip-flops; expensive</td>
+<td>CPU cache</td>
+</tr>
+<tr class="even">
+<td>DRAM (dynamic RAM)</td>
+<td>Yes</td>
+<td>Stores bits as charge on capacitors; must be refreshed; cheaper</td>
+<td>Main memory</td>
+</tr>
+<tr class="odd">
+<td>ROM</td>
+<td>No</td>
+<td>Written once at manufacture; kept when power is off</td>
+<td>Boot firmware</td>
+</tr>
+<tr class="even">
+<td>PROM</td>
+<td>No</td>
+<td>Programmed once by the user; cannot be erased</td>
+<td>Firmware for microcontrollers</td>
+</tr>
+<tr class="odd">
+<td>EPROM</td>
+<td>No</td>
+<td>Erased by strong ultraviolet light through a window on the chip</td>
+<td>Older firmware chips</td>
+</tr>
+<tr class="even">
+<td>EEPROM / Flash</td>
+<td>No</td>
+<td>Erased and reprogrammed electrically</td>
+<td>BIOS, USB drives, microcontroller program memory</td>
+</tr>
+</tbody>
+</table><figure class="fig beamfig"><svg viewBox="0 0 760 270" role="img" aria-label="Memory hierarchy from registers to backup storage"><defs><marker id="ara" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#0b1f33"/></marker></defs><g font-family="DM Sans,Arial" font-size="12.5" fill="#172b3b"><rect x="230.0" y="30" width="140" height="40" rx="4" fill="#0d9b91" fill-opacity=".85"/><text x="300" y="55" text-anchor="middle" font-weight="700" fill="#fff">Registers</text><rect x="185.0" y="76" width="230" height="40" rx="4" fill="#2fa79d" fill-opacity=".85"/><text x="300" y="101" text-anchor="middle" font-weight="700" fill="#fff">Cache (SRAM)</text><rect x="140.0" y="122" width="320" height="40" rx="4" fill="#5ab8b0" fill-opacity=".85"/><text x="300" y="147" text-anchor="middle" font-weight="700" fill="#fff">Main memory (DRAM)</text><rect x="95.0" y="168" width="410" height="40" rx="4" fill="#8bcbc5" fill-opacity=".85"/><text x="300" y="193" text-anchor="middle" font-weight="700" fill="#0b1f33">SSD / hard disk</text><rect x="50.0" y="214" width="500" height="40" rx="4" fill="#bfe1dd" fill-opacity=".85"/><text x="300" y="239" text-anchor="middle" font-weight="700" fill="#0b1f33">Backup: tape, cloud</text><line x1="600" y1="250" x2="600" y2="40" stroke="#0b1f33" stroke-width="2" marker-end="url(#ara)"/><text x="612" y="60" font-size="11.5">faster, smaller,</text><text x="612" y="76" font-size="11.5">dearer per byte</text><text x="612" y="230" font-size="11.5">slower, larger,</text><text x="612" y="246" font-size="11.5">cheaper per byte</text></g></svg></figure><p>The <b>memory hierarchy</b> runs from fast, small and costly to slow, large and cheap: registers → cache (SRAM) → main memory (DRAM) → secondary storage (SSD, hard disk) → backup (tape, cloud).</p><p><b>Units of storage.</b> 1 bit = a 0 or 1; 1 byte = 8 bits; 1 KB = 1024 bytes; 1 MB = 1024 KB; 1 GB = 1024 MB.</p>
+</section>
+<section id="numbers">
+<h2><span class="num">7</span> Number systems: how data is stored</h2>
+<p>Computers store everything in binary (base 2). Programmers also use octal (base 8) and hexadecimal (base 16).</p>
+<ul>
+<li><p><strong>Binary to decimal</strong>: multiply each bit by its place value. 1011₂ = 1×8 + 0×4 + 1×2 + 1×1 = 11₁₀.</p></li>
+<li><p><strong>Decimal to binary</strong>: divide by 2 repeatedly and read the remainders from bottom to top. 13₁₀ → 13/2 = 6 r1, 6/2 = 3 r0, 3/2 = 1 r1, 1/2 = 0 r1 → 1101₂.</p></li>
+<li><p><strong>Hexadecimal</strong>: digits 0–9 and A–F (A = 10 … F = 15). Each hex digit is 4 bits, so 1101 0110₂ = D6₁₆.</p></li>
+<li><p><strong>Characters</strong> are stored as numbers using ASCII: 'A' = 65, 'a' = 97, '0' = 48.</p></li>
+</ul>
+</section>
+<section id="arch">
+<h2><span class="num">8</span> Computer architecture vs computer organisation</h2>
+<table class="ftable">
+
+<thead>
+<tr class="header">
+<th>Architecture (seen by the programmer)</th>
+<th>Organisation (hidden from the programmer)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Instruction set</td>
+<td>How each instruction is built in hardware</td>
+</tr>
+<tr class="even">
+<td>Data representation (word size, number formats)</td>
+<td>Control signals</td>
+</tr>
+<tr class="odd">
+<td>Memory addressing modes</td>
+<td>Memory technology used</td>
+</tr>
+<tr class="even">
+<td>I/O mechanisms</td>
+<td>Interfaces between units</td>
+</tr>
+</tbody>
+</table>
+<p>The <strong>instruction set architecture (ISA)</strong> is the link between the two. It defines the memory model, instruction formats, types and modes, and the registers and addressing. Given an ISA, software programmers and hardware engineers can work largely independently. Examples: x86 (Intel, AMD PCs), ARM (phones, many microcontrollers), MIPS (used in the lecture example).</p>
+</section>
+<section id="examples">
+<h2>Worked examples</h2>
+<p class="muted-note">Number conversions of the kind set in tests.</p>
+<div class="example">
+<h3>Example 1 · Decimal to binary and hexadecimal <span class="src">Revision question, Module 1</span></h3>
+<p>Convert <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7944em;vertical-align:-0.15em;"></span><span class="mord">4</span><span class="mord"><span class="mord">5</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">10</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> to binary and to hexadecimal.</p>
+<details><summary>Show answer</summary><div class="sol">
+<p>Divide by 2 and read the remainders upwards: 45/2 = 22 r1, 22/2 = 11 r0, 11/2 = 5 r1, 5/2 = 2 r1, 2/2 = 1 r0, 1/2 = 0 r1 → <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7944em;vertical-align:-0.15em;"></span><span class="mord">10110</span><span class="mord"><span class="mord">1</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>.</p><p>Group the bits in fours from the right: 0010 1101 → 2 and D → <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord">2</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">16</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>.</p><p>Check: <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">16</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">13</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">45</span></span></span></span> ✓</p>
+<p class="ans">45 = 101101₂ = 2D₁₆</p>
+</div></details>
+</div>
+<div class="example">
+<h3>Example 2 · Binary to decimal <span class="src">Revision question, Module 1</span></h3>
+<p>Convert <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7944em;vertical-align:-0.15em;"></span><span class="mord">1011</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">011</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> to decimal.</p>
+<details><summary>Show answer</summary><div class="sol">
+<p>Place values from the left: 128, 64, 32, 16, 8, 4, 2, 1.</p><p><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">128</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">32</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">16</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">4</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">182</span></span></span></span></p>
+<p class="ans">1011 0110₂ = 182₁₀ (B6₁₆)</p>
+</div></details>
+</div>
+<div class="example">
+<h3>Example 3 · Addressable memory </h3>
+<p>How much memory can a CPU with a 32-bit address bus reach? And with a 16-bit bus?</p>
+<details><summary>Show answer</summary><div class="sol">
+<p>An n-bit address bus has <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6644em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span></span></span></span> addresses, each one byte.</p><p>32 bits: <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">32</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">4</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">294</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">967</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">296</span></span></span></span> bytes <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.3669em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">4</span></span></span></span> GB. 16 bits: <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">16</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">65</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">536</span></span></span></span> bytes <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.3669em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">64</span></span></span></span> KB.</p>
+<p class="ans">4 GB; 64 KB</p>
+</div></details>
+</div>
+</section>
+<section id="try">
+<h2>Try these yourself</h2>
+<p class="muted-note">Revision questions in the style of MEC1205 tests and exams.</p>
+<ol><li>Name the five classic hardware components of a computer and state the role of each.</li><li>Describe the fetch–decode–execute cycle, naming the registers involved.</li><li>Distinguish SRAM from DRAM, and EPROM from EEPROM.</li><li>Explain the difference between computer architecture and computer organisation. Why is the ISA important?</li></ol>
+</section>
+<section id="practice">
+<h2>Practice quiz</h2>
+<p class="muted-note">10 questions with instant feedback.</p>
+<div class="panel pq" id="quiz-root"></div>
+</section>
+
+
+<nav class="lesson-nav">
+<a class="btn ghost" href="/academy/computer-applications-in-engineering/warm-up/">← Warm-up</a>
+<a class="btn orange" href="/academy/computer-applications-in-engineering/module-1/software-design/">Next: 1.2 Machine and software design principles →</a>
+</nav>
+<p class="refline">Further reading: J. N. Arineitwe, MEC1205 lecture notes, Topic 1, Machine and Software Design (Lectures 1–2).</p>
+</article>
+</div></section>
+</main>
+<footer><div class="wrap footmain"><a class="brand brand-image" href="/" aria-label="Kinetra Engineering Solutions home"><img src="/logo.svg" alt="Kinetra Engineering Solutions — Engineering That Delivers"></a><p>Engineering That Delivers.</p><a class="ytlink" href="https://www.youtube.com/@SparkTechUg" target="_blank" rel="noopener">▶ SparkTechUg on YouTube</a><a href="#top" onclick="window.scrollTo(0,0);return false">Back to top ↑</a></div><div class="wrap footbottom"><span>© <span id="year"></span> Kinetra Engineering Solutions</span><span>Electrical • Mechanical • Energy • Water • Automation</span></div></footer>
+<a class="whatsapp-float" href="https://wa.me/256705115418?text=Hello%20Kinetra%20Engineering%20Solutions%2C%20I%20would%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noopener noreferrer" aria-label="Chat with Kinetra Engineering Solutions on WhatsApp"><span class="whatsapp-symbol" aria-hidden="true">✆</span><span>Chat on WhatsApp</span></a>
+<script>
+window.KINETRA_QUIZ = {
+"title": "Computer Applications in Engineering, 1.1 Computer organisation and hardware",
+"url": "https://kinetra-engineering-solutions.pages.dev/academy/computer-applications-in-engineering/module-1/computer-organisation/",
+"questions": [
+{
+"type": "mcq",
+"q": "Which of these is NOT one of the five classic components of a computer?",
+"o": [
+"Input",
+"Datapath",
+"Compiler",
+"Memory"
+],
+"a": [
+2
+],
+"e": "The five are input, output, memory, control unit and datapath. A compiler is system software, not hardware."
+},
+{
+"type": "mcq",
+"q": "Which bus carries signals in one direction only?",
+"o": [
+"Data bus",
+"Address bus",
+"Control bus",
+"All three"
+],
+"a": [
+1
+],
+"e": "The address bus runs one way, from the CPU to memory or I/O. The data and control buses are two-way."
+},
+{
+"type": "num",
+"q": "How many gigabytes can a 32-bit address bus reach?",
+"a": 4,
+"unit": "GB",
+"e": "2³² bytes = 4 294 967 296 bytes = 4 GB."
+},
+{
+"type": "num",
+"q": "Convert 1011₂ to decimal.",
+"a": 11,
+"unit": "",
+"e": "1×8 + 0×4 + 1×2 + 1×1 = 11."
+},
+{
+"type": "num",
+"q": "Convert the binary number 1101 0110 to decimal.",
+"a": 214,
+"unit": "",
+"e": "128 + 64 + 16 + 4 + 2 = 214 (D6 in hexadecimal)."
+},
+{
+"type": "mcq",
+"q": "Which register holds the address of the next instruction?",
+"o": [
+"Instruction register (IR)",
+"Program counter (PC)",
+"Accumulator",
+"Memory data register (MDR)"
+],
+"a": [
+1
+],
+"e": "The PC points to the next instruction; the IR holds the instruction being decoded."
+},
+{
+"type": "mcq",
+"q": "Which memory is used for CPU cache?",
+"o": [
+"DRAM",
+"SRAM",
+"EPROM",
+"Hard disk"
+],
+"a": [
+1
+],
+"e": "SRAM is fast because it stores bits in flip-flops with no refresh, but it is expensive, so it is used for small caches."
+},
+{
+"type": "mcq",
+"q": "Which memory is erased and reprogrammed electrically?",
+"o": [
+"PROM",
+"EPROM",
+"EEPROM / Flash",
+"Mask ROM"
+],
+"a": [
+2
+],
+"e": "EEPROM and Flash are erased electrically; EPROM needs ultraviolet light; PROM cannot be erased."
+},
+{
+"type": "num",
+"q": "What is the ASCII code of the character 'A'?",
+"a": 65,
+"unit": "",
+"e": "'A' = 65, 'a' = 97, '0' = 48."
+},
+{
+"type": "multi",
+"q": "Which of these memories are volatile (lose data when power is off)? Select all that apply.",
+"o": [
+"SRAM",
+"DRAM",
+"ROM",
+"EPROM"
+],
+"a": [
+0,
+1
+],
+"e": "SRAM and DRAM are RAM and lose their contents without power; the ROM family keeps its data."
+}
+]
+};
+</script>
+<script src="/academy/quiz.js"></script>
+<script>
+document.querySelectorAll('.copybtn').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.target).innerText;
+if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)})}})});
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c9ba6150a204d418b6484aaf4686e9b"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>

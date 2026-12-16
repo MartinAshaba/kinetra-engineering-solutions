@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Computer Applications in Engineering (MEC1205), Topic 6.2: Lab 2: Numerical integration. Notes, tested C++ code, worked exam answers and a practice quiz.">
+<meta name="theme-color" content="#0b1f33">
+<meta property="og:title" content="Lab 2: Numerical integration | Computer Applications in Engineering | Kinetra Academy">
+<meta property="og:description" content="C++ lab for engineers: trapezoidal and Simpson's rule integration with tested code, worked examples and a quiz.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kinetra-engineering-solutions.pages.dev/academy/computer-applications-in-engineering/module-6/numerical-integration/">
+<title>6.2 Lab 2: Numerical integration | Computer Applications in Engineering | Kinetra Academy</title>
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/academy/academy.css"><link rel="stylesheet" href="/academy/vendor/katex/katex.min.css">
+<script src="/script.js" defer></script>
+</head>
+<body>
+<header class="header"><nav class="nav wrap">
+<a class="brand brand-image" href="/" aria-label="Kinetra Engineering Solutions home"><img src="/logo.svg" alt="Kinetra Engineering Solutions — Engineering That Delivers"></a>
+<button id="menuToggle" class="menu" aria-expanded="false" aria-label="Open navigation">☰</button>
+<div id="navLinks" class="links"><a href="/#home">Home</a><a href="/#about">About</a><a href="/#services">Services</a><a href="/#projects">Our Work</a><a class="active" href="/academy/">Academy</a><a class="navcta" href="/#contact">Request a Quote ↗</a></div>
+</nav></header>
+<main>
+<section class="page-hero"><div class="grid"></div><div class="wrap">
+<p class="crumbs"><a href="/academy/">Kinetra Academy</a> / <a href="/academy/computer-applications-in-engineering/">Computer Applications in Engineering</a> / Module 6</p>
+<p class="eyebrow">MEC1205 · MODULE 6 · TOPIC 6.2</p>
+<h1>Lab 2: Numerical integration, <em>trapezoidal and Simpson's rules.</em></h1>
+<p class="lead">Integrate e^(−x²) from 0 to 1 with the trapezoidal and Simpson's rules in C++, and see how the error falls as n grows.</p>
+</div></section>
+<section class="academy-main"><div class="wrap lesson">
+<aside class="toc" aria-label="On this page">
+<p class="eyebrow dark">ON THIS PAGE</p>
+<ul>
+<li><a href="#outcomes">Learning outcomes</a></li>
+<li><a href="#lab"><b>1</b> The lab</a></li>
+<li><a href="#examples">Worked examples</a></li>
+<li><a href="#try">Try these</a></li>
+<li><a href="#practice">Practice quiz</a></li>
+</ul>
+</aside>
+<article class="notes">
+
+<section id="outcomes" class="card-note">
+<h2>Learning outcomes</h2>
+<p>By the end of this topic you should be able to:</p>
+<ul><li>state and apply the trapezoidal and Simpson's 1/3 rules;</li><li>program them as functions;</li><li>compare their accuracy.</li></ul>
+<p class="muted-note">Every program was compiled with g++ and the output shown is from a real run.</p></section>
+<section id="lab">
+<h2><span class="num">1</span> The lab: problem, method and program</h2>
+<div class="callout"><b>Lab report format.</b> For each exercise write: aim; theory and formula; algorithm (flowchart or pseudocode); documented code; output; a check against the exact or hand answer; and a discussion of errors.</div><figure class="fig beamfig"><svg viewBox="0 0 720 320" role="img" aria-label="Trapezoidal rule with four strips under y = exp(-x squared)"><defs><marker id="ara" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#0b1f33"/></marker></defs><g font-family="DM Sans,Arial" font-size="12.5" fill="#172b3b"><rect x="60" y="20" width="640" height="255" fill="#fbfdfd" stroke="#d8e3e8"/><text x="60.0" y="291" text-anchor="middle" font-size="11" fill="#667886">0</text><text x="220.0" y="291" text-anchor="middle" font-size="11" fill="#667886">0.25</text><text x="380.0" y="291" text-anchor="middle" font-size="11" fill="#667886">0.5</text><text x="540.0" y="291" text-anchor="middle" font-size="11" fill="#667886">0.75</text><text x="700.0" y="291" text-anchor="middle" font-size="11" fill="#667886">1</text><text x="54" y="279.0" text-anchor="end" font-size="11" fill="#667886">0</text><text x="54" y="163.0909090909091" text-anchor="end" font-size="11" fill="#667886">0.5</text><text x="54" y="47.18181818181819" text-anchor="end" font-size="11" fill="#667886">1</text><text x="380.0" y="312" text-anchor="middle">x</text><text x="14" y="147.5" text-anchor="middle" transform="rotate(-90 14 147.5)">f(x) = e^(−x²)</text><polyline points="60.0,43.2 66.4,43.2 72.8,43.3 79.2,43.4 85.6,43.6 92.0,43.8 98.4,44.0 104.8,44.3 111.2,44.7 117.6,45.1 124.0,45.5 130.4,46.0 136.8,46.5 143.2,47.1 149.6,47.7 156.0,48.3 162.4,49.0 168.8,49.8 175.2,50.6 181.6,51.4 188.0,52.3 194.4,53.2 200.8,54.1 207.2,55.1 213.6,56.2 220.0,57.2 226.4,58.3 232.8,59.5 239.2,60.7 245.6,61.9 252.0,63.1 258.4,64.4 264.8,65.7 271.2,67.1 277.6,68.5 284.0,69.9 290.4,71.4 296.8,72.8 303.2,74.4 309.6,75.9 316.0,77.5 322.4,79.1 328.8,80.7 335.2,82.3 341.6,84.0 348.0,85.7 354.4,87.4 360.8,89.1 367.2,90.9 373.6,92.7 380.0,94.5 386.4,96.3 392.8,98.1 399.2,100.0 405.6,101.8 412.0,103.7 418.4,105.6 424.8,107.5 431.2,109.4 437.6,111.3 444.0,113.3 450.4,115.2 456.8,117.2 463.2,119.1 469.6,121.1 476.0,123.1 482.4,125.0 488.8,127.0 495.2,129.0 501.6,131.0 508.0,133.0 514.4,135.0 520.8,137.0 527.2,138.9 533.6,140.9 540.0,142.9 546.4,144.9 552.8,146.9 559.2,148.8 565.6,150.8 572.0,152.8 578.4,154.7 584.8,156.7 591.2,158.6 597.6,160.5 604.0,162.4 610.4,164.4 616.8,166.2 623.2,168.1 629.6,170.0 636.0,171.9 642.4,173.7 648.8,175.6 655.2,177.4 661.6,179.2 668.0,181.0 674.4,182.8 680.8,184.5 687.2,186.3 693.6,188.0 700.0,189.7" fill="none" stroke="#0d9b91" stroke-width="2.5"/><polygon points="60.0,275.0 60.0,43.2 220.0,57.2 220.0,275.0" fill="#f5a13b" fill-opacity=".22" stroke="#b4600a" stroke-width="1.5"/><polygon points="220.0,275.0 220.0,57.2 380.0,94.5 380.0,275.0" fill="#f5a13b" fill-opacity=".22" stroke="#b4600a" stroke-width="1.5"/><polygon points="380.0,275.0 380.0,94.5 540.0,142.9 540.0,275.0" fill="#f5a13b" fill-opacity=".22" stroke="#b4600a" stroke-width="1.5"/><polygon points="540.0,275.0 540.0,142.9 700.0,189.7 700.0,275.0" fill="#f5a13b" fill-opacity=".22" stroke="#b4600a" stroke-width="1.5"/><text x="412.0" y="54.8" fill="#b4600a">4 trapezoids, h = 0.25: I ≈ 0.74298 (exact 0.74682)</text></g></svg></figure><p><strong>Problem.</strong> Evaluate I = ∫₀¹ e^(−x²) dx, which has no elementary antiderivative. The exact value is 0.746824133.</p>
+<p>With n equal strips of width h = (b − a)/n and fᵢ = f(a + ih):</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.1389em;">T</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:3.0788em;vertical-align:-1.2777em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">h</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size4">[</span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">0</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.8011em;"><span style="top:-1.8723em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span><span style="top:-4.3em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span><span class="mbin mtight">−</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.2777em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size4">]</span></span></span></span></span></span></span></p>
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0576em;">S</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:3.1638em;vertical-align:-1.4138em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">3</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">h</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size4">[</span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">0</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">4</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.35em;"><span style="top:-1.8723em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mrel mtight">=</span><span class="mord mtight">1</span><span class="mpunct mtight">,</span><span class="mord mtight">3</span><span class="mpunct mtight">,</span><span class="mord mtight">5</span><span class="mpunct mtight">,</span><span class="minner mtight">…</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span><span style="top:-4.3em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.4138em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.35em;"><span style="top:-1.8723em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mrel mtight">=</span><span class="mord mtight">2</span><span class="mpunct mtight">,</span><span class="mord mtight">4</span><span class="mpunct mtight">,</span><span class="mord mtight">6</span><span class="mpunct mtight">,</span><span class="minner mtight">…</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span><span style="top:-4.3em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.4138em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size4">]</span></span></span></span></span></span></span></p>
+<p>Simpson's 1/3 rule needs an even number of strips.</p>
+<div class="codebox"><div class="codehead"><span>lab2_integration.cpp</span><button type="button" class="copybtn" data-target="code1">Copy</button></div><pre class="code" id="code1"><code>// Lab 2: integral of f(x) = exp(-x*x) from 0 to 1 (exact 0.746824...)
+#include &lt;iostream&gt;
+#include &lt;iomanip&gt;
+#include &lt;cmath&gt;
+using namespace std;
+
+double f(double x) { return exp(-x * x); }
+
+double trapezoidal(double a, double b, int n)
+{
+    double h = (b - a) / n, s = f(a) + f(b);
+    for (int i = 1; i &lt; n; i++) s += 2.0 * f(a + i * h);
+    return h / 2.0 * s;
+}
+
+double simpson(double a, double b, int n)      // n must be even
+{
+    double h = (b - a) / n, s = f(a) + f(b);
+    for (int i = 1; i &lt; n; i++)
+        s += (i % 2 == 1 ? 4.0 : 2.0) * f(a + i * h);
+    return h / 3.0 * s;
+}
+
+int main()
+{
+    const double EXACT = 0.746824132812427;
+    cout &lt;&lt; &quot;   n    Trapezoidal    Simpson 1/3\n&quot; &lt;&lt; fixed &lt;&lt; setprecision(8);
+    for (int n = 2; n &lt;= 32; n *= 2)
+        cout &lt;&lt; setw(4) &lt;&lt; n &lt;&lt; setw(15) &lt;&lt; trapezoidal(0, 1, n)
+             &lt;&lt; setw(15) &lt;&lt; simpson(0, 1, n) &lt;&lt; endl;
+    cout &lt;&lt; &quot;Exact          &quot; &lt;&lt; EXACT &lt;&lt; endl;
+    return 0;
+}</code></pre></div><div class="codeout"><span>Output</span><pre><code>   n    Trapezoidal    Simpson 1/3
+   2     0.73137025     0.74718043
+   4     0.74298410     0.74685538
+   8     0.74586561     0.74682612
+  16     0.74658460     0.74682426
+  32     0.74676425     0.74682414
+Exact          0.74682413</code></pre></div>
+<p><strong>Output</strong></p>
+
+<p><strong>Discussion.</strong> Each doubling of n cuts the trapezoidal error by about 4 (error ∝ h²) and Simpson's error by about 16 (error ∝ h⁴). With 8 strips Simpson's rule is already correct to 5 decimal places. Engineering use: area under an indicator diagram (work done), volume of earthworks, centroid of an irregular plate.</p>
+</section>
+<section id="examples">
+<h2>Worked examples (by hand)</h2>
+<p class="muted-note">Do these by hand first; the program must agree with them.</p>
+<div class="example">
+<h3>Example 1 · ∫₀^π sin x dx with n = 4 </h3>
+<p>Use <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">h</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">π</span><span class="mord">/4</span></span></span></span>. Exact answer: 2.</p>
+<details><summary>Show answer</summary><div class="sol">
+<p><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span></span></span></span>: 0, 0.7071, 1, 0.7071, 0.</p><p>Trapezoid: <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.2251em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8801em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">h</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mopen">[</span><span class="mord">0</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">2</span><span class="mopen">(</span><span class="mord">0.7071</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">0.7071</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">0</span><span class="mclose">]</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1.8961</span></span></span></span>.</p><p>Simpson: <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.2251em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8801em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">3</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">h</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mopen">[</span><span class="mord">0</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">4</span><span class="mopen">(</span><span class="mord">0.7071</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">2</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">4</span><span class="mopen">(</span><span class="mord">0.7071</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">0</span><span class="mclose">]</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2.0046</span></span></span></span>.</p>
+<p class="ans">1.8961; 2.0046</p>
+</div></details>
+</div>
+<div class="example">
+<h3>Example 2 · Work done by a gas </h3>
+<p><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2000</span></span></span></span>; find <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">W</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.3648em;vertical-align:-0.3558em;"></span><span class="mop"><span class="mop op-symbol small-op" style="margin-right:0.1945em;position:relative;top:-0.0006em;">∫</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.009em;"><span style="top:-2.3442em;margin-left:-0.1945em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">0.1</span></span></span></span><span style="top:-3.2579em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">0.5</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.3558em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">p</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">d</span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span></span></span></span> with Simpson, n = 8.</p>
+<details><summary>Show answer</summary><div class="sol">
+<p><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">h</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.05</span></span></span></span>; Simpson gives 3221.7 J; exact <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord">2000</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">ln</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">5</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">3218.9</span></span></span></span> J (0.09 % error).</p>
+<p class="ans">≈ 3221.7 J</p>
+</div></details>
+</div>
+</section>
+<section id="try">
+<h2>Try these yourself</h2>
+<p class="muted-note">Revision questions in the style of MEC1205 tests and exams.</p>
+<ol><li>Find the area under a measured velocity–time record (10 readings at 1 s intervals) to get the distance travelled.</li><li>Find the n at which the trapezoidal rule for e^(−x²) is accurate to 6 decimal places.</li></ol>
+</section>
+<section id="practice">
+<h2>Practice quiz</h2>
+<p class="muted-note">10 questions with instant feedback.</p>
+<div class="panel pq" id="quiz-root"></div>
+</section>
+
+
+<nav class="lesson-nav">
+<a class="btn ghost" href="/academy/computer-applications-in-engineering/module-6/roots-of-equations/">← 6.1 Lab 1: Roots of equations</a>
+<a class="btn orange" href="/academy/computer-applications-in-engineering/module-6/linear-equations/">Next: 6.3 Lab 3: Systems of linear equations →</a>
+</nav>
+<p class="refline">Further reading: J. N. Arineitwe, MEC1205 lecture notes, Topic 6, Laboratory exercises (Lectures 12–14).</p>
+</article>
+</div></section>
+</main>
+<footer><div class="wrap footmain"><a class="brand brand-image" href="/" aria-label="Kinetra Engineering Solutions home"><img src="/logo.svg" alt="Kinetra Engineering Solutions — Engineering That Delivers"></a><p>Engineering That Delivers.</p><a class="ytlink" href="https://www.youtube.com/@SparkTechUg" target="_blank" rel="noopener">▶ SparkTechUg on YouTube</a><a href="#top" onclick="window.scrollTo(0,0);return false">Back to top ↑</a></div><div class="wrap footbottom"><span>© <span id="year"></span> Kinetra Engineering Solutions</span><span>Electrical • Mechanical • Energy • Water • Automation</span></div></footer>
+<a class="whatsapp-float" href="https://wa.me/256705115418?text=Hello%20Kinetra%20Engineering%20Solutions%2C%20I%20would%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noopener noreferrer" aria-label="Chat with Kinetra Engineering Solutions on WhatsApp"><span class="whatsapp-symbol" aria-hidden="true">✆</span><span>Chat on WhatsApp</span></a>
+<script>
+window.KINETRA_QUIZ = {
+"title": "Computer Applications in Engineering, 6.2 Lab 2: Numerical integration",
+"url": "https://kinetra-engineering-solutions.pages.dev/academy/computer-applications-in-engineering/module-6/numerical-integration/",
+"questions": [
+{
+"type": "num",
+"q": "Trapezoid ∫₀^π sin x with n = 4 (4 d.p.):",
+"a": 1.8961,
+"unit": "",
+"e": "(π/8)[0 + 2(0.7071 + 1 + 0.7071) + 0] = 1.8961."
+},
+{
+"type": "num",
+"q": "Simpson ∫₀^π sin x with n = 4 (4 d.p.):",
+"a": 2.0046,
+"unit": "",
+"e": "(π/12)[0 + 4(0.7071) + 2(1) + 4(0.7071) + 0] = 2.0046; the exact value is 2."
+},
+{
+"type": "mcq",
+"q": "Simpson's 1/3 rule needs n to be:",
+"o": [
+"Odd",
+"Even",
+"Prime",
+"Any"
+],
+"a": [
+1
+],
+"e": "The panels are taken in pairs, each pair fitted with one parabola."
+},
+{
+"type": "mcq",
+"q": "Simpson's rule fits:",
+"o": [
+"Straight lines",
+"Parabolas",
+"Cubics",
+"Exponentials"
+],
+"a": [
+1
+],
+"e": "A parabola through three points follows a curve much better than a straight line does."
+},
+{
+"type": "mcq",
+"q": "Halving h in the trapezoidal rule cuts the error by about:",
+"o": [
+"2",
+"4",
+"16",
+"No change"
+],
+"a": [
+1
+],
+"e": "Error ∝ h²."
+},
+{
+"type": "mcq",
+"q": "Halving h in Simpson's rule cuts the error by about:",
+"o": [
+"2",
+"4",
+"16",
+"8"
+],
+"a": [
+2
+],
+"e": "Error ∝ h⁴."
+},
+{
+"type": "num",
+"q": "Exact ∫₀¹ e^(−x²) dx = 0.746824. Simpson n = 4 gives 0.746855. Absolute error (×10⁻⁵):",
+"a": 3.1,
+"unit": "×10⁻⁵",
+"e": "0.746855 − 0.746824 = 3.1 × 10⁻⁵.",
+"tol": 0.05
+},
+{
+"type": "num",
+"q": "For n = 4 on [0, 1], h = ?",
+"a": 0.25,
+"unit": "",
+"e": "h = (b − a)/n = (1 − 0)/4 = 0.25."
+},
+{
+"type": "mcq",
+"q": "The weights in Simpson's rule are:",
+"o": [
+"1, 2, 2, …, 1",
+"1, 4, 2, 4, …, 4, 1",
+"1, 1, 1",
+"1, 3, 3, 1"
+],
+"a": [
+1
+],
+"e": "Odd-numbered points have weight 4, even interior points weight 2, and the two ends weight 1."
+},
+{
+"type": "num",
+"q": "Work 2000 ln 5 in J (1 d.p.):",
+"a": 3218.9,
+"unit": "J",
+"e": "2000 × ln 5 = 2000 × 1.6094 = 3218.9 J."
+}
+]
+};
+</script>
+<script src="/academy/quiz.js"></script>
+<script>
+document.querySelectorAll('.copybtn').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.target).innerText;
+if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)})}})});
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c9ba6150a204d418b6484aaf4686e9b"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>

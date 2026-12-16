@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Computer Applications in Engineering (MEC1205), Topic 5.9: Exception handling. Notes, tested C++ code, worked exam answers and a practice quiz.">
+<meta name="theme-color" content="#0b1f33">
+<meta property="og:title" content="Exception handling | Computer Applications in Engineering | Kinetra Academy">
+<meta property="og:description" content="Free C++ notes for engineers: exception handling with try, throw and catch, with tested code and a quiz.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kinetra-engineering-solutions.pages.dev/academy/computer-applications-in-engineering/module-5/exceptions/">
+<title>5.9 Exception handling | Computer Applications in Engineering | Kinetra Academy</title>
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/academy/academy.css"><link rel="stylesheet" href="/academy/vendor/katex/katex.min.css">
+<script src="/script.js" defer></script>
+</head>
+<body>
+<header class="header"><nav class="nav wrap">
+<a class="brand brand-image" href="/" aria-label="Kinetra Engineering Solutions home"><img src="/logo.svg" alt="Kinetra Engineering Solutions — Engineering That Delivers"></a>
+<button id="menuToggle" class="menu" aria-expanded="false" aria-label="Open navigation">☰</button>
+<div id="navLinks" class="links"><a href="/#home">Home</a><a href="/#about">About</a><a href="/#services">Services</a><a href="/#projects">Our Work</a><a class="active" href="/academy/">Academy</a><a class="navcta" href="/#contact">Request a Quote ↗</a></div>
+</nav></header>
+<main>
+<section class="page-hero"><div class="grid"></div><div class="wrap">
+<p class="crumbs"><a href="/academy/">Kinetra Academy</a> / <a href="/academy/computer-applications-in-engineering/">Computer Applications in Engineering</a> / Module 5</p>
+<p class="eyebrow">MEC1205 · MODULE 5 · TOPIC 5.9</p>
+<h1>Exception <em>handling.</em></h1>
+<p class="lead">try, throw and catch; the standard exception classes; and how a program reports a bad input and carries on, with a tested program.</p>
+</div></section>
+<section class="academy-main"><div class="wrap lesson">
+<aside class="toc" aria-label="On this page">
+<p class="eyebrow dark">ON THIS PAGE</p>
+<ul>
+<li><a href="#outcomes">Learning outcomes</a></li>
+<li><a href="#exceptions"><b>1</b> Exceptions</a></li>
+<li><a href="#demo"><b>2</b> Recovering from errors</a></li>
+<li><a href="#try">Try these</a></li>
+<li><a href="#practice">Practice quiz</a></li>
+</ul>
+</aside>
+<article class="notes">
+
+<section id="outcomes" class="card-note">
+<h2>Learning outcomes</h2>
+<p>By the end of this topic you should be able to:</p>
+<ul><li>explain why exceptions are used instead of error codes;</li><li>throw, try and catch exceptions, including the standard exception classes;</li><li>keep a program running after a bad input.</li></ul>
+</section>
+<section id="exceptions">
+<h2><span class="num">1</span> Exception handling</h2>
+<p>An <strong>exception</strong> is a run-time problem that the normal flow of the program cannot handle, such as a division by zero, a missing file, or a negative length. C++ separates the code that detects a problem from the code that deals with it, using try, throw and catch.</p>
+<div class="codebox"><div class="codehead"><span>natural_freq.cpp</span><button type="button" class="copybtn" data-target="code2">Copy</button></div><pre class="code" id="code2"><code>#include &lt;iostream&gt;
+#include &lt;stdexcept&gt;
+#include &lt;cmath&gt;
+using namespace std;
+
+// Natural frequency of a spring-mass system: f = (1/2pi) * sqrt(k/m)
+double naturalFreq(double k, double m)
+{
+    if (m &lt;= 0) throw invalid_argument(&quot;mass must be positive&quot;);
+    if (k &lt; 0)  throw invalid_argument(&quot;stiffness cannot be negative&quot;);
+    return sqrt(k / m) / (2.0 * 3.14159265);
+}
+
+int main()
+{
+    double k, m;
+    cout &lt;&lt; &quot;Enter k (N/m) and m (kg): &quot;;
+    cin &gt;&gt; k &gt;&gt; m;
+    try {
+        cout &lt;&lt; &quot;f = &quot; &lt;&lt; naturalFreq(k, m) &lt;&lt; &quot; Hz\n&quot;;
+    }
+    catch (const invalid_argument &amp;e) {
+        cerr &lt;&lt; &quot;Input error: &quot; &lt;&lt; e.what() &lt;&lt; endl;
+    }
+    catch (...) {                         // catches anything else
+        cerr &lt;&lt; &quot;Unknown error\n&quot;;
+    }
+    return 0;
+}</code></pre></div><div class="codeout"><span>Sample run (what you type is shown after each prompt)</span><pre><code>Enter k (N/m) and m (kg): 2000 5
+f = 3.1831 Hz</code></pre></div>
+<ul>
+<li><p>throw raises an exception (any type: int, string or an exception class).</p></li>
+<li><p>try { } encloses code that might throw.</p></li>
+<li><p>catch (type e) { } handles exceptions of that type. Several catch blocks may follow one try; the first match runs. catch (...) catches everything and goes last.</p></li>
+<li><p>Standard exception classes in &lt;stdexcept&gt;: runtime_error, logic_error, invalid_argument, out_of_range, overflow_error. new throws bad_alloc when memory runs out.</p></li>
+<li><p>If nothing catches an exception, the program ends.</p></li>
+</ul>
+</section>
+<section id="demo">
+<h2><span class="num">2</span> Recovering from an error</h2>
+<p>Each division is checked; the bad one is reported and the program carries on:</p><div class="codebox"><div class="codehead"><span>divide_safe.cpp</span><button type="button" class="copybtn" data-target="code1">Copy</button></div><pre class="code" id="code1"><code>// try, throw and catch protecting a division
+#include &lt;iostream&gt;
+#include &lt;stdexcept&gt;
+using namespace std;
+
+double divide(double a, double b)
+{
+    if (b == 0) throw runtime_error(&quot;division by zero&quot;);
+    return a / b;
+}
+
+int main()
+{
+    double vals[3][2] = {{10, 4}, {5, 0}, {9, 3}};
+    for (int i = 0; i &lt; 3; i++) {
+        try {
+            double q = divide(vals[i][0], vals[i][1]);     // may throw
+            cout &lt;&lt; vals[i][0] &lt;&lt; &quot; / &quot; &lt;&lt; vals[i][1] &lt;&lt; &quot; = &quot; &lt;&lt; q &lt;&lt; endl;
+        }
+        catch (const runtime_error &amp;e) {
+            cout &lt;&lt; vals[i][0] &lt;&lt; &quot; / &quot; &lt;&lt; vals[i][1] &lt;&lt; &quot;: error, &quot; &lt;&lt; e.what() &lt;&lt; endl;
+        }
+    }
+    cout &lt;&lt; &quot;Program continues normally.\n&quot;;
+    return 0;
+}</code></pre></div><div class="codeout"><span>Output</span><pre><code>10 / 4 = 2.5
+5 / 0: error, division by zero
+9 / 3 = 3
+Program continues normally.</code></pre></div>
+</section>
+<section id="try">
+<h2>Try these yourself</h2>
+<p class="muted-note">Revision questions in the style of MEC1205 tests and exams.</p>
+<ol><li>Write a function that throws <code>invalid_argument</code> if a pipe diameter is not positive, and catch it in main.</li><li>What is the order of catch blocks when catching both <code>runtime_error</code> and <code>exception</code>?</li></ol>
+</section>
+<section id="practice">
+<h2>Practice quiz</h2>
+<p class="muted-note">10 questions with instant feedback.</p>
+<div class="panel pq" id="quiz-root"></div>
+</section>
+
+
+<nav class="lesson-nav">
+<a class="btn ghost" href="/academy/computer-applications-in-engineering/module-5/files/">← 5.8 Files: text, sequential and random access</a>
+<a class="btn orange" href="/academy/computer-applications-in-engineering/module-5/classes-and-objects/">Next: 5.10 Classes, objects and operator overloading →</a>
+</nav>
+<p class="refline">Further reading: J. N. Arineitwe, MEC1205 lecture notes, Topic 5, Programming in C++ (Lecture 10).</p>
+</article>
+</div></section>
+</main>
+<footer><div class="wrap footmain"><a class="brand brand-image" href="/" aria-label="Kinetra Engineering Solutions home"><img src="/logo.svg" alt="Kinetra Engineering Solutions — Engineering That Delivers"></a><p>Engineering That Delivers.</p><a class="ytlink" href="https://www.youtube.com/@SparkTechUg" target="_blank" rel="noopener">▶ SparkTechUg on YouTube</a><a href="#top" onclick="window.scrollTo(0,0);return false">Back to top ↑</a></div><div class="wrap footbottom"><span>© <span id="year"></span> Kinetra Engineering Solutions</span><span>Electrical • Mechanical • Energy • Water • Automation</span></div></footer>
+<a class="whatsapp-float" href="https://wa.me/256705115418?text=Hello%20Kinetra%20Engineering%20Solutions%2C%20I%20would%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noopener noreferrer" aria-label="Chat with Kinetra Engineering Solutions on WhatsApp"><span class="whatsapp-symbol" aria-hidden="true">✆</span><span>Chat on WhatsApp</span></a>
+<script>
+window.KINETRA_QUIZ = {
+"title": "Computer Applications in Engineering, 5.9 Exception handling",
+"url": "https://kinetra-engineering-solutions.pages.dev/academy/computer-applications-in-engineering/module-5/exceptions/",
+"questions": [
+{
+"type": "mcq",
+"q": "Code that might fail is placed in a:",
+"o": [
+"catch block",
+"try block",
+"throw block",
+"switch"
+],
+"a": [
+1
+],
+"e": "If a statement in the try block throws, control jumps to a matching catch block."
+},
+{
+"type": "mcq",
+"q": "An exception is raised with the keyword:",
+"o": [
+"raise",
+"throw",
+"error",
+"catch"
+],
+"a": [
+1
+],
+"e": "throw creates the exception object and sends it to the nearest matching catch."
+},
+{
+"type": "mcq",
+"q": "catch (...) catches:",
+"o": [
+"Nothing",
+"Any exception",
+"Only int",
+"Only strings"
+],
+"a": [
+1
+],
+"e": "The three dots form a catch-all handler, usually placed last."
+},
+{
+"type": "mcq",
+"q": "Which header holds runtime_error and invalid_argument?",
+"o": [
+"<stdexcept>",
+"<cmath>",
+"<error>",
+"<iostream>"
+],
+"a": [
+0
+],
+"e": "The standard exception classes are declared in <stdexcept>."
+},
+{
+"type": "mcq",
+"q": "e.what() returns:",
+"o": [
+"The line number",
+"The error message",
+"The exception type number",
+"Nothing"
+],
+"a": [
+1
+],
+"e": "what() returns the text given when the exception was made, e.g. throw runtime_error(\"pipe diameter must be positive\")."
+},
+{
+"type": "mcq",
+"q": "If no catch block matches a thrown exception:",
+"o": [
+"It is ignored",
+"The program terminates",
+"It is retried",
+"cout prints 0"
+],
+"a": [
+1
+],
+"e": "An exception no catch block handles calls std::terminate, which ends the program."
+},
+{
+"type": "mcq",
+"q": "Catch blocks should be ordered:",
+"o": [
+"General first",
+"Most specific first",
+"Any order",
+"Alphabetically"
+],
+"a": [
+1
+],
+"e": "A general catch(exception&) first would hide the specific ones."
+},
+{
+"type": "mcq",
+"q": "Dividing a double by 0.0 in C++:",
+"o": [
+"Always throws",
+"Gives inf or nan; no exception unless you throw one",
+"Is a syntax error",
+"Gives 0"
+],
+"a": [
+1
+],
+"e": "That is why programs check the divisor and throw their own exception."
+},
+{
+"type": "mcq",
+"q": "The main benefit of exceptions is:",
+"o": [
+"Faster code",
+"Separating error handling from normal logic",
+"Smaller files",
+"No need to test"
+],
+"a": [
+1
+],
+"e": "The normal code stays readable, and all error handling sits in one place."
+},
+{
+"type": "mcq",
+"q": "After a caught exception, execution continues:",
+"o": [
+"At the throw",
+"After the catch block",
+"At the start of main",
+"Nowhere"
+],
+"a": [
+1
+],
+"e": "The rest of the try block is skipped; the program then carries on after the last catch."
+}
+]
+};
+</script>
+<script src="/academy/quiz.js"></script>
+<script>
+document.querySelectorAll('.copybtn').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.target).innerText;
+if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)})}})});
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c9ba6150a204d418b6484aaf4686e9b"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>

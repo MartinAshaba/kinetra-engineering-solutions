@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Computer Applications in Engineering (MEC1205), Topic 5.11: Inheritance and object-oriented design. Notes, tested C++ code, worked exam answers and a practice quiz.">
+<meta name="theme-color" content="#0b1f33">
+<meta property="og:title" content="Inheritance and object-oriented design | Computer Applications in Engineering | Kinetra Academy">
+<meta property="og:description" content="Free C++ notes for engineers: inheritance, virtual functions, polymorphism and object-oriented design, with tested code.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kinetra-engineering-solutions.pages.dev/academy/computer-applications-in-engineering/module-5/inheritance-and-ood/">
+<title>5.11 Inheritance and object-oriented design | Computer Applications in Engineering | Kinetra Academy</title>
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/academy/academy.css"><link rel="stylesheet" href="/academy/vendor/katex/katex.min.css">
+<script src="/script.js" defer></script>
+</head>
+<body>
+<header class="header"><nav class="nav wrap">
+<a class="brand brand-image" href="/" aria-label="Kinetra Engineering Solutions home"><img src="/logo.svg" alt="Kinetra Engineering Solutions — Engineering That Delivers"></a>
+<button id="menuToggle" class="menu" aria-expanded="false" aria-label="Open navigation">☰</button>
+<div id="navLinks" class="links"><a href="/#home">Home</a><a href="/#about">About</a><a href="/#services">Services</a><a href="/#projects">Our Work</a><a class="active" href="/academy/">Academy</a><a class="navcta" href="/#contact">Request a Quote ↗</a></div>
+</nav></header>
+<main>
+<section class="page-hero"><div class="grid"></div><div class="wrap">
+<p class="crumbs"><a href="/academy/">Kinetra Academy</a> / <a href="/academy/computer-applications-in-engineering/">Computer Applications in Engineering</a> / Module 5</p>
+<p class="eyebrow">MEC1205 · MODULE 5 · TOPIC 5.11</p>
+<h1>Inheritance and <em>object-oriented design.</em></h1>
+<p class="lead">Base and derived classes, access in inheritance, virtual functions and polymorphism, and object-oriented design, with a tested pumping-station case study.</p>
+</div></section>
+<section class="academy-main"><div class="wrap lesson">
+<aside class="toc" aria-label="On this page">
+<p class="eyebrow dark">ON THIS PAGE</p>
+<ul>
+<li><a href="#outcomes">Learning outcomes</a></li>
+<li><a href="#inheritance"><b>1</b> Inheritance</a></li>
+<li><a href="#binding"><b>2</b> Virtual functions</a></li>
+<li><a href="#ood"><b>3</b> OO design</a></li>
+<li><a href="#case"><b>4</b> Case study</a></li>
+<li><a href="#try">Try these</a></li>
+<li><a href="#practice">Practice quiz</a></li>
+</ul>
+</aside>
+<article class="notes">
+
+<section id="outcomes" class="card-note">
+<h2>Learning outcomes</h2>
+<p>By the end of this topic you should be able to:</p>
+<ul><li>derive classes from a base class and draw the class diagram;</li><li>explain public, protected and private inheritance;</li><li>use virtual functions for run-time polymorphism;</li><li>apply object-oriented design to an engineering problem.</li></ul>
+</section>
+<section id="inheritance">
+<h2><span class="num">1</span> Inheritance</h2>
+<figure class="fig beamfig"><svg viewBox="0 0 760 310" role="img" aria-label="UML class diagram: Rectangle and Circle inherit from the abstract class Section"><defs><marker id="ara" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#0b1f33"/></marker></defs><g font-family="DM Sans,Arial" font-size="12.5" fill="#172b3b"><rect x="280" y="10" width="210" height="116" fill="#fff" stroke="#0b1f33" stroke-width="1.6"/><rect x="280" y="10" width="210" height="28" fill="#e3f4f2" stroke="#0b1f33" stroke-width="1.6"/><text x="385.0" y="29" text-anchor="middle" font-weight="700" font-style="italic">Section (abstract)</text><line x1="280" y1="64" x2="490" y2="64" stroke="#0b1f33"/><text x="288" y="56" font-size="11.5"># name : string</text><text x="288" y="82" font-size="11.5">+ area() : double = 0</text><text x="288" y="100" font-size="11.5">+ secondMoment() : double = 0</text><text x="288" y="118" font-size="11.5">+ report() : void</text><rect x="90" y="190" width="210" height="98" fill="#fff" stroke="#0b1f33" stroke-width="1.6"/><rect x="90" y="190" width="210" height="28" fill="#e3f4f2" stroke="#0b1f33" stroke-width="1.6"/><text x="195.0" y="209" text-anchor="middle" font-weight="700" >Rectangle</text><line x1="90" y1="244" x2="300" y2="244" stroke="#0b1f33"/><text x="98" y="236" font-size="11.5">- b, h : double</text><text x="98" y="262" font-size="11.5">+ area() : double</text><text x="98" y="280" font-size="11.5">+ secondMoment() : double</text><rect x="470" y="190" width="210" height="98" fill="#fff" stroke="#0b1f33" stroke-width="1.6"/><rect x="470" y="190" width="210" height="28" fill="#e3f4f2" stroke="#0b1f33" stroke-width="1.6"/><text x="575.0" y="209" text-anchor="middle" font-weight="700" >Circle</text><line x1="470" y1="244" x2="680" y2="244" stroke="#0b1f33"/><text x="478" y="236" font-size="11.5">- d : double</text><text x="478" y="262" font-size="11.5">+ area() : double</text><text x="478" y="280" font-size="11.5">+ secondMoment() : double</text><path d="M195,190 L195,165 L385,165 L385,140" fill="none" stroke="#0b1f33" stroke-width="1.6"/><path d="M575,190 L575,165 L385,165" fill="none" stroke="#0b1f33" stroke-width="1.6"/><polygon points="385,126 377,140 393,140" fill="#fff" stroke="#0b1f33" stroke-width="1.6"/><text x="20" y="300" fill="#667886" font-size="11.5">UML: + public, - private, # protected; hollow triangle = "is-a" (inheritance)</text></g></svg></figure><p><strong>Inheritance</strong> lets a new class (the <strong>derived</strong> or child class) reuse and extend an existing class (the <strong>base</strong> or parent class). It models an "is-a" relationship: a circular section <em>is a</em> cross-section.</p>
+<div class="codebox"><div class="codehead"><span>sections.cpp</span><button type="button" class="copybtn" data-target="code3">Copy</button></div><pre class="code" id="code3"><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Section {                                  // base class
+protected:
+    string name;
+public:
+    Section(string n) : name(n) {}
+    virtual double area() const = 0;            // pure virtual: makes Section abstract
+    virtual double secondMoment() const = 0;     // I about the centroidal axis
+    void report() const {
+        cout &lt;&lt; name &lt;&lt; &quot;: A = &quot; &lt;&lt; area() &lt;&lt; &quot; m^2, I = &quot; &lt;&lt; secondMoment() &lt;&lt; &quot; m^4\n&quot;;
+    }
+    virtual ~Section() {}
+};
+
+class Rectangle : public Section {               // derived class
+    double b, h;
+public:
+    Rectangle(double B, double H) : Section(&quot;Rectangle&quot;), b(B), h(H) {}
+    double area() const override         { return b * h; }
+    double secondMoment() const override { return b * h * h * h / 12.0; }
+};
+
+class Circle : public Section {
+    double d;
+public:
+    Circle(double D) : Section(&quot;Circle&quot;), d(D) {}
+    double area() const override         { return 3.14159265 * d * d / 4.0; }
+    double secondMoment() const override { return 3.14159265 * d * d * d * d / 64.0; }
+};
+
+int main()
+{
+    Section *s[2] = { new Rectangle(0.1, 0.2), new Circle(0.1) };
+    for (int i = 0; i &lt; 2; i++) s[i]-&gt;report();   // polymorphism: right area() each time
+    for (int i = 0; i &lt; 2; i++) delete s[i];
+    return 0;
+}</code></pre></div><div class="codeout"><span>Output</span><pre><code>Rectangle: A = 0.02 m^2, I = 6.66667e-05 m^4
+Circle: A = 0.00785398 m^2, I = 4.90874e-06 m^4</code></pre></div>
+<table class="ftable">
+
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Base / derived class</td>
+<td>Parent / child; class Circle : public Section</td>
+</tr>
+<tr class="even">
+<td>Types of inheritance</td>
+<td>Single, multiple (two or more bases), multilevel (A → B → C), hierarchical (one base, many children), hybrid</td>
+</tr>
+<tr class="odd">
+<td>public inheritance</td>
+<td>Public members of the base stay public in the derived class (the usual choice)</td>
+</tr>
+<tr class="even">
+<td>protected members</td>
+<td>Visible to derived classes but not to outside code</td>
+</tr>
+<tr class="odd">
+<td>Function overriding</td>
+<td>A derived class gives its own version of a base-class function with the same signature</td>
+</tr>
+<tr class="even">
+<td>virtual function</td>
+<td>Lets the correct derived version be chosen at run time through a base pointer or reference (<strong>polymorphism</strong>, dynamic binding)</td>
+</tr>
+<tr class="odd">
+<td>Pure virtual function</td>
+<td>= 0; no body in the base; the class becomes <strong>abstract</strong> and cannot be instantiated</td>
+</tr>
+<tr class="even">
+<td>Constructor order</td>
+<td>Base constructor runs first, then the derived one; destructors run in reverse. Make base destructors virtual</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="binding">
+<h2><span class="num">2</span> Virtual functions: static vs dynamic binding</h2>
+<div class="codebox"><div class="codehead"><span>binding.cpp</span><button type="button" class="copybtn" data-target="code1">Copy</button></div><pre class="code" id="code1"><code>// Static vs dynamic binding (past quiz 2, Q8 and Q11)
+#include &lt;iostream&gt;
+using namespace std;
+
+class Base         { public: void f()         { cout &lt;&lt; &quot;Base\n&quot;; } };
+class Derived : public Base { public: void f() { cout &lt;&lt; &quot;Derived\n&quot;; } };
+
+class VBase        { public: virtual void f() { cout &lt;&lt; &quot;VBase\n&quot;; }  virtual ~VBase() {} };
+class VDerived : public VBase { public: void f() override { cout &lt;&lt; &quot;VDerived\n&quot;; } };
+
+int main()
+{
+    Base *p = new Derived();
+    p-&gt;f();             // not virtual: chosen by the pointer type -&gt; Base
+    delete p;
+
+    VBase *q = new VDerived();
+    q-&gt;f();             // virtual: chosen by the object type -&gt; VDerived
+    delete q;
+    return 0;
+}</code></pre></div><div class="codeout"><span>Output</span><pre><code>Base
+VDerived</code></pre></div>
+</section>
+<section id="ood">
+<h2><span class="num">3</span> Object-oriented design and programming</h2>
+<p><strong>Procedural vs object-oriented programming</strong></p>
+<table class="ftable">
+
+<thead>
+<tr class="header">
+<th>Procedural (structured)</th>
+<th>Object-oriented</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Program = functions acting on separate data</td>
+<td>Program = objects that combine data and behaviour</td>
+</tr>
+<tr class="even">
+<td>Top-down design by tasks</td>
+<td>Design by identifying objects (things) and their responsibilities</td>
+</tr>
+<tr class="odd">
+<td>Data often global and exposed</td>
+<td>Data hidden inside objects</td>
+</tr>
+<tr class="even">
+<td>Examples: C, Fortran</td>
+<td>Examples: C++, Java, Python</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Four pillars of OOP</strong></p>
+<ol type="1">
+<li><p><strong>Encapsulation</strong>: bundle data and functions in a class and hide the data (private).</p></li>
+<li><p><strong>Abstraction</strong>: show only the essential interface; hide how it works (abstract classes, public member functions).</p></li>
+<li><p><strong>Inheritance</strong>: build new classes from existing ones to reuse code.</p></li>
+<li><p><strong>Polymorphism</strong>: one interface, many forms. Compile-time polymorphism = function and operator overloading; run-time polymorphism = virtual functions.</p></li>
+</ol>
+<p><strong>Steps in object-oriented design</strong></p>
+<ol type="1">
+<li><p>Read the problem statement; the <strong>nouns</strong> suggest classes and attributes, the <strong>verbs</strong> suggest member functions.</p></li>
+<li><p>Decide each class's responsibilities and data.</p></li>
+<li><p>Identify relationships: <strong>is-a</strong> (inheritance), <strong>has-a</strong> (composition: a Pump has a Motor object as a member), <strong>uses-a</strong> (one class calls another).</p></li>
+<li><p>Draw a <strong>UML class diagram</strong>: a box with three parts (class name; attributes; operations), with - for private and + for public, and arrows for relationships.</p></li>
+<li><p>Code the classes, test each on its own, then put them together.</p></li>
+</ol>
+<p><strong>Example.</strong> "A water pumping station has several pumps. Each pump has a motor rated in kW and a flow rate. The station reports the total power." Classes: Station, Pump, Motor. A Station <em>has</em> many Pump objects (a vector&lt;Pump&gt;); each Pump <em>has a</em> Motor. Member functions: Pump::power(), Station::totalPower().</p>
+<p><strong>Benefits of OOP</strong>: code reuse, easier maintenance, models real engineering systems naturally, supports teamwork (each class is a module with a clear interface), and keeps high cohesion and low coupling (Module 1).</p>
+</section>
+<section id="case">
+<h2><span class="num">4</span> Case study: a pumping station</h2>
+<p>A base class <code>Equipment</code>, a derived class <code>Pump</code>, and a check of each pump's motor against the hydraulic power it must deliver:</p><div class="codebox"><div class="codehead"><span>pump_station.cpp</span><button type="button" class="copybtn" data-target="code2">Copy</button></div><pre class="code" id="code2"><code>// Object-oriented design: a Station has Pumps, and each Pump has a Motor
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Motor {
+    double ratedKW;
+public:
+    Motor(double kw) : ratedKW(kw) {}
+    double rating() const { return ratedKW; }
+};
+
+class Pump {
+    string tag;
+    double flow;        // m^3/s
+    double head;        // m
+    Motor motor;        // composition: a Pump HAS-A Motor
+public:
+    Pump(string t, double q, double h, double kw) : tag(t), flow(q), head(h), motor(kw) {}
+    double power() const { return 1000.0 * 9.81 * flow * head / 1000.0; }   // hydraulic kW
+    bool motorAdequate() const { return motor.rating() &gt;= power(); }
+    string name() const { return tag; }
+};
+
+class Station {
+    vector&lt;Pump&gt; pumps;
+public:
+    void add(const Pump &amp;p) { pumps.push_back(p); }
+    double totalPower() const {
+        double s = 0;
+        for (const Pump &amp;p : pumps) s += p.power();
+        return s;
+    }
+    void report() const {
+        for (const Pump &amp;p : pumps)
+            cout &lt;&lt; p.name() &lt;&lt; &quot;: &quot; &lt;&lt; p.power() &lt;&lt; &quot; kW, motor &quot;
+                 &lt;&lt; (p.motorAdequate() ? &quot;OK&quot; : &quot;TOO SMALL&quot;) &lt;&lt; endl;
+        cout &lt;&lt; &quot;Station total: &quot; &lt;&lt; totalPower() &lt;&lt; &quot; kW\n&quot;;
+    }
+};
+
+int main()
+{
+    Station s;
+    s.add(Pump(&quot;P1&quot;, 0.02, 30, 7.5));
+    s.add(Pump(&quot;P2&quot;, 0.05, 40, 15.0));
+    s.report();
+    return 0;
+}</code></pre></div><div class="codeout"><span>Output</span><pre><code>P1: 5.886 kW, motor OK
+P2: 19.62 kW, motor TOO SMALL
+Station total: 25.506 kW</code></pre></div>
+</section>
+<section id="try">
+<h2>Try these yourself</h2>
+<p class="muted-note">Revision questions in the style of MEC1205 tests and exams.</p>
+<ol><li>Draw the class diagram for <code>Vehicle</code> → <code>Truck</code>, <code>Car</code>, and list the data and functions of each.</li><li>Make <code>area()</code> a pure virtual function in <code>Section</code>. What does that make the class?</li></ol>
+</section>
+<section id="practice">
+<h2>Practice quiz</h2>
+<p class="muted-note">10 questions with instant feedback.</p>
+<div class="panel pq" id="quiz-root"></div>
+</section>
+
+
+<nav class="lesson-nav">
+<a class="btn ghost" href="/academy/computer-applications-in-engineering/module-5/classes-and-objects/">← 5.10 Classes, objects and operator overloading</a>
+<a class="btn orange" href="/academy/computer-applications-in-engineering/module-6/roots-of-equations/">Next: 6.1 Lab 1: Roots of equations →</a>
+</nav>
+<p class="refline">Further reading: J. N. Arineitwe, MEC1205 lecture notes, Topic 5, Programming in C++ (Lecture 11).</p>
+</article>
+</div></section>
+</main>
+<footer><div class="wrap footmain"><a class="brand brand-image" href="/" aria-label="Kinetra Engineering Solutions home"><img src="/logo.svg" alt="Kinetra Engineering Solutions — Engineering That Delivers"></a><p>Engineering That Delivers.</p><a class="ytlink" href="https://www.youtube.com/@SparkTechUg" target="_blank" rel="noopener">▶ SparkTechUg on YouTube</a><a href="#top" onclick="window.scrollTo(0,0);return false">Back to top ↑</a></div><div class="wrap footbottom"><span>© <span id="year"></span> Kinetra Engineering Solutions</span><span>Electrical • Mechanical • Energy • Water • Automation</span></div></footer>
+<a class="whatsapp-float" href="https://wa.me/256705115418?text=Hello%20Kinetra%20Engineering%20Solutions%2C%20I%20would%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noopener noreferrer" aria-label="Chat with Kinetra Engineering Solutions on WhatsApp"><span class="whatsapp-symbol" aria-hidden="true">✆</span><span>Chat on WhatsApp</span></a>
+<script>
+window.KINETRA_QUIZ = {
+"title": "Computer Applications in Engineering, 5.11 Inheritance and object-oriented design",
+"url": "https://kinetra-engineering-solutions.pages.dev/academy/computer-applications-in-engineering/module-5/inheritance-and-ood/",
+"questions": [
+{
+"type": "mcq",
+"q": "class Circle : public Section means:",
+"o": [
+"Section inherits from Circle",
+"Circle inherits from Section",
+"They are unrelated",
+"Circle is a friend"
+],
+"a": [
+1
+],
+"e": "The class after the colon is the base; Circle gets Section's members and adds its own."
+},
+{
+"type": "mcq",
+"q": "A protected member of a base class can be used by:",
+"o": [
+"Anyone",
+"Derived classes, but not outside code",
+"Only the base class",
+"Nobody"
+],
+"a": [
+1
+],
+"e": "protected is visible to derived classes but stays hidden from code outside the class family."
+},
+{
+"type": "mcq",
+"q": "Calling the right derived-class function through a base-class pointer needs:",
+"o": [
+"static",
+"virtual",
+"const",
+"inline"
+],
+"a": [
+1
+],
+"e": "Dynamic binding."
+},
+{
+"type": "mcq",
+"q": "A class with at least one pure virtual function (= 0) is:",
+"o": [
+"Abstract: it cannot make objects",
+"Static",
+"Final",
+"A template"
+],
+"a": [
+0
+],
+"e": "An abstract class only defines an interface; derived classes must supply the pure virtual functions."
+},
+{
+"type": "mcq",
+"q": "Inheritance models which relationship?",
+"o": [
+"has-a",
+"is-a",
+"uses-a",
+"none"
+],
+"a": [
+1
+],
+"e": "A circle is a section; a car has an engine (composition)."
+},
+{
+"type": "num",
+"q": "Pump 2 must deliver ρgQH with ρ = 1000, g = 9.81, Q = 0.05, H = 40. Find the power in kW.",
+"a": 19.62,
+"unit": "kW",
+"e": "1000 × 9.81 × 0.05 × 40 = 19 620 W."
+},
+{
+"type": "mcq",
+"q": "Which are the three pillars of OOP besides abstraction?",
+"o": [
+"Encapsulation, inheritance, polymorphism",
+"Loops, arrays, files",
+"Input, process, output",
+"Compile, link, run"
+],
+"a": [
+0
+],
+"e": "Abstraction plus encapsulation, inheritance and polymorphism are the four ideas of OOP."
+},
+{
+"type": "mcq",
+"q": "The constructor of the base class runs:",
+"o": [
+"After the derived constructor",
+"Before the derived constructor",
+"Never",
+"Only if virtual"
+],
+"a": [
+1
+],
+"e": "The base part of the object is built first, then the derived part."
+},
+{
+"type": "mcq",
+"q": "A base class with virtual functions should have:",
+"o": [
+"A virtual destructor",
+"No destructor",
+"A static destructor",
+"Two constructors"
+],
+"a": [
+0
+],
+"e": "So that deleting through a base pointer calls the derived destructor."
+},
+{
+"type": "mcq",
+"q": "In OOD, the nouns in a problem statement usually become:",
+"o": [
+"Functions",
+"Classes and objects",
+"Loops",
+"Comments"
+],
+"a": [
+1
+],
+"e": "Verbs usually become member functions."
+}
+]
+};
+</script>
+<script src="/academy/quiz.js"></script>
+<script>
+document.querySelectorAll('.copybtn').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.target).innerText;
+if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)})}})});
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c9ba6150a204d418b6484aaf4686e9b"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>

@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Computer Applications in Engineering (MEC1205), Topic 5.4: Loops: while, do–while and for. Notes, tested C++ code, worked exam answers and a practice quiz.">
+<meta name="theme-color" content="#0b1f33">
+<meta property="og:title" content="Loops: while, do–while and for | Computer Applications in Engineering | Kinetra Academy">
+<meta property="og:description" content="Free C++ notes for engineers: while, do-while and for loops, sentinels and tables, with tested test and exam programs.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kinetra-engineering-solutions.pages.dev/academy/computer-applications-in-engineering/module-5/loops/">
+<title>5.4 Loops: while, do–while and for | Computer Applications in Engineering | Kinetra Academy</title>
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/academy/academy.css"><link rel="stylesheet" href="/academy/vendor/katex/katex.min.css">
+<script src="/script.js" defer></script>
+</head>
+<body>
+<header class="header"><nav class="nav wrap">
+<a class="brand brand-image" href="/" aria-label="Kinetra Engineering Solutions home"><img src="/logo.svg" alt="Kinetra Engineering Solutions — Engineering That Delivers"></a>
+<button id="menuToggle" class="menu" aria-expanded="false" aria-label="Open navigation">☰</button>
+<div id="navLinks" class="links"><a href="/#home">Home</a><a href="/#about">About</a><a href="/#services">Services</a><a href="/#projects">Our Work</a><a class="active" href="/academy/">Academy</a><a class="navcta" href="/#contact">Request a Quote ↗</a></div>
+</nav></header>
+<main>
+<section class="page-hero"><div class="grid"></div><div class="wrap">
+<p class="crumbs"><a href="/academy/">Kinetra Academy</a> / <a href="/academy/computer-applications-in-engineering/">Computer Applications in Engineering</a> / Module 5</p>
+<p class="eyebrow">MEC1205 · MODULE 5 · TOPIC 5.4</p>
+<h1>Loops: <em>while, do–while and for.</em></h1>
+<p class="lead">Counter-controlled and sentinel loops, input validation, accumulators and nested loops for tables, with the test and exam loop questions solved and tested.</p>
+</div></section>
+<section class="academy-main"><div class="wrap lesson">
+<aside class="toc" aria-label="On this page">
+<p class="eyebrow dark">ON THIS PAGE</p>
+<ul>
+<li><a href="#outcomes">Learning outcomes</a></li>
+<li><a href="#loops"><b>1</b> Loops</a></li>
+<li><a href="#counting"><b>2</b> Counting and summing</a></li>
+<li><a href="#average"><b>3</b> Average of n</a></li>
+<li><a href="#sentinel"><b>4</b> Sentinel loop</a></li>
+<li><a href="#table"><b>5</b> Nested loops</a></li>
+<li><a href="#examples">Test and exam</a></li>
+<li><a href="#try">Try these</a></li>
+<li><a href="#practice">Practice quiz</a></li>
+</ul>
+</aside>
+<article class="notes">
+
+<section id="outcomes" class="card-note">
+<h2>Learning outcomes</h2>
+<p>By the end of this topic you should be able to:</p>
+<ul><li>write while, do–while and for loops, and choose the right one;</li><li>use counters, accumulators, sentinels and input validation;</li><li>write nested loops to print engineering tables;</li><li>trace a loop by hand to find its output.</li></ul>
+<p class="muted-note">The test Q1 (April 2026) and exam Q1 (May 2026) programming questions are loop problems.</p></section>
+<section id="loops">
+<h2><span class="num">1</span> Iterative constructs (loops)</h2>
+<table class="ftable">
+
+<thead>
+<tr class="header">
+<th>Loop</th>
+<th>Condition tested</th>
+<th>Runs at least once?</th>
+<th>Best when</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>while</td>
+<td>Before each pass</td>
+<td>No</td>
+<td>The number of passes is unknown (read until a sentinel; iterate until converged)</td>
+</tr>
+<tr class="even">
+<td>do–while</td>
+<td>After each pass</td>
+<td>Yes</td>
+<td>Input validation; menus</td>
+</tr>
+<tr class="odd">
+<td>for</td>
+<td>Before each pass</td>
+<td>No</td>
+<td>The number of passes is known (counters, arrays)</td>
+</tr>
+</tbody>
+</table>
+<p>Every loop needs a <strong>loop control variable (LCV)</strong> that is initialised, tested and updated. If it is never updated, the loop never ends (an <strong>infinite loop</strong>).</p>
+<p><strong>while loop and its trace</strong></p>
+<div class="codebox"><div class="codehead"><span>while loop</span><button type="button" class="copybtn" data-target="code5">Copy</button></div><pre class="code" id="code5"><code>int count = 0;               // initialise LCV
+while (count &lt; 5) {          // test LCV
+    cout &lt;&lt; count &lt;&lt; &quot; &quot;;
+    count++;                 // update LCV
+}
+cout &lt;&lt; &quot;Done&quot; &lt;&lt; endl;      // output: 0 1 2 3 4 Done</code></pre></div>
+<table class="ftable">
+
+<thead>
+<tr class="header">
+<th>count</th>
+<th>count &lt; 5</th>
+<th>Output so far</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>true</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>true</td>
+<td>0 1</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td>true</td>
+<td>0 1 2</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>true</td>
+<td>0 1 2 3</td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td>true</td>
+<td>0 1 2 3 4</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td>false</td>
+<td>0 1 2 3 4 Done</td>
+</tr>
+</tbody>
+</table>
+<p><strong>do–while for input validation</strong></p>
+<div class="codebox"><div class="codehead"><span>do-while validation</span><button type="button" class="copybtn" data-target="code6">Copy</button></div><pre class="code" id="code6"><code>double L;
+do {
+    cout &lt;&lt; &quot;Enter span L (m, &gt; 0): &quot;;
+    cin &gt;&gt; L;
+} while (L &lt;= 0);</code></pre></div>
+<p><strong>for loop – sum and average of n readings</strong></p>
+<div class="codebox"><div class="codehead"><span>for loop</span><button type="button" class="copybtn" data-target="code7">Copy</button></div><pre class="code" id="code7"><code>int n;
+double x, sum = 0.0;
+cout &lt;&lt; &quot;How many readings? &quot;;
+cin &gt;&gt; n;
+for (int i = 1; i &lt;= n; i++) {
+    cout &lt;&lt; &quot;Reading &quot; &lt;&lt; i &lt;&lt; &quot;: &quot;;
+    cin &gt;&gt; x;
+    sum += x;
+}
+if (n &gt; 0)
+    cout &lt;&lt; &quot;Average = &quot; &lt;&lt; sum / n &lt;&lt; endl;</code></pre></div>
+<p><strong>Sentinel-controlled loop</strong> – stop when a special value (for example −1) is entered:</p>
+<div class="codebox"><div class="codehead"><span>sentinel loop</span><button type="button" class="copybtn" data-target="code8">Copy</button></div><pre class="code" id="code8"><code>cin &gt;&gt; x;
+while (x != -1) {
+    sum += x;  n++;
+    cin &gt;&gt; x;
+}</code></pre></div>
+<p><strong>Nested loops</strong> – a loop inside a loop, for tables and 2-D arrays. A multiplication table:</p>
+<div class="codebox"><div class="codehead"><span>nested loops</span><button type="button" class="copybtn" data-target="code9">Copy</button></div><pre class="code" id="code9"><code>for (int r = 1; r &lt;= 5; r++) {
+    for (int c = 1; c &lt;= 5; c++)
+        cout &lt;&lt; setw(4) &lt;&lt; r * c;
+    cout &lt;&lt; endl;
+}</code></pre></div>
+<p><strong>break and continue</strong>: break leaves the loop (or switch) at once; continue skips the rest of this pass and goes to the next test.</p>
+<p><strong>Engineering example – table of a projectile's height</strong> (h = v₀t sinθ − ½gt²):</p>
+<div class="codebox"><div class="codehead"><span>projectile.cpp</span><button type="button" class="copybtn" data-target="code10">Copy</button></div><pre class="code" id="code10"><code>#include &lt;iostream&gt;
+#include &lt;iomanip&gt;
+#include &lt;cmath&gt;
+using namespace std;
+
+int main()
+{
+    const double G = 9.81, PI = 3.14159265;
+    double v0 = 20.0, theta = 45.0 * PI / 180.0;   // degrees to radians
+    cout &lt;&lt; setw(8) &lt;&lt; &quot;t (s)&quot; &lt;&lt; setw(12) &lt;&lt; &quot;h (m)&quot; &lt;&lt; endl;
+    for (double t = 0.0; t &lt;= 3.0; t += 0.5) {
+        double h = v0 * t * sin(theta) - 0.5 * G * t * t;
+        if (h &lt; 0) break;                          // projectile has landed
+        cout &lt;&lt; fixed &lt;&lt; setprecision(2)
+             &lt;&lt; setw(8) &lt;&lt; t &lt;&lt; setw(12) &lt;&lt; h &lt;&lt; endl;
+    }
+    return 0;
+}</code></pre></div><div class="codeout"><span>Output</span><pre><code>   t (s)       h (m)
+    0.00        0.00
+    0.50        5.84
+    1.00        9.24
+    1.50       10.18
+    2.00        8.66
+    2.50        4.70</code></pre></div>
+</section>
+<section id="counting">
+<h2><span class="num">2</span> Counting and summing</h2>
+<div class="codebox"><div class="codehead"><span>count_loop.cpp</span><button type="button" class="copybtn" data-target="code1">Copy</button></div><pre class="code" id="code1"><code>// while loop with its loop control variable (LCV)
+#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+    int count = 0;                 // initialise LCV
+    while (count &lt; 5) {            // test LCV
+        cout &lt;&lt; count &lt;&lt; &quot; &quot;;
+        count++;                   // update LCV
+    }
+    cout &lt;&lt; &quot;Done&quot; &lt;&lt; endl;
+    return 0;
+}</code></pre></div><div class="codeout"><span>Output</span><pre><code>0 1 2 3 4 Done</code></pre></div>
+</section>
+<section id="average">
+<h2><span class="num">3</span> Average of n readings (counter-controlled)</h2>
+<div class="codebox"><div class="codehead"><span>average.cpp</span><button type="button" class="copybtn" data-target="code2">Copy</button></div><pre class="code" id="code2"><code>// Average of n readings with a for loop, n validated with do-while
+#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+    int n;
+    do {
+        cout &lt;&lt; &quot;How many readings (&gt; 0)? &quot;;
+        cin &gt;&gt; n;
+    } while (n &lt;= 0);
+
+    double x, sum = 0.0;
+    for (int i = 1; i &lt;= n; i++) {
+        cout &lt;&lt; &quot;Reading &quot; &lt;&lt; i &lt;&lt; &quot;: &quot;;
+        cin &gt;&gt; x;
+        sum += x;
+    }
+    cout &lt;&lt; &quot;Average = &quot; &lt;&lt; sum / n &lt;&lt; endl;
+    return 0;
+}</code></pre></div><div class="codeout"><span>Sample run (what you type is shown after each prompt)</span><pre><code>How many readings (&gt; 0)? 0
+How many readings (&gt; 0)? 3
+Reading 1: 12.5
+Reading 2: 13.0
+Reading 3: 12.9
+Average = 12.8</code></pre></div>
+</section>
+<section id="sentinel">
+<h2><span class="num">4</span> Reading until a sentinel</h2>
+<div class="codebox"><div class="codehead"><span>sentinel.cpp</span><button type="button" class="copybtn" data-target="code3">Copy</button></div><pre class="code" id="code3"><code>// Sentinel-controlled loop: enter loads until -1, then report the total
+#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+    double load, total = 0.0;
+    int n = 0;
+    cout &lt;&lt; &quot;Enter loads in kN (-1 to stop): &quot;;
+    cin &gt;&gt; load;
+    while (load != -1) {
+        total += load;
+        n++;
+        cin &gt;&gt; load;
+    }
+    cout &lt;&lt; n &lt;&lt; &quot; loads, total = &quot; &lt;&lt; total &lt;&lt; &quot; kN\n&quot;;
+    return 0;
+}</code></pre></div><div class="codeout"><span>Sample run (what you type is shown after each prompt)</span><pre><code>Enter loads in kN (-1 to stop): 2.5 3.0 4.2 -1
+3 loads, total = 9.7 kN</code></pre></div>
+</section>
+<section id="table">
+<h2><span class="num">5</span> A table with nested loops</h2>
+<div class="codebox"><div class="codehead"><span>table.cpp</span><button type="button" class="copybtn" data-target="code4">Copy</button></div><pre class="code" id="code4"><code>// Nested loops: a 5 x 5 multiplication table
+#include &lt;iostream&gt;
+#include &lt;iomanip&gt;
+using namespace std;
+
+int main()
+{
+    for (int r = 1; r &lt;= 5; r++) {
+        for (int c = 1; c &lt;= 5; c++)
+            cout &lt;&lt; setw(4) &lt;&lt; r * c;
+        cout &lt;&lt; endl;
+    }
+    return 0;
+}</code></pre></div><div class="codeout"><span>Output</span><pre><code>   1   2   3   4   5
+   2   4   6   8  10
+   3   6   9  12  15
+   4   8  12  16  20
+   5  10  15  20  25</code></pre></div>
+</section>
+<section id="examples">
+<h2>Test and exam questions with tested answers</h2>
+<p class="muted-note">Each program was compiled and run; the sample run shows the output.</p>
+<div class="example">
+<h3>Test Q1 · Heat transfer through a plane wall (20 marks) <span class="src">Semester II test, 30 April 2026</span></h3>
+<p>Write a program that computes the conduction heat transfer <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">Q</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">Δ</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mord">/</span><span class="mord mathnormal">L</span></span></span></span> through a wall, with input checking.</p>
+<details><summary>Show answer</summary><div class="sol">
+<p><em>A kitchen wall has hot air on the inside and wind on the outside. Write a C++ program to calculate the rate of steady-state heat transfer through the plane wall using the formula below. The program should (i) prompt for all inputs, (ii) validate that L &gt; 0, (iii) compute the heat transfer rate and (iv) display the result with units.</em></p>
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">Q</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.113em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">L</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose delimcenter" style="top:0em;">)</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></p>
+<p><strong>Analysis (IPO).</strong> Inputs: k (W/m·K), A (m²), T₁ and T₂ (K), L (m). Process: validate L &gt; 0, then apply the formula. Output: Q in watts.</p>
+<p><strong>Algorithm.</strong> 1. Read k, A, T₁, T₂. 2. Read L; while L ≤ 0, display an error and read L again. 3. Q ← kA(T₁ − T₂)/L. 4. Display Q in W.</p>
+<div class="codebox"><div class="codehead"><span>test_q1_wall.cpp</span><button type="button" class="copybtn" data-target="code11">Copy</button></div><pre class="code" id="code11"><code>/*
+ * Program: Steady-state heat conduction through a plane wall
+ * Formula: Q = k * A * (T1 - T2) / L      (Fourier&#x27;s law)
+ * Inputs : k (W/m.K), A (m^2), T1, T2 (K), L (m)
+ * Output : heat transfer rate Q (W)
+ */
+#include &lt;iostream&gt;
+#include &lt;iomanip&gt;
+using namespace std;
+
+int main()
+{
+    double k, A, T1, T2, L;
+
+    // i. Prompt the user for all inputs
+    cout &lt;&lt; &quot;Thermal conductivity of the wall, k (W/m.K): &quot;;
+    cin &gt;&gt; k;
+    cout &lt;&lt; &quot;Cross-sectional area, A (m^2): &quot;;
+    cin &gt;&gt; A;
+    cout &lt;&lt; &quot;Inner wall surface temperature, T1 (K): &quot;;
+    cin &gt;&gt; T1;
+    cout &lt;&lt; &quot;Outer wall surface temperature, T2 (K): &quot;;
+    cin &gt;&gt; T2;
+
+    // ii. Validate that L &gt; 0 (keep asking until it is)
+    do {
+        cout &lt;&lt; &quot;Wall thickness, L (m), must be &gt; 0: &quot;;
+        cin &gt;&gt; L;
+        if (L &lt;= 0)
+            cout &lt;&lt; &quot;Invalid: thickness must be greater than zero.\n&quot;;
+    } while (L &lt;= 0);
+
+    // iii. Compute the heat transfer rate
+    double Q = k * A * (T1 - T2) / L;
+
+    // iv. Display the result with units
+    cout &lt;&lt; fixed &lt;&lt; setprecision(2);
+    cout &lt;&lt; &quot;\nHeat transfer rate through the wall, Q = &quot; &lt;&lt; Q &lt;&lt; &quot; W\n&quot;;
+    if (Q &lt; 0)
+        cout &lt;&lt; &quot;(Negative: heat flows from the outside to the inside.)\n&quot;;
+    return 0;
+}</code></pre></div><div class="codeout"><span>Sample run (what you type is shown after each prompt)</span><pre><code>Thermal conductivity of the wall, k (W/m.K): 0.8
+Cross-sectional area, A (m^2): 12
+Inner wall surface temperature, T1 (K): 298
+Outer wall surface temperature, T2 (K): 283
+Wall thickness, L (m), must be &gt; 0: 0
+Invalid: thickness must be greater than zero.
+Wall thickness, L (m), must be &gt; 0: 0.2
+
+Heat transfer rate through the wall, Q = 720.00 W</code></pre></div>
+<p><strong>Test run:</strong> k = 0.8, A = 12, T₁ = 298, T₂ = 283; L = 0 is rejected, then L = 0.2 is accepted. Output: <strong>Q = 720.00 W</strong>. Check by hand: 0.8 × 12 × (298 − 283) / 0.2 = 0.8 × 12 × 15 / 0.2 = 720 W.</p>
+<p><strong>Where the marks are:</strong> header comment and includes; declaring variables as double; clear prompts with units; the validation loop for L; the correct formula; output with units. A simple if (L &lt;= 0) { cout &lt;&lt; "error"; return 1; } also validates, but the do–while loop is better because the user can try again.</p>
+
+</div></details>
+</div>
+<div class="example">
+<h3>Exam Q1 · Pressure of an ideal gas (20 marks) <span class="src">Theory paper, 25 May 2026</span></h3>
+<p>Write a program that computes <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">n</span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span></span></span></span> for an ideal gas, rejecting invalid input.</p>
+<details><summary>Show answer</summary><div class="sol">
+<p><em>Write a C++ program to calculate the pressure of an ideal gas in a storage chamber using the formula below, where R = 8.314 J/mol·K. The program should prompt for all inputs and validate that V &gt; 0.</em></p>
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0463em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></p>
+<div class="codebox"><div class="codehead"><span>exam_q1_gas.cpp</span><button type="button" class="copybtn" data-target="code12">Copy</button></div><pre class="code" id="code12"><code>/*
+ * Program: Pressure of an ideal gas in a storage chamber
+ * Formula: P = n * R * T / V,  R = 8.314 J/(mol.K)
+ * Inputs : n (mol), T (K), V (m^3)
+ * Output : P (Pa and kPa)
+ */
+#include &lt;iostream&gt;
+#include &lt;iomanip&gt;
+using namespace std;
+
+int main()
+{
+    const double R = 8.314;          // universal gas constant, J/(mol.K)
+    double n, T, V;
+
+    cout &lt;&lt; &quot;Number of moles of gas, n (mol): &quot;;
+    cin &gt;&gt; n;
+    cout &lt;&lt; &quot;Temperature of the gas, T (K): &quot;;
+    cin &gt;&gt; T;
+
+    do {                              // validate V &gt; 0
+        cout &lt;&lt; &quot;Volume of the chamber, V (m^3), must be &gt; 0: &quot;;
+        cin &gt;&gt; V;
+        if (V &lt;= 0)
+            cout &lt;&lt; &quot;Error: volume must be greater than zero. Try again.\n&quot;;
+    } while (V &lt;= 0);
+
+    double P = n * R * T / V;
+
+    cout &lt;&lt; fixed &lt;&lt; setprecision(2);
+    cout &lt;&lt; &quot;\nPressure in the chamber, P = &quot; &lt;&lt; P &lt;&lt; &quot; Pa (&quot;
+         &lt;&lt; P / 1000.0 &lt;&lt; &quot; kPa)\n&quot;;
+    return 0;
+}</code></pre></div><div class="codeout"><span>Sample run (what you type is shown after each prompt)</span><pre><code>Number of moles of gas, n (mol): 50
+Temperature of the gas, T (K): 300
+Volume of the chamber, V (m^3), must be &gt; 0: -1
+Error: volume must be greater than zero. Try again.
+Volume of the chamber, V (m^3), must be &gt; 0: 2
+
+Pressure in the chamber, P = 62355.00 Pa (62.35 kPa)</code></pre></div>
+<p><strong>Test run:</strong> n = 50 mol, T = 300 K; V = −1 is rejected, then V = 2 m³. Output: <strong>P = 62355.00 Pa (about 62.4 kPa)</strong>. Check: 50 × 8.314 × 300 / 2 = 62 355 Pa. Note that R is declared as a named constant (const double R = 8.314;) rather than typed into the formula, which is good programming style (section 4.3).</p>
+
+</div></details>
+</div>
+</section>
+<section id="try">
+<h2>Try these yourself</h2>
+<p class="muted-note">Revision questions in the style of MEC1205 tests and exams.</p>
+<ol><li>Trace: <code>int s = 0; for (int i = 1; i &lt;= 9; i += 2) s += i;</code>. What is s?</li><li>Write a do–while loop that keeps asking for a positive pipe diameter until one is entered.</li><li>Print a table of the power of a pump for heads of 10, 20, …, 50 m and flows of 0.01, 0.02 and 0.03 m³/s.</li></ol>
+</section>
+<section id="practice">
+<h2>Practice quiz</h2>
+<p class="muted-note">10 questions with instant feedback.</p>
+<div class="panel pq" id="quiz-root"></div>
+</section>
+
+
+<nav class="lesson-nav">
+<a class="btn ghost" href="/academy/computer-applications-in-engineering/module-5/decisions/">← 5.3 Decisions: if, if–else and switch</a>
+<a class="btn orange" href="/academy/computer-applications-in-engineering/module-5/functions-and-recursion/">Next: 5.5 Functions and recursion →</a>
+</nav>
+<p class="refline">Further reading: J. N. Arineitwe, MEC1205 lecture notes, Topic 5, Programming in C++ (Lecture 7).</p>
+</article>
+</div></section>
+</main>
+<footer><div class="wrap footmain"><a class="brand brand-image" href="/" aria-label="Kinetra Engineering Solutions home"><img src="/logo.svg" alt="Kinetra Engineering Solutions — Engineering That Delivers"></a><p>Engineering That Delivers.</p><a class="ytlink" href="https://www.youtube.com/@SparkTechUg" target="_blank" rel="noopener">▶ SparkTechUg on YouTube</a><a href="#top" onclick="window.scrollTo(0,0);return false">Back to top ↑</a></div><div class="wrap footbottom"><span>© <span id="year"></span> Kinetra Engineering Solutions</span><span>Electrical • Mechanical • Energy • Water • Automation</span></div></footer>
+<a class="whatsapp-float" href="https://wa.me/256705115418?text=Hello%20Kinetra%20Engineering%20Solutions%2C%20I%20would%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noopener noreferrer" aria-label="Chat with Kinetra Engineering Solutions on WhatsApp"><span class="whatsapp-symbol" aria-hidden="true">✆</span><span>Chat on WhatsApp</span></a>
+<script>
+window.KINETRA_QUIZ = {
+"title": "Computer Applications in Engineering, 5.4 Loops: while, do–while and for",
+"url": "https://kinetra-engineering-solutions.pages.dev/academy/computer-applications-in-engineering/module-5/loops/",
+"questions": [
+{
+"type": "num",
+"q": "int s = 0; for (int i = 1; i <= 9; i += 2) s += i;  What is s?",
+"a": 25,
+"unit": "",
+"e": "1 + 3 + 5 + 7 + 9 = 25."
+},
+{
+"type": "num",
+"q": "int s = 0; for (int i = 5; i <= 9; i++) s += i;  What is s?",
+"a": 35,
+"unit": "",
+"e": "5 + 6 + 7 + 8 + 9 = 35."
+},
+{
+"type": "mcq",
+"q": "Which loop always runs its body at least once?",
+"o": [
+"while",
+"for",
+"do–while",
+"none"
+],
+"a": [
+2
+],
+"e": "The test comes after the body, so it is ideal for input validation."
+},
+{
+"type": "num",
+"q": "How many times does for (int i = 0; i < 10; i++) run?",
+"a": 10,
+"unit": "times",
+"e": "i = 0, 1, …, 9."
+},
+{
+"type": "mcq",
+"q": "A loop that reads values until −1 is entered uses a:",
+"o": [
+"Counter",
+"Sentinel",
+"Flag only",
+"Recursion"
+],
+"a": [
+1
+],
+"e": "The sentinel −1 marks the end of the data and is not processed."
+},
+{
+"type": "mcq",
+"q": "while (x > 0) { cout << x; } with x = 5 and no change to x gives:",
+"o": [
+"5 printed once",
+"An infinite loop",
+"Nothing",
+"A syntax error"
+],
+"a": [
+1
+],
+"e": "Nothing in the body changes x, so the condition stays true."
+},
+{
+"type": "mcq",
+"q": "break inside a loop:",
+"o": [
+"Skips to the next iteration",
+"Leaves the loop immediately",
+"Ends the program",
+"Restarts the loop"
+],
+"a": [
+1
+],
+"e": "continue skips to the next iteration."
+},
+{
+"type": "num",
+"q": "n = 50 mol, T = 300 K, V = 2 m³, R = 8.314 J/mol·K. Find P in Pa.",
+"a": 62355,
+"unit": "Pa",
+"e": "P = nRT/V = 50 × 8.314 × 300 / 2 = 62 355 Pa."
+},
+{
+"type": "num",
+"q": "k = 0.8 W/m·K, A = 12 m², ΔT = 15 K, L = 0.2 m. Find Q in W.",
+"a": 720,
+"unit": "W",
+"e": "Q = 0.8 × 12 × 15 / 0.2 = 720 W."
+},
+{
+"type": "num",
+"q": "A for loop nested inside another runs 3 × 4 times. How many times does the inner body run?",
+"a": 12,
+"unit": "times",
+"e": "Outer 3 × inner 4 = 12."
+}
+]
+};
+</script>
+<script src="/academy/quiz.js"></script>
+<script>
+document.querySelectorAll('.copybtn').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.target).innerText;
+if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)})}})});
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c9ba6150a204d418b6484aaf4686e9b"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>

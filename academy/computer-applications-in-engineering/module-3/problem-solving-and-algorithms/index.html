@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Computer Applications in Engineering (MEC1205), Topic 3.1: Problem solving, the IPO model and algorithms. Notes, tested C++ code, worked exam answers and a practice quiz.">
+<meta name="theme-color" content="#0b1f33">
+<meta property="og:title" content="Problem solving, the IPO model and algorithms | Computer Applications in Engineering | Kinetra Academy">
+<meta property="og:description" content="Free notes, past exam answers and a practice quiz on problem solving, the IPO model, algorithms and stepwise refinement.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kinetra-engineering-solutions.pages.dev/academy/computer-applications-in-engineering/module-3/problem-solving-and-algorithms/">
+<title>3.1 Problem solving, the IPO model and algorithms | Computer Applications in Engineering | Kinetra Academy</title>
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/academy/academy.css"><link rel="stylesheet" href="/academy/vendor/katex/katex.min.css">
+<script src="/script.js" defer></script>
+</head>
+<body>
+<header class="header"><nav class="nav wrap">
+<a class="brand brand-image" href="/" aria-label="Kinetra Engineering Solutions home"><img src="/logo.svg" alt="Kinetra Engineering Solutions — Engineering That Delivers"></a>
+<button id="menuToggle" class="menu" aria-expanded="false" aria-label="Open navigation">☰</button>
+<div id="navLinks" class="links"><a href="/#home">Home</a><a href="/#about">About</a><a href="/#services">Services</a><a href="/#projects">Our Work</a><a class="active" href="/academy/">Academy</a><a class="navcta" href="/#contact">Request a Quote ↗</a></div>
+</nav></header>
+<main>
+<section class="page-hero"><div class="grid"></div><div class="wrap">
+<p class="crumbs"><a href="/academy/">Kinetra Academy</a> / <a href="/academy/computer-applications-in-engineering/">Computer Applications in Engineering</a> / Module 3</p>
+<p class="eyebrow">MEC1205 · MODULE 3 · TOPIC 3.1</p>
+<h1>Problem solving, the IPO model <em>and algorithms.</em></h1>
+<p class="lead">Pólya's four steps, problem formulation with the IPO model, the properties of an algorithm, stepwise refinement and the three control structures, with the robot-algorithm questions from the test and exam.</p>
+</div></section>
+<section class="academy-main"><div class="wrap lesson">
+<aside class="toc" aria-label="On this page">
+<p class="eyebrow dark">ON THIS PAGE</p>
+<ul>
+<li><a href="#outcomes">Learning outcomes</a></li>
+<li><a href="#strategy"><b>1</b> Problem solving</a></li>
+<li><a href="#ipo"><b>2</b> IPO model</a></li>
+<li><a href="#phases"><b>3</b> Problem-solving process</a></li>
+<li><a href="#algorithms"><b>4</b> Algorithms</a></li>
+<li><a href="#control"><b>5</b> Control structures</a></li>
+<li><a href="#examples">Past exam questions</a></li>
+<li><a href="#try">Try these</a></li>
+<li><a href="#practice">Practice quiz</a></li>
+</ul>
+</aside>
+<article class="notes">
+
+<section id="outcomes" class="card-note">
+<h2>Learning outcomes</h2>
+<p>By the end of this topic you should be able to:</p>
+<ul><li>use Pólya's four steps and the IPO model to formulate a problem;</li><li>state the properties of a good algorithm;</li><li>design an algorithm by top-down stepwise refinement;</li><li>identify sequence, selection and repetition in an algorithm.</li></ul>
+<p class="muted-note">This topic covers problem formulation in Module 3 (Lecture 4). Algorithm-refinement questions appear in every test and exam.</p></section>
+<section id="strategy">
+<h2><span class="num">1</span> Problem-solving strategy</h2>
+<p>Pólya's four steps apply directly to programming: <strong>understand the problem → devise a plan → carry out the plan → look back</strong> (check the result).</p>
+<p>Useful habits:</p>
+<ul>
+<li><p><strong>Ask questions.</strong> What do I know? What inputs must be processed? What does the answer look like? What special cases exist (zero, negative, empty input)? How will I know the answer is right?</p></li>
+<li><p><strong>Don't reinvent the wheel.</strong> Similar problems recur; reuse a solution you already have.</p></li>
+<li><p><strong>Divide and conquer.</strong> Break a large problem into smaller sub-problems, and repeat until each one is easy.</p></li>
+</ul>
+</section>
+<section id="ipo">
+<h2><span class="num">2</span> Problem formulation: the IPO model</h2>
+<p>Before writing any code, state the problem as <strong>Input → Process → Output</strong>.</p>
+<p><strong>Example: area and perimeter of a rectangular plate</strong></p>
+<table class="ftable">
+
+<thead>
+<tr class="header">
+<th>Part</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Input</td>
+<td>length L (m), width W (m)</td>
+</tr>
+<tr class="even">
+<td>Process</td>
+<td>area A = L × W; perimeter P = 2(L + W)</td>
+</tr>
+<tr class="odd">
+<td>Output</td>
+<td>A (m²) and P (m)</td>
+</tr>
+<tr class="even">
+<td>Constraints</td>
+<td>L &gt; 0 and W &gt; 0, otherwise report an error</td>
+</tr>
+</tbody>
+</table>
+<p>Check the requirements: Is the statement complete and unambiguous? Does the program need user interaction? Does it manipulate data? What exactly is the output? Are all cases handled? Are there sub-problems?</p>
+</section>
+<section id="phases">
+<h2><span class="num">3</span> The problem-solving process</h2>
+<ol type="1">
+<li><p><strong>Phase 1 – Analyse and design</strong>: outline the problem and its requirements; design an algorithm (flowchart or pseudocode); trace the algorithm by hand.</p></li>
+<li><p><strong>Phase 2 – Implement</strong>: code the algorithm in a programming language; compile, run and verify that it works.</p></li>
+<li><p><strong>Phase 3 – Maintain</strong>: use the program and change it when requirements change.</p></li>
+</ol>
+</section>
+<section id="algorithms">
+<h2><span class="num">4</span> Algorithms and stepwise refinement</h2>
+<p>An <strong>algorithm</strong> is a finite set of unambiguous steps that solves a problem in a finite time using a finite amount of data. A good algorithm has:</p>
+<ul>
+<li><p><strong>Input</strong> (zero or more) and <strong>output</strong> (at least one).</p></li>
+<li><p><strong>Definiteness</strong>: each step is clear and has one meaning.</p></li>
+<li><p><strong>Finiteness</strong>: it ends after a finite number of steps.</p></li>
+<li><p><strong>Effectiveness</strong>: each step can actually be carried out.</p></li>
+</ul>
+<p>An <strong>abstract step</strong> still hides details ("make tea"). A <strong>concrete step</strong> has all details specified ("switch on kettle"). Refinement continues until every step is concrete.</p>
+<p>Two ways to develop a solution:</p>
+<ul>
+<li><p><strong>Top-down (structured) design</strong> focuses on the <em>tasks</em>. The name of a sub-problem at one level becomes a module (function) at the next level down.</p></li>
+<li><p><strong>Object-oriented design</strong> focuses on the <em>data</em> (objects) and the operations on them. Covered in Module 5.</p></li>
+</ul>
+<p><strong>Ways to discover an algorithm</strong></p>
+<ol type="1">
+<li><p>Work backwards from a known solution (if you can find the minimum of a and b, the maximum follows the same way).</p></li>
+<li><p>Look for a related problem already solved (a mark converter for one student generalises to a class of 30 with a loop).</p></li>
+<li><p><strong>Stepwise refinement</strong>: break the problem into sub-problems and refine each separately.</p></li>
+</ol>
+<p><strong>Stepwise refinement example – a robot that makes tea</strong></p>
+<ol type="1">
+<li><p>Put tea leaves in pot.</p></li>
+<li><p>Boil water → refined into: fill kettle with water; switch on kettle; wait until it boils; switch off kettle. "Fill kettle" is refined again: put kettle under tap; open tap; wait until full; close tap.</p></li>
+<li><p>Add water to pot.</p></li>
+<li><p>Wait 5 minutes.</p></li>
+<li><p>Pour tea into cup.</p></li>
+</ol>
+<p>Stop refining when a step is directly executable by the machine.</p>
+</section>
+<section id="control">
+<h2><span class="num">5</span> The three control structures</h2>
+<p>Every algorithm, however large, is built from only three structures (the structured programming theorem):</p>
+<table class="ftable">
+
+<thead>
+<tr class="header">
+<th>Structure</th>
+<th>Meaning</th>
+<th>C++ statements</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Sequence</td>
+<td>Steps run once, in order</td>
+<td>Assignment, input/output, function calls</td>
+</tr>
+<tr class="even">
+<td>Selection (decision)</td>
+<td>Choose a path depending on a condition</td>
+<td>if, if–else, switch</td>
+</tr>
+<tr class="odd">
+<td>Repetition (iteration, loop)</td>
+<td>Repeat steps while a condition holds</td>
+<td>while, do–while, for</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="examples">
+<h2>Past exam questions with model answers</h2>
+<p class="muted-note">Robot algorithms to the second refinement appear in both the test and the exam.</p>
+<div class="example">
+<h3>Test Q2 · Algorithm for a plate-washing robot (20 marks) <span class="src">Semester II test, 30 April 2026</span></h3>
+<p>Write the original algorithm for a robot that washes plates, then refine it to the second refinement.</p>
+<details><summary>Show answer</summary><div class="sol">
+<p><strong>Original (first-level) algorithm</strong></p>
+<ol type="1">
+<li><p>Collect the dirty plates.</p></li>
+<li><p>Scrape off the food remains.</p></li>
+<li><p>Wash each plate with soapy water.</p></li>
+<li><p>Rinse each plate with clean water.</p></li>
+<li><p>Dry and stack the plates.</p></li>
+</ol>
+<p><strong>Second refinement</strong> (each step broken into steps the robot can carry out directly)</p>
+<ol type="1">
+<li><p>Collect the dirty plates</p>
+<ol type="a">
+<li><p>Move to the dirty-plates table.</p></li>
+<li><p>Pick up one plate at a time and place it in the collection tray.</p></li>
+<li><p>Repeat until no plates remain on the table.</p></li>
+<li><p>Carry the tray to the sink.</p></li>
+</ol></li>
+<li><p>Scrape off the food remains</p>
+<ol type="a">
+<li><p>Pick up a plate from the tray.</p></li>
+<li><p>Hold it over the waste bin and scrape it with the scraper.</p></li>
+<li><p>Place it in the pre-wash rack.</p></li>
+<li><p>Repeat the three steps above until the tray is empty.</p></li>
+</ol></li>
+<li><p>Wash each plate with soapy water</p>
+<ol type="a">
+<li><p>Fill the washing basin with warm water.</p></li>
+<li><p>Add a measured amount of dish soap.</p></li>
+<li><p>Take a plate from the pre-wash rack and scrub both sides with the sponge.</p></li>
+<li><p>If any dirt remains, scrub again.</p></li>
+<li><p>Repeat the two steps above for every plate.</p></li>
+</ol></li>
+<li><p>Rinse each plate with clean water</p>
+<ol type="a">
+<li><p>Open the clean-water tap.</p></li>
+<li><p>Hold each washed plate under running water until no soap remains.</p></li>
+<li><p>Close the tap when all plates are rinsed.</p></li>
+</ol></li>
+<li><p>Dry and stack the plates</p>
+<ol type="a">
+<li><p>Place each plate on the drying rack for 10 minutes, or wipe it with a dry cloth.</p></li>
+<li><p>Stack the dry plates in the cupboard.</p></li>
+<li><p>Drain the basin and switch to standby.</p></li>
+</ol></li>
+</ol>
+<p>The algorithm uses all three control structures: <strong>sequence</strong> (the five main steps in order), <strong>repetition</strong> ("repeat for every plate") and <strong>selection</strong> ("if any dirt remains, scrub again").</p>
+
+</div></details>
+</div>
+<div class="example">
+<h3>Exam Q3 · Algorithm for a watermelon-slicing robot (20 marks) <span class="src">Theory paper, 25 May 2026</span></h3>
+<p>(a) Write the original algorithm. (5) (b) Refine it to the second refinement. (12) (c) Name the control structure used, with justification. (3)</p>
+<details><summary>Show answer</summary><div class="sol">
+<p><strong>(a) Original algorithm (5 marks)</strong></p>
+<ol type="1">
+<li><p>Pick up a watermelon.</p></li>
+<li><p>Wash and dry the watermelon.</p></li>
+<li><p>Cut off the ends and the rind.</p></li>
+<li><p>Slice the flesh into serving pieces.</p></li>
+<li><p>Arrange the pieces on a serving plate.</p></li>
+</ol>
+<p><strong>(b) Second refinement (12 marks)</strong></p>
+<ol type="1">
+<li><p>Pick up a watermelon</p>
+<ol type="a">
+<li><p>Move to the fruit store.</p></li>
+<li><p>Select one ripe watermelon.</p></li>
+<li><p>Grip it firmly with both arms and carry it to the work station.</p></li>
+<li><p>Place it on the cutting board.</p></li>
+</ol></li>
+<li><p>Wash and dry the watermelon</p>
+<ol type="a">
+<li><p>Move the watermelon to the sink.</p></li>
+<li><p>Run clean water over the whole surface while rotating it.</p></li>
+<li><p>Wipe it dry with a clean towel.</p></li>
+<li><p>Return it to the cutting board.</p></li>
+</ol></li>
+<li><p>Cut off the ends and the rind</p>
+<ol type="a">
+<li><p>Pick up the large knife.</p></li>
+<li><p>Cut about 2 cm off the top end and the bottom end.</p></li>
+<li><p>Stand the watermelon on one flat end.</p></li>
+<li><p>Cut the rind away in strips from top to bottom, working round the fruit.</p></li>
+<li><p>Discard the ends and the rind in the waste bin.</p></li>
+</ol></li>
+<li><p>Slice the flesh into serving pieces</p>
+<ol type="a">
+<li><p>Cut the peeled watermelon in half from top to bottom.</p></li>
+<li><p>Lay each half flat side down.</p></li>
+<li><p>Cut each half into slices 2 cm thick.</p></li>
+<li><p>Cut each slice into cubes or wedges of equal size.</p></li>
+</ol></li>
+<li><p>Arrange the pieces on a serving plate</p>
+<ol type="a">
+<li><p>Pick up a clean serving plate.</p></li>
+<li><p>Place the pieces neatly on the plate.</p></li>
+<li><p>Cover the plate and place it in the serving fridge.</p></li>
+<li><p>Clean the knife and the cutting board.</p></li>
+</ol></li>
+</ol>
+<p><strong>(c) Control structure used, with justification (3 marks)</strong> The algorithm uses the <strong>sequence</strong> control structure. Every step is carried out exactly once, in a fixed order, from top to bottom; there are no decisions ("if") and no repeated steps (loops). The order also matters: the watermelon must be washed before it is cut and peeled before it is sliced.</p>
+<p>(If your version included "repeat for each slice" or "if the melon is not ripe, choose another", you would name repetition or selection as well.)</p>
+
+</div></details>
+</div>
+</section>
+<section id="try">
+<h2>Try these yourself</h2>
+<p class="muted-note">Revision questions in the style of MEC1205 tests and exams.</p>
+<ol><li>State the five properties of a good algorithm.</li><li>Use stepwise refinement to design a program that grades 30 students.</li><li>Write the IPO chart for a program that converts a temperature from °C to °F.</li><li>Refine the algorithm for a robot that makes tea one more level, and mark where selection and repetition appear.</li></ol>
+</section>
+<section id="practice">
+<h2>Practice quiz</h2>
+<p class="muted-note">10 questions with instant feedback. Several questions are from the MEC1205 online quiz of 5 April 2024.</p>
+<div class="panel pq" id="quiz-root"></div>
+</section>
+
+
+<nav class="lesson-nav">
+<a class="btn ghost" href="/academy/computer-applications-in-engineering/module-2/errors-and-numerical-methods/">← 2.2 Errors and families of numerical methods</a>
+<a class="btn orange" href="/academy/computer-applications-in-engineering/module-3/flowcharts-and-pseudocode/">Next: 3.2 Flowcharts, pseudocode and desk checking →</a>
+</nav>
+<p class="refline">Further reading: J. N. Arineitwe, MEC1205 lecture notes, Topic 3, Software Development (Lecture 4).</p>
+</article>
+</div></section>
+</main>
+<footer><div class="wrap footmain"><a class="brand brand-image" href="/" aria-label="Kinetra Engineering Solutions home"><img src="/logo.svg" alt="Kinetra Engineering Solutions — Engineering That Delivers"></a><p>Engineering That Delivers.</p><a class="ytlink" href="https://www.youtube.com/@SparkTechUg" target="_blank" rel="noopener">▶ SparkTechUg on YouTube</a><a href="#top" onclick="window.scrollTo(0,0);return false">Back to top ↑</a></div><div class="wrap footbottom"><span>© <span id="year"></span> Kinetra Engineering Solutions</span><span>Electrical • Mechanical • Energy • Water • Automation</span></div></footer>
+<a class="whatsapp-float" href="https://wa.me/256705115418?text=Hello%20Kinetra%20Engineering%20Solutions%2C%20I%20would%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noopener noreferrer" aria-label="Chat with Kinetra Engineering Solutions on WhatsApp"><span class="whatsapp-symbol" aria-hidden="true">✆</span><span>Chat on WhatsApp</span></a>
+<script>
+window.KINETRA_QUIZ = {
+"title": "Computer Applications in Engineering, 3.1 Problem solving, the IPO model and algorithms",
+"url": "https://kinetra-engineering-solutions.pages.dev/academy/computer-applications-in-engineering/module-3/problem-solving-and-algorithms/",
+"questions": [
+{
+"type": "mcq",
+"q": "What is top-down design?",
+"o": [
+"Pair programming at one computer",
+"Breaking a system down into sub-systems, level by level (stepwise design)",
+"Turtle graphics",
+"None of these"
+],
+"a": [
+1
+],
+"e": "Past quiz 1, Q1. Top-down design splits the whole problem into smaller sub-problems until each is simple enough to code."
+},
+{
+"type": "mcq",
+"q": "A list of steps, in a specific logical order, which when executed produces the solution to a problem is:",
+"o": [
+"Pseudocode",
+"An algorithm",
+"A solution",
+"A flowchart"
+],
+"a": [
+1
+],
+"e": "Past quiz 1, Q2. Pseudocode and flowcharts are only ways of writing an algorithm down."
+},
+{
+"type": "mcq",
+"q": "Identifying the formulas to be used in solving a problem happens in which phase?",
+"o": [
+"Problem analysis",
+"Implementation",
+"Maintenance",
+"Design a solution"
+],
+"a": [
+0
+],
+"e": "Past quiz 1, Q4. Analysis identifies inputs, outputs and the process (the formulas): the IPO model."
+},
+{
+"type": "mcq",
+"q": "The process of transforming the description of a problem into a solution is called:",
+"o": [
+"Programming",
+"Algorithm",
+"Problem analysis",
+"Problem solving"
+],
+"a": [
+3
+],
+"e": "Past quiz 1, Q5. Problem solving is the whole process; programming is one way of doing it."
+},
+{
+"type": "mcq",
+"q": "The first phase in problem solving is:",
+"o": [
+"Design a solution",
+"Documentation",
+"IPO chart",
+"Problem analysis"
+],
+"a": [
+3
+],
+"e": "Past quiz 1, Q7. An IPO chart is a tool used during analysis, not a phase."
+},
+{
+"type": "mcq",
+"q": "Define an algorithm:",
+"o": [
+"Repeating to get closer to a goal",
+"A feature-rich language",
+"A precise sequence of instructions for processes that can be executed by a computer",
+"Putting commands in order"
+],
+"a": [
+2
+],
+"e": "Past quiz 1, Q8. The key features are precision and finiteness."
+},
+{
+"type": "mcq",
+"q": "'1. Obtain two numbers. 2. Add them. 3. Print the two numbers.' This represents:",
+"o": [
+"A flowchart",
+"Coding",
+"Pseudocode",
+"An algorithm"
+],
+"a": [
+3
+],
+"e": "Past quiz 1, Q12. Numbered plain-English steps form an algorithm. (Step 3 should print the sum: tracing finds such errors.)"
+},
+{
+"type": "mcq",
+"q": "An algorithm must end after a finite number of steps. This property is:",
+"o": [
+"Definiteness",
+"Finiteness",
+"Effectiveness",
+"Output"
+],
+"a": [
+1
+],
+"e": "Definiteness = unambiguous steps; finiteness = it ends; effectiveness = each step can be done."
+},
+{
+"type": "mcq",
+"q": "'If any dirt remains, scrub again' uses which control structure?",
+"o": [
+"Sequence",
+"Selection",
+"Neither",
+"Recursion"
+],
+"a": [
+1
+],
+"e": "A decision is selection. 'Repeat for every plate' is repetition."
+},
+{
+"type": "multi",
+"q": "Which are the three control structures of structured programming? Select all that apply.",
+"o": [
+"Sequence",
+"Selection",
+"Repetition",
+"Compilation"
+],
+"a": [
+0,
+1,
+2
+],
+"e": "Every algorithm can be built from sequence, selection and repetition."
+}
+]
+};
+</script>
+<script src="/academy/quiz.js"></script>
+<script>
+document.querySelectorAll('.copybtn').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.target).innerText;
+if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)})}})});
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c9ba6150a204d418b6484aaf4686e9b"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>

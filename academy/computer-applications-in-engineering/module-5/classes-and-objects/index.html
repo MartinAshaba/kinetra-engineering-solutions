@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Computer Applications in Engineering (MEC1205), Topic 5.10: Classes, objects and operator overloading. Notes, tested C++ code, worked exam answers and a practice quiz.">
+<meta name="theme-color" content="#0b1f33">
+<meta property="og:title" content="Classes, objects and operator overloading | Computer Applications in Engineering | Kinetra Academy">
+<meta property="og:description" content="Free C++ notes for engineers: classes, objects, constructors, static members and operator overloading, with tested code.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kinetra-engineering-solutions.pages.dev/academy/computer-applications-in-engineering/module-5/classes-and-objects/">
+<title>5.10 Classes, objects and operator overloading | Computer Applications in Engineering | Kinetra Academy</title>
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/academy/academy.css"><link rel="stylesheet" href="/academy/vendor/katex/katex.min.css">
+<script src="/script.js" defer></script>
+</head>
+<body>
+<header class="header"><nav class="nav wrap">
+<a class="brand brand-image" href="/" aria-label="Kinetra Engineering Solutions home"><img src="/logo.svg" alt="Kinetra Engineering Solutions — Engineering That Delivers"></a>
+<button id="menuToggle" class="menu" aria-expanded="false" aria-label="Open navigation">☰</button>
+<div id="navLinks" class="links"><a href="/#home">Home</a><a href="/#about">About</a><a href="/#services">Services</a><a href="/#projects">Our Work</a><a class="active" href="/academy/">Academy</a><a class="navcta" href="/#contact">Request a Quote ↗</a></div>
+</nav></header>
+<main>
+<section class="page-hero"><div class="grid"></div><div class="wrap">
+<p class="crumbs"><a href="/academy/">Kinetra Academy</a> / <a href="/academy/computer-applications-in-engineering/">Computer Applications in Engineering</a> / Module 5</p>
+<p class="eyebrow">MEC1205 · MODULE 5 · TOPIC 5.10</p>
+<h1>Classes, objects <em>and operator overloading.</em></h1>
+<p class="lead">Classes with private data and public functions, constructors, objects, static members and operator overloading for engineering types, with tested programs.</p>
+</div></section>
+<section class="academy-main"><div class="wrap lesson">
+<aside class="toc" aria-label="On this page">
+<p class="eyebrow dark">ON THIS PAGE</p>
+<ul>
+<li><a href="#outcomes">Learning outcomes</a></li>
+<li><a href="#classes"><b>1</b> Classes and objects</a></li>
+<li><a href="#motor"><b>2</b> Motor class</a></li>
+<li><a href="#static"><b>3</b> Static members</a></li>
+<li><a href="#overloading"><b>4</b> Operator overloading</a></li>
+<li><a href="#try">Try these</a></li>
+<li><a href="#practice">Practice quiz</a></li>
+</ul>
+</aside>
+<article class="notes">
+
+<section id="outcomes" class="card-note">
+<h2>Learning outcomes</h2>
+<p>By the end of this topic you should be able to:</p>
+<ul><li>define a class with private data and public member functions;</li><li>write constructors and use objects;</li><li>use static members;</li><li>overload operators for an engineering type such as a 2-D vector.</li></ul>
+</section>
+<section id="classes">
+<h2><span class="num">1</span> Classes and objects</h2>
+<p>A <strong>class</strong> is a blueprint that groups data (<strong>data members</strong> or attributes) with the functions that act on it (<strong>member functions</strong> or methods). An <strong>object</strong> is one instance of a class, just as a particular beam is an instance of "beam".</p>
+<p><strong>Access specifiers</strong></p>
+<ul>
+<li><p>private: only the class's own member functions can use it (the default in a class).</p></li>
+<li><p>public: anyone can use it; this is the class's interface.</p></li>
+<li><p>protected: the class and classes derived from it (see inheritance).</p></li>
+</ul>
+<p>Keeping data private and offering public functions to use it is called <strong>encapsulation</strong> (information hiding).</p>
+<div class="codebox"><div class="codehead"><span>beam_class.cpp</span><button type="button" class="copybtn" data-target="code3">Copy</button></div><pre class="code" id="code3"><code>#include &lt;iostream&gt;
+using namespace std;
+
+class Beam {
+private:
+    double L, E, I;                       // span (m), modulus (Pa), 2nd moment (m^4)
+public:
+    Beam() : L(1.0), E(200e9), I(1e-6) {}                     // default constructor
+    Beam(double len, double e, double i) : L(len), E(e), I(i) {} // parameterised constructor
+    ~Beam() {}                                                  // destructor
+
+    void setSpan(double len) { if (len &gt; 0) L = len; }          // setter with a check
+    double getSpan() const { return L; }                        // getter
+    double centralLoadDeflection(double P) const {
+        return P * L * L * L / (48.0 * E * I);                  // m
+    }
+};
+
+int main()
+{
+    Beam b1;                                   // uses default constructor
+    Beam b2(4.0, 200e9, 8.0e-6);               // 4 m steel beam
+    cout &lt;&lt; &quot;Deflection = &quot; &lt;&lt; b2.centralLoadDeflection(10000) * 1000
+         &lt;&lt; &quot; mm\n&quot;;                           // 10 kN load
+    b1.setSpan(3.0);
+    cout &lt;&lt; &quot;b1 span = &quot; &lt;&lt; b1.getSpan() &lt;&lt; &quot; m\n&quot;;
+    return 0;
+}</code></pre></div><div class="codeout"><span>Output</span><pre><code>Deflection = 8.33333 mm
+b1 span = 3 m</code></pre></div>
+<p>Check: P L³ / (48 E I) = 10 000 × 64 / (48 × 200 × 10⁹ × 8 × 10⁻⁶) = 640 000 / 76 800 000 = 0.00833 m = 8.33 mm.</p>
+<table class="ftable">
+
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Constructor</td>
+<td>Member function with the class's name and no return type; runs automatically when an object is created; sets initial values</td>
+</tr>
+<tr class="even">
+<td>Default constructor</td>
+<td>A constructor with no parameters</td>
+</tr>
+<tr class="odd">
+<td>Destructor</td>
+<td>~ClassName(); runs when the object is destroyed; frees resources (for example delete[] of a dynamic array)</td>
+</tr>
+<tr class="even">
+<td>const member function</td>
+<td>Promises not to change the object (getSpan() const)</td>
+</tr>
+<tr class="odd">
+<td>this</td>
+<td>Pointer to the object the member function was called on</td>
+</tr>
+<tr class="even">
+<td>Static member</td>
+<td>Shared by all objects of the class, for example a counter of objects created</td>
+</tr>
+<tr class="odd">
+<td>struct vs class</td>
+<td>Identical except that members of a struct are public by default</td>
+</tr>
+</tbody>
+</table>
+<p>Member functions can also be defined outside the class with the <strong>scope resolution operator</strong> ::: double Beam::getSpan() const { return L; }.</p>
+</section>
+<section id="motor">
+<h2><span class="num">2</span> A Motor class</h2>
+<div class="codebox"><div class="codehead"><span>motor_class.cpp</span><button type="button" class="copybtn" data-target="code1">Copy</button></div><pre class="code" id="code1"><code>// Class with private data, a constructor and a member function: T = 9550 P / N
+#include &lt;iostream&gt;
+using namespace std;
+
+class Motor {
+private:
+    double power;   // kW
+    double speed;   // rpm
+public:
+    Motor(double p, double n) : power(p), speed(n) {}
+    double torque() const { return 9550.0 * power / speed; }   // N.m
+    double getPower() const { return power; }
+};
+
+int main()
+{
+    Motor m1(7.5, 1450), m2(15.0, 960);
+    cout &lt;&lt; &quot;Motor 1: &quot; &lt;&lt; m1.getPower() &lt;&lt; &quot; kW, T = &quot; &lt;&lt; m1.torque() &lt;&lt; &quot; N.m\n&quot;;
+    cout &lt;&lt; &quot;Motor 2: &quot; &lt;&lt; m2.getPower() &lt;&lt; &quot; kW, T = &quot; &lt;&lt; m2.torque() &lt;&lt; &quot; N.m\n&quot;;
+    return 0;
+}</code></pre></div><div class="codeout"><span>Output</span><pre><code>Motor 1: 7.5 kW, T = 49.3966 N.m
+Motor 2: 15 kW, T = 149.219 N.m</code></pre></div>
+</section>
+<section id="static">
+<h2><span class="num">3</span> Static members</h2>
+<p>A static data member is shared by all objects; here it counts how many exist:</p><div class="codebox"><div class="codehead"><span>static_counter.cpp</span><button type="button" class="copybtn" data-target="code2">Copy</button></div><pre class="code" id="code2"><code>// A static member is shared by all objects (past quiz 2, Q13)
+#include &lt;iostream&gt;
+using namespace std;
+
+class abc {
+public:
+    static int x;      // one copy for the whole class
+    int i;             // one copy per object
+    abc() { i = ++x; }
+};
+int abc::x;            // static members start at 0
+
+int main()
+{
+    abc m, n, p;
+    cout &lt;&lt; m.x &lt;&lt; &quot; &quot; &lt;&lt; m.i &lt;&lt; endl;
+    cout &lt;&lt; n.i &lt;&lt; &quot; &quot; &lt;&lt; p.i &lt;&lt; endl;
+    return 0;
+}</code></pre></div><div class="codeout"><span>Output</span><pre><code>3 1
+2 3</code></pre></div>
+</section>
+<section id="overloading">
+<h2><span class="num">4</span> Operator overloading</h2>
+<p>Operator overloading lets an operator such as +, -, *, == or &lt;&lt; work on your own classes, so code reads like mathematics. You write a function named operator+, operator&lt;&lt; and so on.</p>
+<div class="codebox"><div class="codehead"><span>vector2d.cpp</span><button type="button" class="copybtn" data-target="code4">Copy</button></div><pre class="code" id="code4"><code>#include &lt;iostream&gt;
+#include &lt;cmath&gt;
+using namespace std;
+
+class Vector2D {                 // a force or velocity in the plane
+public:
+    double x, y;
+    Vector2D(double a = 0, double b = 0) : x(a), y(b) {}
+
+    Vector2D operator+(const Vector2D &amp;v) const { return Vector2D(x + v.x, y + v.y); }
+    Vector2D operator*(double k) const          { return Vector2D(k * x, k * y); }
+    double   operator*(const Vector2D &amp;v) const { return x * v.x + y * v.y; } // dot product
+    bool     operator==(const Vector2D &amp;v) const { return x == v.x &amp;&amp; y == v.y; }
+    double   magnitude() const { return sqrt(x * x + y * y); }
+};
+
+// &lt;&lt; must be a non-member function because cout is on the left
+ostream&amp; operator&lt;&lt;(ostream &amp;os, const Vector2D &amp;v)
+{
+    os &lt;&lt; &quot;(&quot; &lt;&lt; v.x &lt;&lt; &quot;, &quot; &lt;&lt; v.y &lt;&lt; &quot;)&quot;;
+    return os;
+}
+
+int main()
+{
+    Vector2D F1(3, 4), F2(1, -2);
+    Vector2D R = F1 + F2;                   // resultant force
+    cout &lt;&lt; &quot;R = &quot; &lt;&lt; R &lt;&lt; &quot;, |R| = &quot; &lt;&lt; R.magnitude() &lt;&lt; &quot; N\n&quot;;  // R = (4, 2)
+    cout &lt;&lt; &quot;F1 . F2 = &quot; &lt;&lt; F1 * F2 &lt;&lt; endl;                         // 3 - 8 = -5
+    return 0;
+}</code></pre></div><div class="codeout"><span>Output</span><pre><code>R = (4, 2), |R| = 4.47214 N
+F1 . F2 = -5</code></pre></div>
+<p>Rules: you cannot invent new operators or change precedence; at least one operand must be a user-defined type; ::, ., .*, ?: and sizeof cannot be overloaded.</p>
+</section>
+<section id="try">
+<h2>Try these yourself</h2>
+<p class="muted-note">Revision questions in the style of MEC1205 tests and exams.</p>
+<ol><li>Write a class <code>Pipe</code> with diameter and length, a constructor, and a member function that returns its volume.</li><li>Overload <code>+</code> for a class <code>Force</code> with x and y components.</li></ol>
+</section>
+<section id="practice">
+<h2>Practice quiz</h2>
+<p class="muted-note">10 questions with instant feedback.</p>
+<div class="panel pq" id="quiz-root"></div>
+</section>
+
+
+<nav class="lesson-nav">
+<a class="btn ghost" href="/academy/computer-applications-in-engineering/module-5/exceptions/">← 5.9 Exception handling</a>
+<a class="btn orange" href="/academy/computer-applications-in-engineering/module-5/inheritance-and-ood/">Next: 5.11 Inheritance and object-oriented design →</a>
+</nav>
+<p class="refline">Further reading: J. N. Arineitwe, MEC1205 lecture notes, Topic 5, Programming in C++ (Lecture 10).</p>
+</article>
+</div></section>
+</main>
+<footer><div class="wrap footmain"><a class="brand brand-image" href="/" aria-label="Kinetra Engineering Solutions home"><img src="/logo.svg" alt="Kinetra Engineering Solutions — Engineering That Delivers"></a><p>Engineering That Delivers.</p><a class="ytlink" href="https://www.youtube.com/@SparkTechUg" target="_blank" rel="noopener">▶ SparkTechUg on YouTube</a><a href="#top" onclick="window.scrollTo(0,0);return false">Back to top ↑</a></div><div class="wrap footbottom"><span>© <span id="year"></span> Kinetra Engineering Solutions</span><span>Electrical • Mechanical • Energy • Water • Automation</span></div></footer>
+<a class="whatsapp-float" href="https://wa.me/256705115418?text=Hello%20Kinetra%20Engineering%20Solutions%2C%20I%20would%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noopener noreferrer" aria-label="Chat with Kinetra Engineering Solutions on WhatsApp"><span class="whatsapp-symbol" aria-hidden="true">✆</span><span>Chat on WhatsApp</span></a>
+<script>
+window.KINETRA_QUIZ = {
+"title": "Computer Applications in Engineering, 5.10 Classes, objects and operator overloading",
+"url": "https://kinetra-engineering-solutions.pages.dev/academy/computer-applications-in-engineering/module-5/classes-and-objects/",
+"questions": [
+{
+"type": "mcq",
+"q": "By default, members of a class are:",
+"o": [
+"public",
+"private",
+"protected",
+"static"
+],
+"a": [
+1
+],
+"e": "In a struct they are public by default."
+},
+{
+"type": "mcq",
+"q": "A constructor:",
+"o": [
+"Has a return type of void",
+"Has the same name as the class and no return type",
+"Must be called by hand",
+"Deletes the object"
+],
+"a": [
+1
+],
+"e": "It has the class name, no return type, and runs automatically when an object is created."
+},
+{
+"type": "mcq",
+"q": "Hiding data behind public member functions is:",
+"o": [
+"Inheritance",
+"Encapsulation",
+"Polymorphism",
+"Recursion"
+],
+"a": [
+1
+],
+"e": "Encapsulation keeps the data private so it can only be changed through checked member functions."
+},
+{
+"type": "num",
+"q": "A motor delivers 7.5 kW at 1450 rpm. Torque T = P/ω. Find T in N·m.",
+"a": 49.4,
+"unit": "N·m",
+"e": "ω = 2π × 1450/60 = 151.84 rad/s; T = 7500/151.84 = 49.40 N·m."
+},
+{
+"type": "mcq",
+"q": "A static data member is:",
+"o": [
+"Copied into each object",
+"Shared by all objects of the class",
+"Constant",
+"Private only"
+],
+"a": [
+1
+],
+"e": "There is one copy for the whole class, which is why it can count objects."
+},
+{
+"type": "num",
+"q": "A cantilever deflection d = PL³/(3EI) with P = 1000 N, L = 1 m, E = 200e9 Pa, I = 2e-7 m⁴. Find d in mm.",
+"a": 8.333,
+"unit": "mm",
+"e": "1000/(3 × 200e9 × 2e-7) = 0.008333 m = 8.333 mm."
+},
+{
+"type": "num",
+"q": "Vectors A = (3, 4) and B = (1, −2). Find A·B.",
+"a": -5,
+"unit": "",
+"e": "3×1 + 4×(−2) = −5."
+},
+{
+"type": "mcq",
+"q": "To write R = A + B for two Vector2D objects you must:",
+"o": [
+"Use a pointer",
+"Overload operator+",
+"Use inheritance",
+"Nothing"
+],
+"a": [
+1
+],
+"e": "Without an overloaded operator+ the compiler doesn't know how to add two Vector2D objects."
+},
+{
+"type": "mcq",
+"q": "Which operator cannot be overloaded?",
+"o": [
+"+",
+"==",
+"::",
+"<<"
+],
+"a": [
+2
+],
+"e": "::, ., .* and ?: cannot be overloaded."
+},
+{
+"type": "mcq",
+"q": "A member function marked const:",
+"o": [
+"Cannot change the object's data",
+"Runs faster",
+"Is static",
+"Returns a constant"
+],
+"a": [
+0
+],
+"e": "The compiler stops any attempt to change data members inside it, and it can be called on const objects."
+}
+]
+};
+</script>
+<script src="/academy/quiz.js"></script>
+<script>
+document.querySelectorAll('.copybtn').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.target).innerText;
+if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)})}})});
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c9ba6150a204d418b6484aaf4686e9b"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>

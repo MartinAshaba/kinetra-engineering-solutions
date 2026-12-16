@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Computer Applications in Engineering (MEC1205), Topic W: Warm-up challenge and past quizzes. Notes, tested C++ code, worked exam answers and a practice quiz.">
+<meta name="theme-color" content="#0b1f33">
+<meta property="og:title" content="Warm-up challenge and past quizzes | Computer Applications in Engineering | Kinetra Academy">
+<meta property="og:description" content="A 15-question warm-up quiz plus the MEC1205 past quizzes with explained answers.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kinetra-engineering-solutions.pages.dev/academy/computer-applications-in-engineering/warm-up/">
+<title>W Warm-up challenge and past quizzes | Computer Applications in Engineering | Kinetra Academy</title>
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/academy/academy.css"><link rel="stylesheet" href="/academy/vendor/katex/katex.min.css">
+<script src="/script.js" defer></script>
+</head>
+<body>
+<header class="header"><nav class="nav wrap">
+<a class="brand brand-image" href="/" aria-label="Kinetra Engineering Solutions home"><img src="/logo.svg" alt="Kinetra Engineering Solutions — Engineering That Delivers"></a>
+<button id="menuToggle" class="menu" aria-expanded="false" aria-label="Open navigation">☰</button>
+<div id="navLinks" class="links"><a href="/#home">Home</a><a href="/#about">About</a><a href="/#services">Services</a><a href="/#projects">Our Work</a><a class="active" href="/academy/">Academy</a><a class="navcta" href="/#contact">Request a Quote ↗</a></div>
+</nav></header>
+<main>
+<section class="page-hero"><div class="grid"></div><div class="wrap">
+<p class="crumbs"><a href="/academy/">Kinetra Academy</a> / <a href="/academy/computer-applications-in-engineering/">Computer Applications in Engineering</a> / Warm-up</p>
+<p class="eyebrow">MEC1205 · WARM-UP CHALLENGE</p>
+<h1>Warm-up challenge <em>and past quizzes.</em></h1>
+<p class="lead">Fifteen quick questions across the whole course, then the three MEC1205 online quizzes and the revision questions, with every answer explained.</p>
+</div></section>
+<section class="academy-main"><div class="wrap lesson">
+<aside class="toc" aria-label="On this page">
+<p class="eyebrow dark">ON THIS PAGE</p>
+<ul>
+<li><a href="#practice">Warm-up quiz</a></li>
+<li><a href="#pastquizzes"><b>1</b> Past quizzes</a></li>
+<li><a href="#revision"><b>2</b> Revision questions</a></li>
+</ul>
+</aside>
+<article class="notes">
+
+<section id="intro"><p>Fifteen quick questions across the course, many from the MEC1205 online quizzes of April 2024. Take the quiz below first, then use the full past quizzes with explained answers to revise.</p></section><section id="practice">
+<h2>Practice quiz</h2>
+<p class="muted-note">15 questions with instant feedback. Your score is not stored anywhere; retry as often as you like.</p>
+<div class="panel pq" id="quiz-root"></div>
+</section>
+<section id="pastquizzes">
+<h2><span class="num">1</span> Past quizzes with answers and explanations</h2>
+<p>All three MEC1205 online quizzes, with every answer explained. Where the official key looks wrong, the program was compiled and run to check it, and the note says so.</p><details class="refresher" style="margin:12px 0"><summary>Quiz 1: Problem solving and algorithms (5 April 2024)</summary><div class="refbody"><p><strong>Q1. What is top-down design?</strong><br />
+a) None of these; b) pair programming (a driver and a navigator at one computer); c) a problem-solving approach (also called stepwise design) in which you break down a system to gain insight into the sub-systems that make it up; d) turtle graphics for learning programming.</p>
+<p><strong>Answer: c.</strong> Top-down design starts with the whole problem and splits it into smaller sub-problems, level by level, until each is simple enough to code (section 3.4). Option b describes pair programming and option d describes Logo turtle graphics.</p>
+<p><strong>Q2. A list of steps, arranged in a specific logical order, which when executed produces the solution for a problem is called…</strong> a) Pseudocode; b) Algorithm; c) Solution; d) Flowchart.</p>
+<p><strong>Answer: b, Algorithm.</strong> An algorithm is the ordered set of steps itself. Pseudocode and flowcharts are only two ways of <em>writing down</em> an algorithm (in structured text or as a diagram).</p>
+<p><strong>Q3. A programmer would be a useful person to employ in which stage?</strong> a) Analysis; b) Design; c) Coding; d) Planning.</p>
+<p><strong>Answer: c, Coding.</strong> Coding (implementation) is where the design is turned into program statements, which is the programmer's job. Analysis and design are mainly done by systems analysts and designers.</p>
+<p><strong>Q4. Identifying formulas or equations to be used in solving a problem is a process found in which phase?</strong> a) Problem analysis; b) Implementation; c) Maintenance; d) Design a solution.</p>
+<p><strong>Answer: a, Problem analysis.</strong> During analysis you identify the inputs, the outputs and the <em>process</em>, meaning the formulas that link them. This is the IPO model of section 3.2. Example: area A = L × W is identified at analysis, before any algorithm is drawn.</p>
+<p><strong>Q5. The process of transforming the description of a problem into a solution is called</strong> a) Programming; b) Algorithm; c) Problem analysis; d) Problem solving.</p>
+<p><strong>Answer: d, Problem solving.</strong> Problem solving is the whole process from problem statement to solution. Programming is one way of doing it by computer, and problem analysis is only its first step.</p>
+<p><strong>Q6. In which phase does the programmer make sure that software operates without bugs?</strong> a) Implementation and integration; b) Deployment; c) Documentation; d) Testing.</p>
+<p><strong>Answer: d, Testing.</strong> Testing runs the program with chosen data and compares actual with expected output, to find and remove errors (bugs) before the software is deployed.</p>
+<p><strong>Q7. The first phase in problem solving is</strong><br />
+a) Design a solution; b) Documentation; c) IPO chart; d) Problem analysis.</p>
+<p><strong>Answer: d, Problem analysis.</strong> You must understand the problem (its inputs, outputs, processing and constraints) before designing anything. An IPO chart is a <em>tool</em> used during analysis, not a phase.</p>
+<p><strong>Q8. Define an algorithm.</strong> a) To repeat in order to get closer to a goal; b) a feature-rich programming language; c) a precise sequence of instructions for processes that can be executed by a computer; d) putting commands in correct order so computers can read them.</p>
+<p><strong>Answer: c.</strong> Option a describes <em>iteration</em>. Option d is close, but it misses the key features of an algorithm: it is precise (unambiguous) and it solves a problem in a finite number of steps.</p>
+<p><strong>Q9. Which phase of the software development life cycle should occur directly after planning?</strong> a) Defining the problem; b) Maintenance; c) Testing and evaluation; d) Implementation.</p>
+<p><strong>Answer (quiz key): d, Implementation.</strong> In the cycle used by this quiz, planning (which includes defining the problem and designing the solution) is followed by implementation, then testing, then maintenance. Defining the problem happens <em>within</em> planning, so it cannot come after it. In the five-stage cycle in section 3.11, design comes straight after planning; Design is simply not one of the options here.</p>
+<p><strong>Q10. Flowcharts are used in programming to solve a mathematical question. (True/False)</strong></p>
+<p><strong>Answer: True.</strong> A flowchart is a diagram of an algorithm, and it is commonly used to plan the solution of a mathematical problem, such as finding the roots of a quadratic or the area of a shape, before coding it.</p>
+<p><strong>Q11. Which of these is the set of rules that must be followed when typing code in a programming language?</strong> a) Statement; b) Value; c) Expression; d) Syntax.</p>
+<p><strong>Answer: d, Syntax.</strong> Syntax is the grammar of the language (semicolons, brackets, keywords). Breaking it gives a syntax error at compile time (section 3.10).</p>
+<p><strong>Q12. What does this represent?</strong> 1. Obtain two numbers from the user. 2. Add the two numbers together. 3. Print the two numbers. a) Flowchart; b) Coding; c) Pseudocode; d) Algorithm.</p>
+<p><strong>Answer: d, Algorithm.</strong> These are numbered steps in plain English, so they are an algorithm. There are no diagram symbols, so it is not a flowchart. There is no code syntax, so it is not coding. There are no pseudocode keywords (Read, Display, Begin/End), so it is not pseudocode. Notice that step 3 should really print the <em>sum</em>; checking an algorithm for errors like this is what algorithm tracing is for.</p>
+<p><strong>Q13. What is the difference between a flowchart and pseudocode?</strong></p>
+<p><strong>Answer: c.</strong> A flowchart is a diagrammatic description of an algorithm, while pseudocode is a textual description of an algorithm. Pseudocode is <em>not</em> written in a real programming language; it is structured English.</p></div></details><details class="refresher" style="margin:12px 0"><summary>Quiz 2: C++ programming (12 April 2024)</summary><div class="refbody"><blockquote>
+<p><strong>Note on the code.</strong> The quiz programs write main() with no return type. That is old style: modern C++ requires int main(), and some compilers reject the old form. The answers below are the same either way.</p>
+</blockquote>
+<p><strong>Q1. How do you create a variable with the floating-point number 2.8?</strong> a) byte x = 2.8; b) x = 2.8;; c) double x = 2.8;; d) int x = 2.8;</p>
+<p><strong>Answer: c.</strong> A floating-point (decimal) value needs a floating type, double or float. Option a: byte is not a C++ type. Option b: no type is given, so the variable is undeclared. Option d: int would cut 2.8 down to 2.</p>
+<p><strong>Q2. What is the output?</strong></p>
+<div class="codebox"><div class="codehead"><span>past quiz 2, Q2</span><button type="button" class="copybtn" data-target="code1">Copy</button></div><pre class="code" id="code1"><code>int a[] = {10, 20, 30};
+cout &lt;&lt; *a + 1;</code></pre></div>
+<p><strong>Answer: 11.</strong> *a is the first element, 10, because an array name is the address of its first element. The dereference * binds more tightly than +, so the expression is (*a) + 1 = 11. To print 20 you would write *(a + 1) or a[1].</p>
+<p><strong>Q3. What is the output?</strong></p>
+<div class="codebox"><div class="codehead"><span>past quiz 2, Q3</span><button type="button" class="copybtn" data-target="code2">Copy</button></div><pre class="code" id="code2"><code>const int a = 5;
+a++;
+cout &lt;&lt; a;</code></pre></div>
+<p><strong>Answer: Compile error.</strong> A const variable cannot be changed after it is initialised, so a++ is rejected by the compiler (g++: "increment of read-only variable 'a'"). Because the program never compiles, it never runs, so there is no run-time error.</p>
+<p><strong>Q4. How do you insert comments in C++ code?</strong> a) /* This is a comment; b) # This is a comment; c) // This is a comment</p>
+<p><strong>Answer: c.</strong> // starts a comment that runs to the end of the line. Option a is incomplete because a /* comment must be closed with */. # begins a pre-processor directive, not a comment.</p>
+<p><strong>Q5. What is the output?</strong></p>
+<div class="codebox"><div class="codehead"><span>past quiz 2, Q5</span><button type="button" class="copybtn" data-target="code3">Copy</button></div><pre class="code" id="code3"><code>int a[] = {1, 2}, *p = a;
+cout &lt;&lt; p[1];</code></pre></div>
+<p><strong>Answer: 2.</strong> p points to a[0]. Pointer indexing means p[1] is the same as *(p + 1), which is a[1] = 2.</p>
+<p><strong>Q6. cin is an …</strong> a) Class; b) Package; c) Namespace; d) Object.</p>
+<p><strong>Answer: d, Object.</strong> cin is an object of the class istream, just as cout is an object of ostream. Both live in the namespace std.</p>
+<p><strong>Q7. What is the output?</strong></p>
+<div class="codebox"><div class="codehead"><span>past quiz 2, Q7</span><button type="button" class="copybtn" data-target="code4">Copy</button></div><pre class="code" id="code4"><code>enum { india, is = 7, GREAT };
+cout &lt;&lt; india &lt;&lt; &quot; &quot; &lt;&lt; GREAT;</code></pre></div>
+<p><strong>Answer: 0 8.</strong> Enumerators count from 0 unless given a value. india = 0; is is set to 7; GREAT takes the next value, 8.</p>
+<p><strong>Q8 and Q11 (the same question). What is the output?</strong></p>
+<div class="codebox"><div class="codehead"><span>past quiz 2, Q8</span><button type="button" class="copybtn" data-target="code5">Copy</button></div><pre class="code" id="code5"><code>class Base    { public: void f() { cout &lt;&lt; &quot;Base\n&quot;; } };
+class Derived : public Base { public: void f() { cout &lt;&lt; &quot;Derived\n&quot;; } };
+
+Base *p = new Derived();
+p-&gt;f();</code></pre></div>
+<p><strong>Answer: Base.</strong> f() is <em>not</em> declared virtual, so the call is bound at compile time using the pointer's type (Base*), not the object's type. This is static binding. If Base had declared virtual void f(), the output would be Derived (run-time polymorphism, section 5.17).</p>
+<p><strong>Q9. Which data type is used to create a variable that should store text?</strong></p>
+<p><strong>Answer: string.</strong> C++ is case-sensitive. The library type is string (from &lt;string&gt;); String (capital S) does not exist in standard C++.</p>
+<p><strong>Q10. How do you start writing a while loop in C++?</strong> a) while x &gt; y {; b) while x &gt; y:; c) x &gt; y while {; d) while (x &gt; y)</p>
+<p><strong>Answer: d.</strong> In C++ the condition of while (and of if) must be in round brackets. Option b is Python syntax.</p>
+<p><strong>Q12. Which of the following is not a keyword in C++?</strong> a) extends; b) friend; c) this; d) volatile.</p>
+<p><strong>Answer: a, extends.</strong> extends is a Java keyword for inheritance. C++ writes inheritance with a colon instead: class Derived : public Base. friend, this and volatile are all C++ keywords.</p>
+<p><strong>Q13. What is the output?</strong></p>
+<div class="codebox"><div class="codehead"><span>past quiz 2, Q13</span><button type="button" class="copybtn" data-target="code6">Copy</button></div><pre class="code" id="code6"><code>class abc {
+public:
+    static int x;
+    int i;
+    abc() { i = ++x; }
+};
+int abc::x;            // static members start at 0
+
+abc m, n, p;
+cout &lt;&lt; m.x &lt;&lt; &quot; &quot; &lt;&lt; m.i &lt;&lt; endl;</code></pre></div>
+<p><strong>Quiz key: 3 3. Correct output: 3 1</strong> (confirmed by compiling and running).</p>
+<p><strong>Note.</strong> x is static, so all objects share one copy, starting at 0. Objects are built in order: m makes x = 1 and stores m.i = 1; n makes x = 2 (n.i = 2); p makes x = 3 (p.i = 3). So m.x = 3 (the shared value) and m.i = 1. The key's "3 3" would be correct for p.i, not m.i. Raise this with the lecturer if it appears again.</p>
+<p><strong>Q14. How do you start writing an if statement in C++?</strong></p>
+<p><strong>Answer: if (x &gt; y).</strong> The condition must be in brackets; there is no colon and no then (those belong to Python and Pascal/BASIC).</p>
+<p><strong>Q15. Which keyword is used to return a value inside a method (function)?</strong></p>
+<p><strong>Answer: return.</strong> return sends a value back to the caller and ends the function. void declares that a function returns nothing. break leaves a loop or switch. get is not a keyword.</p>
+<p><strong>Q16. How do you create a function in C++?</strong></p>
+<p><strong>Answer: functionName().</strong> A function name is followed by round brackets that hold its parameters. A complete definition also needs a return type and a body, for example void functionName() { … }. Square brackets [] are for arrays.</p>
+<p><strong>Q17. The value of a string variable can be surrounded by single quotes. (True/False)</strong></p>
+<p><strong>Answer: False.</strong> Double quotes mark a string literal: string s = "Kiira";. Single quotes mark <em>one</em> character: char c = 'K';. Writing 'Kiira' is an error, or at best a meaningless multi-character constant.</p>
+<p><strong>Q18. What is the output?</strong></p>
+<div class="codebox"><div class="codehead"><span>past quiz 2, Q18</span><button type="button" class="copybtn" data-target="code7">Copy</button></div><pre class="code" id="code7"><code>void f() { cout &lt;&lt; &quot;Hello&quot; &lt;&lt; endl; }
+main() { }</code></pre></div>
+<p><strong>Answer: No output.</strong> The program compiles and runs, but main never calls f(), so nothing is printed. A function defined <em>before</em> it is used does not need a separate prototype, and an empty main is legal.</p>
+<p><strong>Q19. Which operator can be used to calculate one number raised to the power of another?</strong> a) **; b) ^^; c) None of these; d) ^</p>
+<p><strong>Answer: c, None of these.</strong> C++ has no power operator. Use pow(x, y) from &lt;cmath&gt;. Watch out: ^ exists but it is the bitwise XOR operator, so 2 ^ 3 gives 1, not 8. ** is the power operator in Python and Fortran.</p>
+<p><strong>Q20. Which header file lets us work with input and output objects?</strong></p>
+<p><strong>Answer: #include &lt;iostream&gt;.</strong> It declares cin, cout, cerr and endl.</p>
+<p><strong>Q21. Which special symbol is permitted in an identifier name?</strong> a) @; b) -; c) _; d) &amp;</p>
+<p><strong>Answer: c, the underscore.</strong> Identifiers may contain only letters, digits and underscores, and may not start with a digit (section 5.2). - and &amp; are operators.</p>
+<p><strong>Q22. Which operator can be used to compare two values?</strong></p>
+<p><strong>Answer: ==.</strong> == tests equality and gives true or false. A single = is <em>assignment</em>. &gt;&lt; and &lt;&gt; are not C++ operators; "not equal" is !=.</p>
+<p><strong>Q23. How do you create a variable with the numeric value 5?</strong></p>
+<p><strong>Answer: int x = 5;.</strong> 5 is a whole number, so int is the natural type. double x = 5; would also compile but stores 5.0. x = 5; has no type, and num is not a C++ type.</p>
+<p><strong>Q24. What is the correct syntax to output "Hello World" in C++?</strong></p>
+<p><strong>Answer: cout &lt;&lt; "Hello World";.</strong> The other options are C# (Console.WriteLine), Java (System.out.println) and Python (print).</p></div></details><details class="refresher" style="margin:12px 0"><summary>Quiz 3: Software development and documentation (19 April 2024)</summary><div class="refbody"><p><strong>Q1. Which is true about algorithms?</strong> a) They are written in formal notation; b) they can easily be converted into program code; c) they provide a sequence of steps that will solve a problem; d) they are only used for maths and computer problems.</p>
+<p><strong>Answer: c.</strong> That is the definition of an algorithm. Option a is false because algorithms can be written in plain English. Option d is false because a recipe or a set of assembly instructions is also an algorithm. Option b is not always true.</p>
+<p><strong>Q2. The code below for adding two numbers has a syntax error. (True/False)</strong></p>
+<div class="codebox"><div class="codehead"><span>add_two.cpp</span><button type="button" class="copybtn" data-target="code8">Copy</button></div><pre class="code" id="code8"><code>#include &lt;iostream&gt;
+using namespace std;
+int main()
+{
+    int first, second, sum;
+    cout &lt;&lt; &quot;Enter 1st integer :: &quot;;
+    cin &gt;&gt; first;
+    cout &lt;&lt; &quot;\nEnter 2nd integer :: &quot;;
+    cin &gt;&gt; second;
+    sum = first + second;
+    cout &lt;&lt; &quot;\nSum of Two Numbers [ &quot; &lt;&lt; first &lt;&lt; &quot; + &quot; &lt;&lt; second &lt;&lt; &quot; ] = &quot; &lt;&lt; sum &lt;&lt; &quot;\n&quot;;
+    return 0;
+}</code></pre></div><div class="codeout"><span>Sample run (what you type is shown after each prompt)</span><pre><code>Enter 1st integer :: 4
+
+Enter 2nd integer :: 5
+
+Sum of Two Numbers [ 4 + 5 ] = 9</code></pre></div>
+<p><strong>Answer: False.</strong> The program compiles without errors. With inputs 4 and 5 it prints Sum of Two Numbers [ 4 + 5 ] = 9. The :: and [ ] inside the quotes are just text in a string, not code.</p>
+<p><strong>Q3. Which shows the correct hierarchy (precedence) of arithmetic operations in C++?</strong></p>
+<p><strong>Answer: * / + -.</strong> Multiplication and division share the higher level and are done first, left to right. Addition and subtraction come next, also left to right. Example: 2 + 3 * 4 = 14, not 20.</p>
+<p><strong>Q4. Which of the following is not a model used in problem solving?</strong> a) SDCL; b) Waterfall; c) Critical thinking; d) Prototype.</p>
+<p><strong>Answer (quiz key): a, "SDCL".</strong> Waterfall and prototyping are standard <em>models</em> of software development. The key treats the life cycle itself (correctly spelt SDLC) as the overall framework that these models implement, not as a model of its own. The misspelling "SDCL" may also be intended as a distractor. This question is debatable, but learn the key's answer.</p>
+<p><strong>Q5. In the expression count = count + 1, the value of count is:</strong> a) +1; b) count; c) =count + 1; d) count + 1.</p>
+<p><strong>Answer: d, count + 1.</strong> The right-hand side is evaluated first, using the <em>old</em> value of count. The result is then stored back in count, so the new value is the old value plus 1. This is how a loop counter is incremented (the same as count++).</p>
+<p><strong>Q6. Examples of user documents include … (select all that apply)</strong></p>
+<p><strong>Answer: all four.</strong> User manual, installation manual, maintenance manual and reference manual are all written for the people who install, operate and look after the system (section 4.2).</p>
+<p><strong>Q7. The two main types of software documentation are:</strong></p>
+<p><strong>Answer: development documents and user documents.</strong> Development (process and system) documents describe how the software was built and how it works inside. User documents explain how to install and use it.</p>
+<p><strong>Q8. The document development cycle phases are similar to the software development cycle phases. (True/False)</strong></p>
+<p><strong>Answer: True.</strong> A document is also planned, drafted (designed and written), reviewed (tested), published and then updated (maintained).</p>
+<p><strong>Q9. Software documentation can be defined as selected information that describes the development, operation, use and maintenance of computer software. (True/False)</strong></p>
+<p><strong>Quiz key: False.</strong></p>
+<p><strong>Note.</strong> The statement matches the standard definition of software documentation: information that describes the development, operation, use and maintenance of software. It is also consistent with section 4.1. True looks correct on the merits, so the key appears to be wrong. Confirm with the lecturer which answer the exam expects.</p>
+<p><strong>Q10. An artificial language designed to express actions that control the behaviour of a machine is a…</strong></p>
+<p><strong>Answer: programming language.</strong> Pseudocode is not executable by a machine, and an algorithm is the method, not the language.</p>
+<p><strong>Q11. "Decide and plan what is to be done" falls under which process in the software development cycle?</strong></p>
+<p><strong>Answer: Analysis.</strong> Analysis decides <em>what</em> the system must do (the requirements). Design then decides <em>how</em> it will be done, and coding builds it.</p>
+<p><strong>Q12. What is the importance of the #include &lt;math.h&gt; header in the compound-interest program?</strong></p>
+<div class="codebox"><div class="codehead"><span>past quiz 3, Q12</span><button type="button" class="copybtn" data-target="code9">Copy</button></div><pre class="code" id="code9"><code>ci = p * pow((1 + r/100), t);</code></pre></div>
+<p><strong>Answer: to define mathematical functions and macros.</strong> The header declares pow(), which the program uses for (1 + r/100)ᵗ. Without it the compiler reports that pow was not declared. In C++ the preferred name is &lt;cmath&gt;; &lt;math.h&gt; is the C version and still works.</p>
+<p><strong>Q13. A software development cycle is similar to the cycle in the system development life cycle (SDLC) model. (True/False)</strong></p>
+<p><strong>Answer: True.</strong> Both move through the same stages: planning and analysis, design, implementation, testing, and maintenance.</p></div></details><details class="refresher" style="margin:12px 0"><summary>Summary of answers</summary><div class="refbody"><table class="ftable">
+
+<thead>
+<tr class="header">
+<th>Quiz</th>
+<th>Answers</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Quiz 1</td>
+<td>1 c · 2 b · 3 c · 4 a · 5 d · 6 d · 7 d · 8 c · 9 d · 10 True · 11 d · 12 d · 13 c</td>
+</tr>
+<tr class="even">
+<td>Quiz 2</td>
+<td>1 c · 2 11 · 3 compile error · 4 c · 5 2 · 6 object · 7 0 8 · 8 Base · 9 string · 10 d · 11 Base · 12 extends · 13 3 1 (key: 3 3) · 14 if (x &gt; y) · 15 return · 16 functionName() · 17 False · 18 no output · 19 none of these · 20 iostream · 21 _ · 22 == · 23 int x = 5; · 24 cout</td>
+</tr>
+<tr class="odd">
+<td>Quiz 3</td>
+<td>1 c · 2 False · 3 * / + - · 4 SDCL · 5 count + 1 · 6 all four · 7 development and user · 8 True · 9 key False (True on the merits) · 10 programming language · 11 analysis · 12 maths functions · 13 True</td>
+</tr>
+</tbody>
+</table></div></details>
+</section>
+<section id="revision">
+<h2><span class="num">2</span> Revision questions</h2>
+<p>These questions follow the style of MEC1205 tests and exams. Short answers to the first question in each group are given in brackets so you can check yourself.</p>
+<p><strong>Module 1</strong></p>
+<ol type="1">
+<li><p>Name the five classic hardware components of a computer and state the role of each. (Input, output, memory, control unit, datapath; see 1.4.)</p></li>
+<li><p>Describe the fetch–decode–execute cycle, naming the registers involved.</p></li>
+<li><p>Distinguish SRAM from DRAM, and EPROM from EEPROM.</p></li>
+<li><p>Explain the difference between computer architecture and computer organisation. Why is the ISA important?</p></li>
+<li><p>Convert 45₁₀ to binary and to hexadecimal, and 1011 0110₂ to decimal.</p></li>
+<li><p>Explain cohesion and coupling, and why good design aims for high cohesion and low coupling.</p></li>
+</ol>
+<p><strong>Module 2</strong></p>
+<ol type="1">
+<li><p>List the six steps of the mathematical modelling process. (Define, simplify, represent, translate, simulate, interpret.)</p></li>
+<li><p>Distinguish verification from validation with an engineering example.</p></li>
+<li><p>Define round-off and truncation errors. The true value is 9.81 and a program gives 9.79: find the absolute and relative errors.</p></li>
+</ol>
+<p><strong>Module 3</strong></p>
+<ol type="1">
+<li><p>State the five properties of a good algorithm. (Input, output, definiteness, finiteness, effectiveness.)</p></li>
+<li><p>Draw a flowchart and write pseudocode for a program that reads the three sides of a triangle, checks that they form a valid triangle, and prints its area using Heron's formula.</p></li>
+<li><p>Distinguish syntax, run-time and logic errors, with a C++ example of each.</p></li>
+<li><p>Use stepwise refinement to design a program that grades 30 students.</p></li>
+</ol>
+<p><strong>Module 4</strong></p>
+<ol type="1">
+<li><p>Distinguish process documentation from product documentation. (Process records how the software was developed; product describes the delivered system and how to use it.)</p></li>
+<li><p>Write a full header comment for a program that computes the power of a pump.</p></li>
+<li><p>List five rules of good programming style.</p></li>
+</ol>
+<p><strong>Module 5</strong></p>
+<ol type="1">
+<li><p>Which identifiers are invalid and why: _load, 3phase, net-force, Area2, double? (3phase starts with a digit; net-force contains -; double is a keyword.)</p></li>
+<li><p>Give the output: int a = 7, b = 2; cout &lt;&lt; a / b &lt;&lt; " " &lt;&lt; a % b &lt;&lt; " " &lt;&lt; (double)a / b;</p></li>
+<li><p>Trace this loop and give its output: int s = 0; for (int i = 1; i &lt;= 5; i += 2) s += i * i; cout &lt;&lt; s;</p></li>
+<li><p>Write a program that reads a temperature in °C and prints "Freezing" (≤ 0), "Normal" (0–40) or "Hot" (&gt; 40).</p></li>
+<li><p>Write a function double kineticEnergy(double m, double v) and a main that uses it.</p></li>
+<li><p>Write a void function that returns both the area and circumference of a circle through reference parameters.</p></li>
+<li><p>Read 10 values into an array, then print the largest, the smallest and the mean.</p></li>
+<li><p>Explain int *p = &amp;x; and *p = 5;. Write code that creates a dynamic array of n doubles and frees it.</p></li>
+<li><p>Write a program that reads readings from data.txt and writes their squares to out.txt.</p></li>
+<li><p>Use try, throw and catch to protect a function that divides two numbers.</p></li>
+<li><p>Define a class Motor with private data for power (kW) and speed (rpm), a constructor, and a member function that returns torque T = 9550 P / N (N·m).</p></li>
+<li><p>Overload + for a class Complex.</p></li>
+<li><p>Write a recursive function for xⁿ (n ≥ 0) and trace it for 2³.</p></li>
+<li><p>Explain inheritance and polymorphism using a base class Shape and derived classes Square and Circle.</p></li>
+</ol>
+<p><strong>Answers to Module 5 questions 2 and 3:</strong> Q2 prints 3 1 3.5. Q3: i = 1, 3, 5, so s = 1 + 9 + 25 = 35.</p>
+<p><strong>Module 6</strong></p>
+<ol type="1">
+<li><p>Use bisection by hand for three iterations to find the root of x² − 3 = 0 on [1, 2]. (c = 1.5, 1.75, 1.625.)</p></li>
+<li><p>Use Newton–Raphson from x₀ = 1 to find √2 to 4 decimal places.</p></li>
+<li><p>Evaluate ∫₀^π sin x dx with the trapezoidal rule and Simpson's rule, n = 4, and compare with the exact value 2.</p></li>
+<li><p>Take two Euler steps of h = 0.1 for dy/dx = x + y, y(0) = 1.</p></li>
+</ol>
+</section>
+
+
+<nav class="lesson-nav">
+<a class="btn ghost" href="/academy/computer-applications-in-engineering/">← Course outline</a>
+<a class="btn orange" href="/academy/computer-applications-in-engineering/module-1/computer-organisation/">Next: 1.1 Computer organisation and hardware →</a>
+</nav>
+<p class="refline">Further reading: J. N. Arineitwe, MEC1205 lecture notes, Past quizzes and revision questions.</p>
+</article>
+</div></section>
+</main>
+<footer><div class="wrap footmain"><a class="brand brand-image" href="/" aria-label="Kinetra Engineering Solutions home"><img src="/logo.svg" alt="Kinetra Engineering Solutions — Engineering That Delivers"></a><p>Engineering That Delivers.</p><a class="ytlink" href="https://www.youtube.com/@SparkTechUg" target="_blank" rel="noopener">▶ SparkTechUg on YouTube</a><a href="#top" onclick="window.scrollTo(0,0);return false">Back to top ↑</a></div><div class="wrap footbottom"><span>© <span id="year"></span> Kinetra Engineering Solutions</span><span>Electrical • Mechanical • Energy • Water • Automation</span></div></footer>
+<a class="whatsapp-float" href="https://wa.me/256705115418?text=Hello%20Kinetra%20Engineering%20Solutions%2C%20I%20would%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noopener noreferrer" aria-label="Chat with Kinetra Engineering Solutions on WhatsApp"><span class="whatsapp-symbol" aria-hidden="true">✆</span><span>Chat on WhatsApp</span></a>
+<script>
+window.KINETRA_QUIZ = {
+"title": "Computer Applications in Engineering, W Warm-up challenge and past quizzes",
+"url": "https://kinetra-engineering-solutions.pages.dev/academy/computer-applications-in-engineering/warm-up/",
+"questions": [
+{
+"type": "mcq",
+"q": "How do you create a variable with the floating-point number 2.8?",
+"o": [
+"byte x = 2.8;",
+"x = 2.8;",
+"double x = 2.8;",
+"int x = 2.8;"
+],
+"a": [
+2
+],
+"e": "Past quiz 2, Q1. int would cut 2.8 to 2."
+},
+{
+"type": "num",
+"q": "int a[] = {10, 20, 30}; cout << *a + 1;  What is printed?",
+"a": 11,
+"unit": "",
+"e": "Past quiz 2, Q2. *a is 10; * binds before +."
+},
+{
+"type": "mcq",
+"q": "const int a = 5; a++; gives:",
+"o": [
+"6",
+"5",
+"A compile error",
+"A run-time error"
+],
+"a": [
+2
+],
+"e": "Past quiz 2, Q3. A const cannot be changed."
+},
+{
+"type": "num",
+"q": "int a[] = {1, 2}, *p = a; cout << p[1];  What is printed?",
+"a": 2,
+"unit": "",
+"e": "Past quiz 2, Q5. p[1] = *(p + 1) = a[1]."
+},
+{
+"type": "mcq",
+"q": "cin is an …",
+"o": [
+"Class",
+"Package",
+"Namespace",
+"Object"
+],
+"a": [
+3
+],
+"e": "Past quiz 2, Q6. cin is an object of class istream."
+},
+{
+"type": "mcq",
+"q": "enum { india, is = 7, GREAT }; cout << india << \" \" << GREAT;",
+"o": [
+"0 8",
+"1 8",
+"0 7",
+"1 2"
+],
+"a": [
+0
+],
+"e": "Past quiz 2, Q7. Counting starts at 0; GREAT follows 7."
+},
+{
+"type": "mcq",
+"q": "Which is NOT a C++ keyword?",
+"o": [
+"extends",
+"friend",
+"this",
+"volatile"
+],
+"a": [
+0
+],
+"e": "Past quiz 2, Q12. extends is Java."
+},
+{
+"type": "mcq",
+"q": "Three objects m, n, p of class abc (static int x; abc() { i = ++x; }). cout << m.x << \" \" << m.i; prints:",
+"o": [
+"3 3",
+"3 1",
+"1 1",
+"1 3"
+],
+"a": [
+1
+],
+"e": "Past quiz 2, Q13. Compiled and run: 3 1. x is shared (3); m was built first (i = 1). The quiz key said 3 3."
+},
+{
+"type": "mcq",
+"q": "Which operator raises a number to a power in C++?",
+"o": [
+"**",
+"^^",
+"None of these: use pow(x, y)",
+"^"
+],
+"a": [
+2
+],
+"e": "Past quiz 2, Q19. ^ is bitwise XOR: 2 ^ 3 = 1."
+},
+{
+"type": "mcq",
+"q": "Which special symbol is allowed in an identifier?",
+"o": [
+"@",
+"-",
+"_",
+"&"
+],
+"a": [
+2
+],
+"e": "Past quiz 2, Q21."
+},
+{
+"type": "mcq",
+"q": "A string value can be surrounded by single quotes.",
+"o": [
+"True",
+"False"
+],
+"a": [
+1
+],
+"e": "Past quiz 2, Q17. Single quotes are for one char."
+},
+{
+"type": "mcq",
+"q": "What is top-down design?",
+"o": [
+"Pair programming",
+"Breaking a system into sub-systems level by level",
+"Turtle graphics",
+"None of these"
+],
+"a": [
+1
+],
+"e": "Past quiz 1, Q1."
+},
+{
+"type": "mcq",
+"q": "The first phase in problem solving is:",
+"o": [
+"Design a solution",
+"Documentation",
+"IPO chart",
+"Problem analysis"
+],
+"a": [
+3
+],
+"e": "Past quiz 1, Q7."
+},
+{
+"type": "mcq",
+"q": "The two main types of software documentation are:",
+"o": [
+"Development documents and user documents",
+"Code and comments",
+"Tests and bugs",
+"Plans and budgets"
+],
+"a": [
+0
+],
+"e": "Past quiz 3, Q7."
+},
+{
+"type": "num",
+"q": "Convert the binary number 1011 0110 to decimal.",
+"a": 182,
+"unit": "",
+"e": "128 + 32 + 16 + 4 + 2 = 182."
+}
+]
+};
+</script>
+<script src="/academy/quiz.js"></script>
+<script>
+document.querySelectorAll('.copybtn').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.target).innerText;
+if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)})}})});
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c9ba6150a204d418b6484aaf4686e9b"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>

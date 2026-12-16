@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Computer Applications in Engineering (MEC1205), Topic 2.1: Mathematical and numerical modelling. Notes, tested C++ code, worked exam answers and a practice quiz.">
+<meta name="theme-color" content="#0b1f33">
+<meta property="og:title" content="Mathematical and numerical modelling | Computer Applications in Engineering | Kinetra Academy">
+<meta property="og:description" content="Free notes, a past exam answer and a practice quiz on mathematical and numerical modelling for engineers.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kinetra-engineering-solutions.pages.dev/academy/computer-applications-in-engineering/module-2/numerical-modelling/">
+<title>2.1 Mathematical and numerical modelling | Computer Applications in Engineering | Kinetra Academy</title>
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/academy/academy.css"><link rel="stylesheet" href="/academy/vendor/katex/katex.min.css">
+<script src="/script.js" defer></script>
+</head>
+<body>
+<header class="header"><nav class="nav wrap">
+<a class="brand brand-image" href="/" aria-label="Kinetra Engineering Solutions home"><img src="/logo.svg" alt="Kinetra Engineering Solutions — Engineering That Delivers"></a>
+<button id="menuToggle" class="menu" aria-expanded="false" aria-label="Open navigation">☰</button>
+<div id="navLinks" class="links"><a href="/#home">Home</a><a href="/#about">About</a><a href="/#services">Services</a><a href="/#projects">Our Work</a><a class="active" href="/academy/">Academy</a><a class="navcta" href="/#contact">Request a Quote ↗</a></div>
+</nav></header>
+<main>
+<section class="page-hero"><div class="grid"></div><div class="wrap">
+<p class="crumbs"><a href="/academy/">Kinetra Academy</a> / <a href="/academy/computer-applications-in-engineering/">Computer Applications in Engineering</a> / Module 2</p>
+<p class="eyebrow">MEC1205 · MODULE 2 · TOPIC 2.1</p>
+<h1>Mathematical and <em>numerical modelling.</em></h1>
+<p class="lead">From physical problem to mathematical model to numerical model: the six steps of modelling, finite element analysis, and verification and validation, with a past exam question.</p>
+</div></section>
+<section class="academy-main"><div class="wrap lesson">
+<aside class="toc" aria-label="On this page">
+<p class="eyebrow dark">ON THIS PAGE</p>
+<ul>
+<li><a href="#outcomes">Learning outcomes</a></li>
+<li><a href="#history"><b>1</b> Background</a></li>
+<li><a href="#definitions"><b>2</b> Definitions</a></li>
+<li><a href="#process"><b>3</b> Modelling process</a></li>
+<li><a href="#design"><b>4</b> Modelling in design</a></li>
+<li><a href="#example"><b>5</b> A worked model</a></li>
+<li><a href="#examples">Exam question</a></li>
+<li><a href="#try">Try these</a></li>
+<li><a href="#practice">Practice quiz</a></li>
+</ul>
+</aside>
+<article class="notes">
+
+<section id="outcomes" class="card-note">
+<h2>Learning outcomes</h2>
+<p>By the end of this topic you should be able to:</p>
+<ul><li>define mathematical modelling, numerical modelling and a numerical model;</li><li>describe the six steps of the modelling process;</li><li>explain how numerical models (for example finite elements) are used in engineering design;</li><li>distinguish verification from validation.</li></ul>
+<p class="muted-note">This topic covers Module 2 of the course outline (Lecture 3).</p></section>
+<section id="history">
+<h2><span class="num">1</span> How engineering science got here</h2>
+<ol type="1">
+<li><p><strong>Theory and observation</strong>: reasoning about existing knowledge, with mostly passive observation.</p></li>
+<li><p><strong>Experiments</strong>: controlled tests that produce large amounts of data.</p></li>
+<li><p><strong>Data-driven analysis</strong>: data used to form new hypotheses, with computers helping.</p></li>
+<li><p><strong>Computer simulation</strong>: a program that simulates an abstract model of a system. Simulation now sits beside theory and experiment and often links them.</p></li>
+</ol>
+</section>
+<section id="definitions">
+<h2><span class="num">2</span> Definitions</h2>
+<ul>
+<li><p><strong>Mathematical modelling</strong>: describing a physical process in mathematical terms (algebraic or differential equations).</p></li>
+<li><p><strong>Numerical modelling</strong>: originally, the methods for solving those equations numerically; today it also covers choosing the equations.</p></li>
+<li><p><strong>Numerical model</strong>: a set of many equations solved by computer to get an approximate solution of the physical problem. Example: a finite element model of a bridge girder.</p></li>
+<li><p><strong>Analytical solution</strong>: an exact formula (for example, the deflection of a simply supported beam). <strong>Numerical solution</strong>: an approximate number obtained by computation, used when no exact formula exists or the geometry is too complex.</p></li>
+</ul>
+<p>Why model instead of test? Experiments may be too large, too expensive, too dangerous or too slow. Models also allow "what if" studies, such as changing a pipe diameter or a load case without building anything.</p>
+</section>
+<section id="process">
+<h2><span class="num">3</span> The modelling process</h2>
+<figure class="fig beamfig"><svg viewBox="0 0 760 225" role="img" aria-label="The six steps of the modelling process"><defs><marker id="ara" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#0b1f33"/></marker></defs><g font-family="DM Sans,Arial" font-size="12.5" fill="#172b3b"><rect x="20" y="70" width="108" height="62" rx="8" fill="#e3f4f2" stroke="#0d9b91" stroke-width="2"/><text x="74.0" y="98.0" text-anchor="middle" font-size="13" font-weight="700">1 Define</text><text x="74.0" y="114.0" text-anchor="middle" font-size="11" fill="#667886">real-world problem</text><line x1="128" y1="101" x2="142" y2="101" stroke="#0b1f33" stroke-width="2" marker-end="url(#ara)"/><rect x="142" y="70" width="108" height="62" rx="8" fill="#e3f4f2" stroke="#0d9b91" stroke-width="2"/><text x="196.0" y="98.0" text-anchor="middle" font-size="13" font-weight="700">2 Simplify</text><text x="196.0" y="114.0" text-anchor="middle" font-size="11" fill="#667886">assumptions</text><line x1="250" y1="101" x2="264" y2="101" stroke="#0b1f33" stroke-width="2" marker-end="url(#ara)"/><rect x="264" y="70" width="108" height="62" rx="8" fill="#e3f4f2" stroke="#0d9b91" stroke-width="2"/><text x="318.0" y="98.0" text-anchor="middle" font-size="13" font-weight="700">3 Represent</text><text x="318.0" y="114.0" text-anchor="middle" font-size="11" fill="#667886">equations</text><line x1="372" y1="101" x2="386" y2="101" stroke="#0b1f33" stroke-width="2" marker-end="url(#ara)"/><rect x="386" y="70" width="108" height="62" rx="8" fill="#e3f4f2" stroke="#0d9b91" stroke-width="2"/><text x="440.0" y="98.0" text-anchor="middle" font-size="13" font-weight="700">4 Translate</text><text x="440.0" y="114.0" text-anchor="middle" font-size="11" fill="#667886">method + code</text><line x1="494" y1="101" x2="508" y2="101" stroke="#0b1f33" stroke-width="2" marker-end="url(#ara)"/><rect x="508" y="70" width="108" height="62" rx="8" fill="#e3f4f2" stroke="#0d9b91" stroke-width="2"/><text x="562.0" y="98.0" text-anchor="middle" font-size="13" font-weight="700">5 Simulate</text><text x="562.0" y="114.0" text-anchor="middle" font-size="11" fill="#667886">run, graphs</text><line x1="616" y1="101" x2="630" y2="101" stroke="#0b1f33" stroke-width="2" marker-end="url(#ara)"/><rect x="630" y="70" width="108" height="62" rx="8" fill="#e3f4f2" stroke="#0d9b91" stroke-width="2"/><text x="684.0" y="98.0" text-anchor="middle" font-size="13" font-weight="700">6 Interpret</text><text x="684.0" y="114.0" text-anchor="middle" font-size="11" fill="#667886">compare with reality</text><path d="M694,134 Q694,190 380,190 Q75,190 75,136" fill="none" stroke="#d1495b" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ara)"/><text x="380" y="208" text-anchor="middle" fill="#d1495b" font-size="12">results disagree with reality? change the model and repeat</text><text x="380" y="40" text-anchor="middle" font-weight="700">physical problem → mathematical model → numerical model → results</text></g></svg></figure><ol type="1">
+<li><p><strong>Define the real-world problem</strong>: background research, experiments if needed. Understand current behaviour and what must be predicted.</p></li>
+<li><p><strong>Simplify</strong>: pick the factors that matter and list the ones you will neglect (the assumptions).</p></li>
+<li><p><strong>Represent</strong>: write the simplified model as equations. A good model is easy to use and predicts accurately.</p></li>
+<li><p><strong>Translate</strong>: turn the equations into a computational model by choosing a numerical method, an algorithm and software (C++, MATLAB, EES, Excel).</p></li>
+<li><p><strong>Simulate</strong>: run the model, get results and present them in graphs and tables.</p></li>
+<li><p><strong>Interpret</strong>: compare the results with real behaviour. If they disagree, go back and change the simplified or mathematical model.</p></li>
+</ol>
+</section>
+<section id="design">
+<h2><span class="num">4</span> Numerical modelling in engineering design</h2>
+<p>The general chain is: <strong>physical problem → mathematical model → numerical model → results</strong>.</p>
+<ul>
+<li><p>The mathematical model rests on assumptions about geometry, kinematics, materials, loads and boundary conditions, and is usually governed by differential equations.</p></li>
+<li><p>The numerical model (for example a finite element model) solves those equations approximately.</p></li>
+<li><p>Finite element analysis runs in three stages: <strong>pre-processing</strong> (solid model, mesh, materials, loads) → <strong>analysis</strong> (solve) → <strong>post-processing</strong> (stresses, plots).</p></li>
+<li><p>If the answer does not make sense: refine the analysis (finer mesh), improve the mathematical model, or change the physical problem. If it does: make design improvements and optimise.</p></li>
+</ul>
+<p><strong>Verification and validation (V&amp;V)</strong></p>
+<table class="ftable">
+
+<thead>
+<tr class="header">
+<th>Check</th>
+<th>Question</th>
+<th>Compares</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Verification</td>
+<td>Are we solving the equations right?</td>
+<td>Numerical model vs mathematical model (code bugs, mesh, step size)</td>
+</tr>
+<tr class="even">
+<td>Validation</td>
+<td>Are we solving the right equations?</td>
+<td>Mathematical model vs the physical problem (test data, field measurements)</td>
+</tr>
+</tbody>
+</table>
+<p>Three rules: choose the mathematical model according to the response you need; the best model gives reliable answers with the least effort; and the numerical solution can never be more accurate than the mathematical model.</p>
+</section>
+<section id="example">
+<h2><span class="num">5</span> A model, step by step: a cooling part</h2>
+<p>Follow the six steps for a hot machined part cooling in a workshop (this becomes Lab 4 in Topic 6.4).</p><ol><li><b>Define:</b> how long until a part at 90 °C is cool enough to handle?</li><li><b>Simplify:</b> uniform temperature in the part; constant air temperature 25 °C; heat lost by convection only.</li><li><b>Represent:</b> Newton's law of cooling, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:2.0574em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">d</span><span class="mord mathnormal">t</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">d</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">−</span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">a</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span> with <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8719em;"></span><span class="mord">0.1</span><span class="mspace"> </span><span class="mord"><span class="mord text"><span class="mord">min</span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8719em;"><span style="top:-3.1208em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">1</span></span></span></span></span></span></span></span></span></span></span></span>.</li><li><b>Translate:</b> choose Euler's method or RK4, write the algorithm, code it in C++.</li><li><b>Simulate:</b> run it for 0 to 20 minutes and write the results to a CSV file for a graph.</li><li><b>Interpret:</b> compare with a thermocouple reading. If they disagree (for example the part is too thick for a uniform temperature), go back to step 2.</li></ol><p>This equation also has an exact solution, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">25</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">65</span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">0.1</span><span class="mord mathnormal mtight">t</span></span></span></span></span></span></span></span></span></span></span></span>, which lets us <b>verify</b> the C++ program before trusting it on harder problems.</p>
+</section>
+<section id="examples">
+<h2>Exam question with model answer</h2>
+<p class="muted-note">From the MEC1205 end-of-semester theory paper, 25 May 2026.</p>
+<div class="example">
+<h3>Exam Q2 · Mathematical and numerical modelling (20 marks) <span class="src">Theory paper 2025/26</span></h3>
+<p>(a) Define mathematical modelling. (2) (b) Differentiate between mathematical and numerical modelling with reference to C++ programming. (8) (c) Give three reasons why mathematical modelling is important in engineering. (6) (d) Explain the computational model stage of the modelling process. (4)</p>
+<details><summary>Show answer</summary><div class="sol">
+<p><strong>(a) Define mathematical modelling. (2 marks)</strong> Mathematical modelling is the process of describing a real-world physical system or process in mathematical terms, using equations (algebraic or differential), variables and assumptions, so that its behaviour can be analysed and predicted.</p>
+<p><strong>(b) Differentiate between mathematical and numerical modelling with reference to C++ programming. (8 marks)</strong></p>
+<table class="ftable">
+
+<thead>
+<tr class="header">
+<th>Aspect</th>
+<th>Mathematical modelling</th>
+<th>Numerical modelling</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>What it is</td>
+<td>Expressing the physical problem as equations</td>
+<td>Solving those equations approximately by computation</td>
+</tr>
+<tr class="even">
+<td>Output</td>
+<td>Equations and assumptions, for example P = nRT/V or dT/dt = −k(T − Tₐ)</td>
+<td>Numbers: values, tables and graphs of the solution</td>
+</tr>
+<tr class="odd">
+<td>Solution type</td>
+<td>May have an exact (analytical) solution</td>
+<td>Approximate solution, with round-off and truncation errors</td>
+</tr>
+<tr class="even">
+<td>Role of C++</td>
+<td>C++ codes a formula directly when an exact formula exists, for example P = n * R * T / V;</td>
+<td>C++ implements an algorithm (loops, arrays, functions) such as Newton–Raphson, Simpson's rule or RK4 when no simple formula exists</td>
+</tr>
+<tr class="odd">
+<td>Accuracy depends on</td>
+<td>The assumptions chosen</td>
+<td>The method, the step size h or the tolerance, and the data type (float vs double)</td>
+</tr>
+<tr class="even">
+<td>Example</td>
+<td>Writing Newton's law of cooling as a differential equation</td>
+<td>A for loop that steps the cooling equation forward in time with Euler's method (Lab 4)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>(c) Three reasons why mathematical modelling is important in engineering. (6 marks)</strong></p>
+<ol type="1">
+<li><p><strong>It replaces costly, dangerous or impossible experiments.</strong> A model can test a dam failure, a pressure-vessel burst or a new aircraft wing without building or destroying anything.</p></li>
+<li><p><strong>It allows "what if" studies and design optimisation.</strong> Engineers can change one parameter (pipe diameter, wall thickness, material) and see the effect at once, then choose the best design.</p></li>
+<li><p><strong>It predicts future behaviour.</strong> Examples are the fatigue life of a shaft, the temperature of a battery pack, or the energy output of a solar plant over a year, which supports planning and safety decisions.</p></li>
+</ol>
+<p>(Other acceptable points: it saves time and money; it deepens understanding of how a system works; it helps control and automation design.)</p>
+<p><strong>(d) Explain the computational model stage of the modelling process. (4 marks)</strong> In this stage the mathematical model is translated into a form a computer can solve. The engineer:</p>
+<ul>
+<li><p>chooses a suitable <strong>numerical method</strong> (for example Euler or Runge–Kutta for a differential equation, Gaussian elimination for simultaneous equations);</p></li>
+<li><p>designs the <strong>algorithm</strong> and data structures;</p></li>
+<li><p>selects the <strong>software or language</strong> (C++, MATLAB, EES) and writes and tests the program, checking it against a case with a known answer (verification).</p></li>
+</ul>
+<p>The output of this stage is a working program that the next stage (simulation) runs to produce results.</p>
+
+</div></details>
+</div>
+</section>
+<section id="try">
+<h2>Try these yourself</h2>
+<p class="muted-note">Revision questions in the style of MEC1205 tests and exams.</p>
+<ol><li>List the six steps of the mathematical modelling process.</li><li>Distinguish verification from validation with an engineering example.</li><li>Explain the three stages of a finite element analysis.</li><li>Why might an engineer use a numerical model instead of a physical test? Give three reasons.</li></ol>
+</section>
+<section id="practice">
+<h2>Practice quiz</h2>
+<p class="muted-note">10 questions with instant feedback.</p>
+<div class="panel pq" id="quiz-root"></div>
+</section>
+
+
+<nav class="lesson-nav">
+<a class="btn ghost" href="/academy/computer-applications-in-engineering/module-1/software-design/">← 1.2 Machine and software design principles</a>
+<a class="btn orange" href="/academy/computer-applications-in-engineering/module-2/errors-and-numerical-methods/">Next: 2.2 Errors and families of numerical methods →</a>
+</nav>
+<p class="refline">Further reading: J. N. Arineitwe, MEC1205 lecture notes, Topic 2, Introduction to Numerical Modelling (Lecture 3).</p>
+</article>
+</div></section>
+</main>
+<footer><div class="wrap footmain"><a class="brand brand-image" href="/" aria-label="Kinetra Engineering Solutions home"><img src="/logo.svg" alt="Kinetra Engineering Solutions — Engineering That Delivers"></a><p>Engineering That Delivers.</p><a class="ytlink" href="https://www.youtube.com/@SparkTechUg" target="_blank" rel="noopener">▶ SparkTechUg on YouTube</a><a href="#top" onclick="window.scrollTo(0,0);return false">Back to top ↑</a></div><div class="wrap footbottom"><span>© <span id="year"></span> Kinetra Engineering Solutions</span><span>Electrical • Mechanical • Energy • Water • Automation</span></div></footer>
+<a class="whatsapp-float" href="https://wa.me/256705115418?text=Hello%20Kinetra%20Engineering%20Solutions%2C%20I%20would%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noopener noreferrer" aria-label="Chat with Kinetra Engineering Solutions on WhatsApp"><span class="whatsapp-symbol" aria-hidden="true">✆</span><span>Chat on WhatsApp</span></a>
+<script>
+window.KINETRA_QUIZ = {
+"title": "Computer Applications in Engineering, 2.1 Mathematical and numerical modelling",
+"url": "https://kinetra-engineering-solutions.pages.dev/academy/computer-applications-in-engineering/module-2/numerical-modelling/",
+"questions": [
+{
+"type": "mcq",
+"q": "Which chain is correct?",
+"o": [
+"Numerical model → physical problem → mathematical model → results",
+"Physical problem → mathematical model → numerical model → results",
+"Mathematical model → physical problem → results → numerical model",
+"Results → numerical model → physical problem"
+],
+"a": [
+1
+],
+"e": "We describe the physical problem with equations, then solve them numerically to get results."
+},
+{
+"type": "mcq",
+"q": "Which step of the modelling process comes straight after 'simplify'?",
+"o": [
+"Translate",
+"Represent",
+"Simulate",
+"Interpret"
+],
+"a": [
+1
+],
+"e": "Define → simplify → represent → translate → simulate → interpret."
+},
+{
+"type": "mcq",
+"q": "Verification answers the question:",
+"o": [
+"Are we solving the right equations?",
+"Are we solving the equations right?",
+"Is the client happy?",
+"Is the mesh pretty?"
+],
+"a": [
+1
+],
+"e": "Verification checks the code and numerics against the mathematical model."
+},
+{
+"type": "mcq",
+"q": "Validation compares:",
+"o": [
+"The code with the compiler",
+"The mathematical model with the physical problem (test data)",
+"Two numerical methods",
+"Float with double"
+],
+"a": [
+1
+],
+"e": "Validation asks whether the model represents reality."
+},
+{
+"type": "mcq",
+"q": "The three stages of a finite element analysis are:",
+"o": [
+"Edit, compile, link",
+"Pre-processing, analysis, post-processing",
+"Define, simplify, represent",
+"Input, process, output only"
+],
+"a": [
+1
+],
+"e": "Model and mesh → solve → stresses and plots."
+},
+{
+"type": "mcq",
+"q": "A numerical solution can be no more accurate than:",
+"o": [
+"The computer's clock",
+"The mathematical model it solves",
+"The screen resolution",
+"The compiler version"
+],
+"a": [
+1
+],
+"e": "If the equations are a poor description of reality, solving them precisely does not help."
+},
+{
+"type": "mcq",
+"q": "Choosing a numerical method, writing the algorithm and coding it belongs to which step?",
+"o": [
+"Represent",
+"Translate (computational model)",
+"Interpret",
+"Define"
+],
+"a": [
+1
+],
+"e": "Translation turns the equations into a computational model."
+},
+{
+"type": "mcq",
+"q": "An exact formula, such as the deflection of a simply supported beam, is:",
+"o": [
+"A numerical solution",
+"An analytical solution",
+"A validation",
+"A truncation"
+],
+"a": [
+1
+],
+"e": "Analytical = exact formula; numerical = approximate number by computation."
+},
+{
+"type": "mcq",
+"q": "Which is NOT a usual reason to model instead of test?",
+"o": [
+"The test is too dangerous",
+"The test is too expensive",
+"To run 'what if' studies",
+"Models never need checking"
+],
+"a": [
+3
+],
+"e": "Models must always be verified and validated."
+},
+{
+"type": "multi",
+"q": "Which belong to the 'simplify' step for the cooling part? Select all that apply.",
+"o": [
+"Assume a uniform temperature in the part",
+"Assume constant air temperature",
+"Write the C++ loop",
+"Neglect radiation"
+],
+"a": [
+0,
+1,
+3
+],
+"e": "Writing code belongs to the translate step."
+}
+]
+};
+</script>
+<script src="/academy/quiz.js"></script>
+<script>
+document.querySelectorAll('.copybtn').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.target).innerText;
+if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)})}})});
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c9ba6150a204d418b6484aaf4686e9b"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>

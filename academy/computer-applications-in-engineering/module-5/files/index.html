@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Computer Applications in Engineering (MEC1205), Topic 5.8: Files: text, sequential and random access. Notes, tested C++ code, worked exam answers and a practice quiz.">
+<meta name="theme-color" content="#0b1f33">
+<meta property="og:title" content="Files: text, sequential and random access | Computer Applications in Engineering | Kinetra Academy">
+<meta property="og:description" content="Free C++ notes for engineers: file input and output, CSV files and random access, with tested code and a quiz.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kinetra-engineering-solutions.pages.dev/academy/computer-applications-in-engineering/module-5/files/">
+<title>5.8 Files: text, sequential and random access | Computer Applications in Engineering | Kinetra Academy</title>
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/academy/academy.css"><link rel="stylesheet" href="/academy/vendor/katex/katex.min.css">
+<script src="/script.js" defer></script>
+</head>
+<body>
+<header class="header"><nav class="nav wrap">
+<a class="brand brand-image" href="/" aria-label="Kinetra Engineering Solutions home"><img src="/logo.svg" alt="Kinetra Engineering Solutions — Engineering That Delivers"></a>
+<button id="menuToggle" class="menu" aria-expanded="false" aria-label="Open navigation">☰</button>
+<div id="navLinks" class="links"><a href="/#home">Home</a><a href="/#about">About</a><a href="/#services">Services</a><a href="/#projects">Our Work</a><a class="active" href="/academy/">Academy</a><a class="navcta" href="/#contact">Request a Quote ↗</a></div>
+</nav></header>
+<main>
+<section class="page-hero"><div class="grid"></div><div class="wrap">
+<p class="crumbs"><a href="/academy/">Kinetra Academy</a> / <a href="/academy/computer-applications-in-engineering/">Computer Applications in Engineering</a> / Module 5</p>
+<p class="eyebrow">MEC1205 · MODULE 5 · TOPIC 5.8</p>
+<h1>Files: text, sequential <em>and random access.</em></h1>
+<p class="lead">Writing results to text and CSV files, reading data back, checking for errors and end of file, and random access with seekg and seekp, with tested programs.</p>
+</div></section>
+<section class="academy-main"><div class="wrap lesson">
+<aside class="toc" aria-label="On this page">
+<p class="eyebrow dark">ON THIS PAGE</p>
+<ul>
+<li><a href="#outcomes">Learning outcomes</a></li>
+<li><a href="#text"><b>1</b> File I/O</a></li>
+<li><a href="#random"><b>2</b> Random access</a></li>
+<li><a href="#try">Try these</a></li>
+<li><a href="#practice">Practice quiz</a></li>
+</ul>
+</aside>
+<article class="notes">
+
+<section id="outcomes" class="card-note">
+<h2>Learning outcomes</h2>
+<p>By the end of this topic you should be able to:</p>
+<ul><li>write results to a text file and read data back with ofstream and ifstream;</li><li>check that a file opened, and read until the end of the file;</li><li>distinguish sequential from random-access files and use seekg/seekp.</li></ul>
+<p class="muted-note">Writing results to a CSV file lets you plot them in Excel, as in the Module 6 labs.</p></section>
+<section id="text">
+<h2><span class="num">1</span> File input and output</h2>
+<p>Files keep data after the program ends: test readings, results and logs. Include &lt;fstream&gt;.</p>
+<table class="ftable">
+
+<thead>
+<tr class="header">
+<th>Class</th>
+<th>Purpose</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ofstream</td>
+<td>Write to a file</td>
+<td>ofstream out("results.txt");</td>
+</tr>
+<tr class="even">
+<td>ifstream</td>
+<td>Read from a file</td>
+<td>ifstream in("data.txt");</td>
+</tr>
+<tr class="odd">
+<td>fstream</td>
+<td>Read and write</td>
+<td>fstream f("log.dat", ios::in | ios::out);</td>
+</tr>
+</tbody>
+</table>
+<p>The steps are always: <strong>open → check it opened → read or write with &gt;&gt; / &lt;&lt; → close</strong>.</p>
+<div class="codebox"><div class="codehead"><span>strain_file.cpp</span><button type="button" class="copybtn" data-target="code1">Copy</button></div><pre class="code" id="code1"><code>#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+using namespace std;
+
+int main()
+{
+    // 1. Write five strain-gauge readings to a file
+    ofstream out(&quot;strain.txt&quot;);
+    if (!out) { cerr &lt;&lt; &quot;Cannot create file\n&quot;; return 1; }
+    double readings[5] = {120.5, 131.2, 128.7, 140.1, 135.4};
+    for (int i = 0; i &lt; 5; i++)
+        out &lt;&lt; readings[i] &lt;&lt; endl;
+    out.close();
+
+    // 2. Read them back and find the mean
+    ifstream in(&quot;strain.txt&quot;);
+    if (!in) { cerr &lt;&lt; &quot;Cannot open file\n&quot;; return 1; }
+    double x, sum = 0.0;
+    int n = 0;
+    while (in &gt;&gt; x) {          // stops at end of file
+        sum += x;
+        n++;
+    }
+    in.close();
+    cout &lt;&lt; n &lt;&lt; &quot; readings, mean = &quot; &lt;&lt; sum / n &lt;&lt; &quot; microstrain\n&quot;;
+    return 0;
+}</code></pre></div><div class="codeout"><span>Output</span><pre><code>5 readings, mean = 131.18 microstrain</code></pre></div>
+<p><strong>Open modes</strong>: ios::in (read), ios::out (write, erases old content), ios::app (append to the end), ios::binary (binary, not text), ios::ate (start at the end). Combine with |.</p>
+</section>
+<section id="random">
+<h2><span class="num">2</span> Sequential and random-access files</h2>
+<table class="ftable">
+
+<thead>
+<tr class="header">
+<th>Feature</th>
+<th>Sequential access</th>
+<th>Random (direct) access</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>How records are reached</td>
+<td>From the start, one after another</td>
+<td>Jump straight to any record by its position</td>
+</tr>
+<tr class="even">
+<td>Typical format</td>
+<td>Text, records of varying length</td>
+<td>Binary, fixed-length records</td>
+</tr>
+<tr class="odd">
+<td>Tools</td>
+<td>&lt;&lt;, &gt;&gt;, getline</td>
+<td>write, read, seekg, seekp, tellg</td>
+</tr>
+<tr class="even">
+<td>Good for</td>
+<td>Logs, reports, data for Excel</td>
+<td>Databases: parts inventory, student records</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Random access</strong> works because every record has the same size. Record number r (counting from 0) starts at byte r × sizeof(Record).</p>
+<div class="codebox"><div class="codehead"><span>parts_random.cpp</span><button type="button" class="copybtn" data-target="code2">Copy</button></div><pre class="code" id="code2"><code>#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+using namespace std;
+
+struct Part {                 // fixed-length record
+    int    id;
+    char   name[20];
+    double price;             // UGX
+};
+
+int main()
+{
+    // Create a binary file of 3 records
+    Part parts[3] = { {0, &quot;Bearing&quot;, 45000}, {1, &quot;Seal&quot;, 8000}, {2, &quot;V-belt&quot;, 30000} };
+    ofstream out(&quot;parts.dat&quot;, ios::binary);
+    out.write(reinterpret_cast&lt;char*&gt;(parts), sizeof(parts));
+    out.close();
+
+    // Jump directly to record 2 and read it
+    ifstream in(&quot;parts.dat&quot;, ios::binary);
+    Part p;
+    in.seekg(2 * sizeof(Part));                    // move the get pointer
+    in.read(reinterpret_cast&lt;char*&gt;(&amp;p), sizeof(Part));
+    cout &lt;&lt; p.id &lt;&lt; &quot; &quot; &lt;&lt; p.name &lt;&lt; &quot; &quot; &lt;&lt; p.price &lt;&lt; endl;   // 2 V-belt 30000
+    in.close();
+    return 0;
+}</code></pre></div><div class="codeout"><span>Output</span><pre><code>2 V-belt 30000</code></pre></div>
+<ul>
+<li><p>seekg(n) moves the <strong>get</strong> (read) pointer; seekp(n) moves the <strong>put</strong> (write) pointer. A second argument sets the reference point: ios::beg, ios::cur or ios::end.</p></li>
+<li><p>tellg() and tellp() return the current position in bytes.</p></li>
+<li><p>To update one record in place, open with fstream f("parts.dat", ios::in | ios::out | ios::binary);, call seekp, then write.</p></li>
+</ul>
+</section>
+<section id="try">
+<h2>Try these yourself</h2>
+<p class="muted-note">Revision questions in the style of MEC1205 tests and exams.</p>
+<ol><li>Write a program that writes a table of x and sin(x) to <code>sine.csv</code>, then open it in Excel and plot it.</li><li>Read numbers from <code>loads.txt</code> until the end of the file and print their total and maximum.</li><li>What happens if the file you try to read does not exist? How should the program react?</li></ol>
+</section>
+<section id="practice">
+<h2>Practice quiz</h2>
+<p class="muted-note">10 questions with instant feedback.</p>
+<div class="panel pq" id="quiz-root"></div>
+</section>
+
+
+<nav class="lesson-nav">
+<a class="btn ghost" href="/academy/computer-applications-in-engineering/module-5/pointers/">← 5.7 Pointers and dynamic arrays</a>
+<a class="btn orange" href="/academy/computer-applications-in-engineering/module-5/exceptions/">Next: 5.9 Exception handling →</a>
+</nav>
+<p class="refline">Further reading: J. N. Arineitwe, MEC1205 lecture notes, Topic 5, Programming in C++ (Lecture 9).</p>
+</article>
+</div></section>
+</main>
+<footer><div class="wrap footmain"><a class="brand brand-image" href="/" aria-label="Kinetra Engineering Solutions home"><img src="/logo.svg" alt="Kinetra Engineering Solutions — Engineering That Delivers"></a><p>Engineering That Delivers.</p><a class="ytlink" href="https://www.youtube.com/@SparkTechUg" target="_blank" rel="noopener">▶ SparkTechUg on YouTube</a><a href="#top" onclick="window.scrollTo(0,0);return false">Back to top ↑</a></div><div class="wrap footbottom"><span>© <span id="year"></span> Kinetra Engineering Solutions</span><span>Electrical • Mechanical • Energy • Water • Automation</span></div></footer>
+<a class="whatsapp-float" href="https://wa.me/256705115418?text=Hello%20Kinetra%20Engineering%20Solutions%2C%20I%20would%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noopener noreferrer" aria-label="Chat with Kinetra Engineering Solutions on WhatsApp"><span class="whatsapp-symbol" aria-hidden="true">✆</span><span>Chat on WhatsApp</span></a>
+<script>
+window.KINETRA_QUIZ = {
+"title": "Computer Applications in Engineering, 5.8 Files: text, sequential and random access",
+"url": "https://kinetra-engineering-solutions.pages.dev/academy/computer-applications-in-engineering/module-5/files/",
+"questions": [
+{
+"type": "mcq",
+"q": "Which header provides ifstream and ofstream?",
+"o": [
+"<iostream>",
+"<fstream>",
+"<file>",
+"<cstdio>"
+],
+"a": [
+1
+],
+"e": "<fstream> declares the file-stream classes; <iostream> covers only the keyboard and screen."
+},
+{
+"type": "mcq",
+"q": "To write to a file you create an object of type:",
+"o": [
+"ifstream",
+"ofstream",
+"istream",
+"cin"
+],
+"a": [
+1
+],
+"e": "o = output, i = input."
+},
+{
+"type": "mcq",
+"q": "ofstream f(\"data.txt\"); with an existing data.txt:",
+"o": [
+"Appends to it",
+"Overwrites it",
+"Fails",
+"Asks the user"
+],
+"a": [
+1
+],
+"e": "Use ios::app to append."
+},
+{
+"type": "mcq",
+"q": "How should a program check that a file opened?",
+"o": [
+"if (!f) or if (!f.is_open())",
+"if (f == 0.0)",
+"It can't",
+"try catch only"
+],
+"a": [
+0
+],
+"e": "A stream that failed to open converts to false, so if (!f) catches a missing or locked file."
+},
+{
+"type": "mcq",
+"q": "while (in >> x) { … } stops when:",
+"o": [
+"x is zero",
+"The end of the file is reached (or bad data)",
+"After 10 values",
+"Never"
+],
+"a": [
+1
+],
+"e": "When there is nothing more to read, the >> operation fails and the loop condition becomes false."
+},
+{
+"type": "mcq",
+"q": "Jumping straight to record 50 of a file uses:",
+"o": [
+"Sequential access",
+"Random access with seekg",
+"cin",
+"A loop only"
+],
+"a": [
+1
+],
+"e": "seekg moves the read position straight to a byte offset without reading what comes before it."
+},
+{
+"type": "mcq",
+"q": "A CSV file stores values separated by:",
+"o": [
+"Commas",
+"Semicolons only",
+"Tabs only",
+"New pages"
+],
+"a": [
+0
+],
+"e": "Comma-separated values open directly in Excel."
+},
+{
+"type": "num",
+"q": "Each record has 40 bytes. At which byte offset does record number 5 start (records numbered from 0)?",
+"a": 200,
+"unit": "bytes",
+"e": "5 × 40 = 200."
+},
+{
+"type": "mcq",
+"q": "A file should be closed with:",
+"o": [
+"f.close()",
+"delete f",
+"f.end()",
+"Nothing; it never closes"
+],
+"a": [
+0
+],
+"e": "It also closes automatically when the stream object goes out of scope."
+},
+{
+"type": "mcq",
+"q": "Binary files are read and written with:",
+"o": [
+"<< and >>",
+"read() and write()",
+"cout",
+"getline only"
+],
+"a": [
+1
+],
+"e": "read() and write() copy raw bytes, so a whole record moves in one call."
+}
+]
+};
+</script>
+<script src="/academy/quiz.js"></script>
+<script>
+document.querySelectorAll('.copybtn').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.target).innerText;
+if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)})}})});
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c9ba6150a204d418b6484aaf4686e9b"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>

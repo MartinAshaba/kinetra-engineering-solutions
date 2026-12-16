@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Computer Applications in Engineering (MEC1205), Topic 5.6: Arrays, strings and vectors. Notes, tested C++ code, worked exam answers and a practice quiz.">
+<meta name="theme-color" content="#0b1f33">
+<meta property="og:title" content="Arrays, strings and vectors | Computer Applications in Engineering | Kinetra Academy">
+<meta property="og:description" content="Free C++ notes for engineers: arrays, matrices, strings and vectors, with tested code and a quiz.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kinetra-engineering-solutions.pages.dev/academy/computer-applications-in-engineering/module-5/arrays-and-strings/">
+<title>5.6 Arrays, strings and vectors | Computer Applications in Engineering | Kinetra Academy</title>
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/academy/academy.css"><link rel="stylesheet" href="/academy/vendor/katex/katex.min.css">
+<script src="/script.js" defer></script>
+</head>
+<body>
+<header class="header"><nav class="nav wrap">
+<a class="brand brand-image" href="/" aria-label="Kinetra Engineering Solutions home"><img src="/logo.svg" alt="Kinetra Engineering Solutions — Engineering That Delivers"></a>
+<button id="menuToggle" class="menu" aria-expanded="false" aria-label="Open navigation">☰</button>
+<div id="navLinks" class="links"><a href="/#home">Home</a><a href="/#about">About</a><a href="/#services">Services</a><a href="/#projects">Our Work</a><a class="active" href="/academy/">Academy</a><a class="navcta" href="/#contact">Request a Quote ↗</a></div>
+</nav></header>
+<main>
+<section class="page-hero"><div class="grid"></div><div class="wrap">
+<p class="crumbs"><a href="/academy/">Kinetra Academy</a> / <a href="/academy/computer-applications-in-engineering/">Computer Applications in Engineering</a> / Module 5</p>
+<p class="eyebrow">MEC1205 · MODULE 5 · TOPIC 5.6</p>
+<h1>Arrays, strings <em>and vectors.</em></h1>
+<p class="lead">One- and two-dimensional arrays, statistics and sorting of data sets, matrix multiplication, C++ strings and vectors, with tested programs.</p>
+</div></section>
+<section class="academy-main"><div class="wrap lesson">
+<aside class="toc" aria-label="On this page">
+<p class="eyebrow dark">ON THIS PAGE</p>
+<ul>
+<li><a href="#outcomes">Learning outcomes</a></li>
+<li><a href="#arrays"><b>1</b> Arrays and strings</a></li>
+<li><a href="#stats"><b>2</b> Data statistics</a></li>
+<li><a href="#matrix"><b>3</b> Matrix multiplication</a></li>
+<li><a href="#strings"><b>4</b> Strings and vectors</a></li>
+<li><a href="#try">Try these</a></li>
+<li><a href="#practice">Practice quiz</a></li>
+</ul>
+</aside>
+<article class="notes">
+
+<section id="outcomes" class="card-note">
+<h2>Learning outcomes</h2>
+<p>By the end of this topic you should be able to:</p>
+<ul><li>declare, initialise and process one- and two-dimensional arrays;</li><li>find the sum, mean, maximum and sorted order of a data set;</li><li>multiply matrices with nested loops;</li><li>use C++ strings and vectors.</li></ul>
+<p class="muted-note">Arrays hold sets of readings: strain-gauge data, temperatures, loads.</p></section>
+<section id="arrays">
+<h2><span class="num">1</span> Arrays and strings</h2>
+<figure class="fig beamfig"><svg viewBox="0 0 760 140" role="img" aria-label="An array of five doubles stored next to each other, indexed 0 to 4"><defs><marker id="ara" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#0b1f33"/></marker></defs><g font-family="DM Sans,Arial" font-size="12.5" fill="#172b3b"><rect x="120" y="50" width="100" height="50" fill="#e3f4f2" stroke="#0d9b91" stroke-width="2"/><text x="170" y="81" text-anchor="middle" font-weight="700" font-size="15">2.5</text><text x="170" y="122" text-anchor="middle" fill="#667886">load[0]</text><rect x="220" y="50" width="100" height="50" fill="#e3f4f2" stroke="#0d9b91" stroke-width="2"/><text x="270" y="81" text-anchor="middle" font-weight="700" font-size="15">3.0</text><text x="270" y="122" text-anchor="middle" fill="#667886">load[1]</text><rect x="320" y="50" width="100" height="50" fill="#e3f4f2" stroke="#0d9b91" stroke-width="2"/><text x="370" y="81" text-anchor="middle" font-weight="700" font-size="15">4.2</text><text x="370" y="122" text-anchor="middle" fill="#667886">load[2]</text><rect x="420" y="50" width="100" height="50" fill="#e3f4f2" stroke="#0d9b91" stroke-width="2"/><text x="470" y="81" text-anchor="middle" font-weight="700" font-size="15">1.8</text><text x="470" y="122" text-anchor="middle" fill="#667886">load[3]</text><rect x="520" y="50" width="100" height="50" fill="#e3f4f2" stroke="#0d9b91" stroke-width="2"/><text x="570" y="81" text-anchor="middle" font-weight="700" font-size="15">3.6</text><text x="570" y="122" text-anchor="middle" fill="#667886">load[4]</text><rect x="620" y="50" width="100" height="50" fill="#fdeaec" stroke="#d1495b" stroke-width="2" stroke-dasharray="5 4"/><text x="670" y="81" text-anchor="middle" fill="#d1495b" font-weight="700">?</text><text x="670" y="122" text-anchor="middle" fill="#d1495b">load[5] ✗</text><text x="20" y="81" font-weight="700">load</text><text x="120" y="35" fill="#667886" font-size="11.5">double load[5] = {2.5, 3.0, 4.2, 1.8, 3.6};   indices 0 … 4, stored side by side</text></g></svg></figure><p>An <strong>array</strong> is a fixed-size group of elements of the same type, stored next to each other in memory and accessed by an <strong>index</strong> that starts at 0.</p>
+<div class="codebox"><div class="codehead"><span>array declaration</span><button type="button" class="copybtn" data-target="code4">Copy</button></div><pre class="code" id="code4"><code>const int N = 5;
+double load[N] = {2.5, 3.0, 4.2, 1.8, 3.6};   // kN
+// load[0] = 2.5 ... load[4] = 3.6; load[5] does NOT exist</code></pre></div>
+<p>C++ does not check array bounds. Writing to load[5] corrupts other memory and may crash the program.</p>
+<p><strong>Common array algorithms</strong></p>
+<div class="codebox"><div class="codehead"><span>array algorithms</span><button type="button" class="copybtn" data-target="code5">Copy</button></div><pre class="code" id="code5"><code>// Sum, maximum and its position
+double total = 0.0, maxLoad = load[0];
+int pos = 0;
+for (int i = 0; i &lt; N; i++) {
+    total += load[i];
+    if (load[i] &gt; maxLoad) { maxLoad = load[i]; pos = i; }
+}
+
+// Linear search for a value
+int target = 4, found = -1;
+int ids[N] = {7, 2, 4, 9, 1};
+for (int i = 0; i &lt; N; i++)
+    if (ids[i] == target) { found = i; break; }
+
+// Bubble sort (ascending)
+for (int pass = 0; pass &lt; N - 1; pass++)
+    for (int i = 0; i &lt; N - 1 - pass; i++)
+        if (load[i] &gt; load[i + 1]) {
+            double t = load[i]; load[i] = load[i + 1]; load[i + 1] = t;
+        }</code></pre></div>
+<p><strong>Passing an array to a function</strong> passes its address, so the function can change the original. Always pass the size too:</p>
+<div class="codebox"><div class="codehead"><span>passing an array</span><button type="button" class="copybtn" data-target="code6">Copy</button></div><pre class="code" id="code6"><code>double mean(const double a[], int n)
+{
+    double s = 0.0;
+    for (int i = 0; i &lt; n; i++) s += a[i];
+    return s / n;
+}</code></pre></div>
+<p><strong>Two-dimensional arrays</strong> hold matrices and tables: double K[3][3]; has rows 0–2 and columns 0–2. Matrix multiplication C = A × B:</p>
+<div class="codebox"><div class="codehead"><span>matrix multiplication</span><button type="button" class="copybtn" data-target="code7">Copy</button></div><pre class="code" id="code7"><code>for (int i = 0; i &lt; 3; i++)
+    for (int j = 0; j &lt; 3; j++) {
+        C[i][j] = 0.0;
+        for (int k = 0; k &lt; 3; k++)
+            C[i][j] += A[i][k] * B[k][j];
+    }</code></pre></div>
+<p><strong>Strings.</strong> C++ has two kinds:</p>
+<table class="ftable">
+
+<thead>
+<tr class="header">
+<th>Kind</th>
+<th>Declaration</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>C-string (character array)</td>
+<td>char name[20] = "Kiira";</td>
+<td>Ends with a null character '\0'; use &lt;cstring&gt; functions: strlen, strcpy, strcat, strcmp</td>
+</tr>
+<tr class="even">
+<td>string class (preferred)</td>
+<td>string name = "Kiira";</td>
+<td>Needs &lt;string&gt;; grows as needed; supports +, ==, &lt;</td>
+</tr>
+</tbody>
+</table>
+<p>Useful string operations: s.length(), s[i], s + t, s.substr(pos, len), s.find("x") (returns string::npos if not found), s.append(t), getline(cin, s), stoi(s) and stod(s) (convert text to int or double), to_string(x).</p>
+<p><strong>vector</strong> (#include &lt;vector&gt;) is a safer, resizable array: vector&lt;double&gt; v; v.push_back(3.2); v.size(); v.at(i) (at checks bounds).</p>
+</section>
+<section id="stats">
+<h2><span class="num">2</span> Statistics of a data set</h2>
+<div class="codebox"><div class="codehead"><span>array_stats.cpp</span><button type="button" class="copybtn" data-target="code1">Copy</button></div><pre class="code" id="code1"><code>// Array algorithms: sum, maximum, linear search, bubble sort, mean function
+#include &lt;iostream&gt;
+using namespace std;
+
+double mean(const double a[], int n)       // arrays are passed by address; pass the size too
+{
+    double s = 0.0;
+    for (int i = 0; i &lt; n; i++) s += a[i];
+    return s / n;
+}
+
+int main()
+{
+    const int N = 5;
+    double load[N] = {2.5, 3.0, 4.2, 1.8, 3.6};   // kN; valid indices are 0 to 4
+
+    double total = 0.0, maxLoad = load[0];
+    int pos = 0;
+    for (int i = 0; i &lt; N; i++) {
+        total += load[i];
+        if (load[i] &gt; maxLoad) { maxLoad = load[i]; pos = i; }
+    }
+    cout &lt;&lt; &quot;Total = &quot; &lt;&lt; total &lt;&lt; &quot; kN, max = &quot; &lt;&lt; maxLoad
+         &lt;&lt; &quot; kN at index &quot; &lt;&lt; pos &lt;&lt; &quot;, mean = &quot; &lt;&lt; mean(load, N) &lt;&lt; &quot; kN\n&quot;;
+
+    int ids[N] = {7, 2, 4, 9, 1}, target = 4, found = -1;
+    for (int i = 0; i &lt; N; i++)
+        if (ids[i] == target) { found = i; break; }
+    cout &lt;&lt; &quot;Part &quot; &lt;&lt; target &lt;&lt; &quot; found at index &quot; &lt;&lt; found &lt;&lt; endl;
+
+    for (int pass = 0; pass &lt; N - 1; pass++)          // bubble sort, ascending
+        for (int i = 0; i &lt; N - 1 - pass; i++)
+            if (load[i] &gt; load[i + 1]) {
+                double t = load[i]; load[i] = load[i + 1]; load[i + 1] = t;
+            }
+    cout &lt;&lt; &quot;Sorted: &quot;;
+    for (int i = 0; i &lt; N; i++) cout &lt;&lt; load[i] &lt;&lt; &quot; &quot;;
+    cout &lt;&lt; endl;
+    return 0;
+}</code></pre></div><div class="codeout"><span>Output</span><pre><code>Total = 15.1 kN, max = 4.2 kN at index 2, mean = 3.02 kN
+Part 4 found at index 2
+Sorted: 1.8 2.5 3 3.6 4.2</code></pre></div>
+</section>
+<section id="matrix">
+<h2><span class="num">3</span> Matrix multiplication</h2>
+<div class="codebox"><div class="codehead"><span>matrix_mult.cpp</span><button type="button" class="copybtn" data-target="code2">Copy</button></div><pre class="code" id="code2"><code>// Two-dimensional arrays: multiply two 3 x 3 matrices, C = A x B
+#include &lt;iostream&gt;
+#include &lt;iomanip&gt;
+using namespace std;
+
+int main()
+{
+    double A[3][3] = {{1, 2, 0}, {0, 1, 3}, {2, 0, 1}};
+    double B[3][3] = {{1, 0, 0}, {0, 2, 0}, {0, 0, 3}};
+    double C[3][3];
+    for (int i = 0; i &lt; 3; i++)
+        for (int j = 0; j &lt; 3; j++) {
+            C[i][j] = 0.0;
+            for (int k = 0; k &lt; 3; k++)
+                C[i][j] += A[i][k] * B[k][j];
+        }
+    for (int i = 0; i &lt; 3; i++) {
+        for (int j = 0; j &lt; 3; j++) cout &lt;&lt; setw(5) &lt;&lt; C[i][j];
+        cout &lt;&lt; endl;
+    }
+    return 0;
+}</code></pre></div><div class="codeout"><span>Output</span><pre><code>    1    4    0
+    0    2    9
+    2    0    3</code></pre></div>
+</section>
+<section id="strings">
+<h2><span class="num">4</span> Strings and vectors</h2>
+<div class="codebox"><div class="codehead"><span>strings_demo.cpp</span><button type="button" class="copybtn" data-target="code3">Copy</button></div><pre class="code" id="code3"><code>// The string class and vector
+#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+int main()
+{
+    string plant = &quot;Kiira&quot;, site = &quot;Jinja&quot;;
+    string label = plant + &quot; Vehicle Plant, &quot; + site;      // join with +
+    cout &lt;&lt; label &lt;&lt; &quot; (&quot; &lt;&lt; label.length() &lt;&lt; &quot; characters)\n&quot;;
+    cout &lt;&lt; &quot;First word: &quot; &lt;&lt; label.substr(0, 5) &lt;&lt; endl;
+    cout &lt;&lt; &quot;&#x27;Plant&#x27; starts at index &quot; &lt;&lt; label.find(&quot;Plant&quot;) &lt;&lt; endl;
+
+    string reading = &quot;12.75&quot;;
+    double value = stod(reading) * 2;                        // text to number
+    cout &lt;&lt; &quot;Twice the reading: &quot; &lt;&lt; value &lt;&lt; endl;
+
+    vector&lt;double&gt; temps;                                    // a resizable array
+    temps.push_back(21.5);
+    temps.push_back(23.0);
+    temps.push_back(22.4);
+    double sum = 0;
+    for (size_t i = 0; i &lt; temps.size(); i++) sum += temps.at(i);
+    cout &lt;&lt; temps.size() &lt;&lt; &quot; temperatures, mean &quot; &lt;&lt; sum / temps.size() &lt;&lt; &quot; C\n&quot;;
+    return 0;
+}</code></pre></div><div class="codeout"><span>Output</span><pre><code>Kiira Vehicle Plant, Jinja (26 characters)
+First word: Kiira
+&#x27;Plant&#x27; starts at index 14
+Twice the reading: 25.5
+3 temperatures, mean 22.3 C</code></pre></div>
+</section>
+<section id="try">
+<h2>Try these yourself</h2>
+<p class="muted-note">Revision questions in the style of MEC1205 tests and exams.</p>
+<ol><li>Read 10 temperatures into an array and print how many are above the mean.</li><li>Write a function that returns the largest element of an array of doubles.</li><li>Transpose a 3×3 matrix.</li></ol>
+</section>
+<section id="practice">
+<h2>Practice quiz</h2>
+<p class="muted-note">10 questions with instant feedback.</p>
+<div class="panel pq" id="quiz-root"></div>
+</section>
+
+
+<nav class="lesson-nav">
+<a class="btn ghost" href="/academy/computer-applications-in-engineering/module-5/functions-and-recursion/">← 5.5 Functions and recursion</a>
+<a class="btn orange" href="/academy/computer-applications-in-engineering/module-5/pointers/">Next: 5.7 Pointers and dynamic arrays →</a>
+</nav>
+<p class="refline">Further reading: J. N. Arineitwe, MEC1205 lecture notes, Topic 5, Programming in C++ (Lecture 8).</p>
+</article>
+</div></section>
+</main>
+<footer><div class="wrap footmain"><a class="brand brand-image" href="/" aria-label="Kinetra Engineering Solutions home"><img src="/logo.svg" alt="Kinetra Engineering Solutions — Engineering That Delivers"></a><p>Engineering That Delivers.</p><a class="ytlink" href="https://www.youtube.com/@SparkTechUg" target="_blank" rel="noopener">▶ SparkTechUg on YouTube</a><a href="#top" onclick="window.scrollTo(0,0);return false">Back to top ↑</a></div><div class="wrap footbottom"><span>© <span id="year"></span> Kinetra Engineering Solutions</span><span>Electrical • Mechanical • Energy • Water • Automation</span></div></footer>
+<a class="whatsapp-float" href="https://wa.me/256705115418?text=Hello%20Kinetra%20Engineering%20Solutions%2C%20I%20would%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noopener noreferrer" aria-label="Chat with Kinetra Engineering Solutions on WhatsApp"><span class="whatsapp-symbol" aria-hidden="true">✆</span><span>Chat on WhatsApp</span></a>
+<script>
+window.KINETRA_QUIZ = {
+"title": "Computer Applications in Engineering, 5.6 Arrays, strings and vectors",
+"url": "https://kinetra-engineering-solutions.pages.dev/academy/computer-applications-in-engineering/module-5/arrays-and-strings/",
+"questions": [
+{
+"type": "mcq",
+"q": "double a[5]; — the valid indices are:",
+"o": [
+"1 to 5",
+"0 to 4",
+"0 to 5",
+"Any"
+],
+"a": [
+1
+],
+"e": "Arrays start at index 0."
+},
+{
+"type": "num",
+"q": "Readings 2.5, 3.0, 4.2, 1.8, 3.6. What is the mean?",
+"a": 3.02,
+"unit": "",
+"e": "Sum 15.1 / 5 = 3.02."
+},
+{
+"type": "num",
+"q": "For the same readings, at which index is the maximum?",
+"a": 2,
+"unit": "",
+"e": "4.2 is a[2]."
+},
+{
+"type": "num",
+"q": "int m[3][4]; — how many elements?",
+"a": 12,
+"unit": "",
+"e": "3 rows × 4 columns."
+},
+{
+"type": "mcq",
+"q": "To multiply A (2×3) by B (3×2), the result is:",
+"o": [
+"2×2",
+"3×3",
+"2×3",
+"Not possible"
+],
+"a": [
+0
+],
+"e": "Rows of A × columns of B."
+},
+{
+"type": "mcq",
+"q": "Accessing a[10] in an array of size 5:",
+"o": [
+"Gives 0",
+"Is undefined behaviour (out of bounds)",
+"Is a syntax error",
+"Grows the array"
+],
+"a": [
+1
+],
+"e": "C++ does not check bounds; use vector::at() for checking."
+},
+{
+"type": "mcq",
+"q": "string s = \"pump\"; s.length() is:",
+"o": [
+"3",
+"4",
+"5",
+"Error"
+],
+"a": [
+1
+],
+"e": "length() (or size()) counts the characters: p, u, m, p."
+},
+{
+"type": "mcq",
+"q": "Which container can grow at run time with push_back?",
+"o": [
+"Array",
+"vector",
+"const array",
+"char"
+],
+"a": [
+1
+],
+"e": "A vector manages its own memory, so push_back adds an element and the vector grows as needed."
+},
+{
+"type": "mcq",
+"q": "When an array is passed to a function:",
+"o": [
+"A full copy is made",
+"The function works on the original elements",
+"It cannot be passed",
+"Only the first element is passed"
+],
+"a": [
+1
+],
+"e": "The array name passes the address of its first element."
+},
+{
+"type": "num",
+"q": "Element [1][2] of {{1,2,3},{4,5,6}} is:",
+"a": 6,
+"unit": "",
+"e": "Row 1 (second row), column 2 (third element)."
+}
+]
+};
+</script>
+<script src="/academy/quiz.js"></script>
+<script>
+document.querySelectorAll('.copybtn').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.target).innerText;
+if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)})}})});
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c9ba6150a204d418b6484aaf4686e9b"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>

@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Computer Applications in Engineering (MEC1205), Topic 3.3: From source code to program: errors and the SDLC. Notes, tested C++ code, worked exam answers and a practice quiz.">
+<meta name="theme-color" content="#0b1f33">
+<meta property="og:title" content="From source code to program: errors and the SDLC | Computer Applications in Engineering | Kinetra Academy">
+<meta property="og:description" content="Free notes and a practice quiz on compiling and linking, types of programming errors and the software development life cycle.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kinetra-engineering-solutions.pages.dev/academy/computer-applications-in-engineering/module-3/compiling-errors-and-sdlc/">
+<title>3.3 From source code to program: errors and the SDLC | Computer Applications in Engineering | Kinetra Academy</title>
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/academy/academy.css"><link rel="stylesheet" href="/academy/vendor/katex/katex.min.css">
+<script src="/script.js" defer></script>
+</head>
+<body>
+<header class="header"><nav class="nav wrap">
+<a class="brand brand-image" href="/" aria-label="Kinetra Engineering Solutions home"><img src="/logo.svg" alt="Kinetra Engineering Solutions — Engineering That Delivers"></a>
+<button id="menuToggle" class="menu" aria-expanded="false" aria-label="Open navigation">☰</button>
+<div id="navLinks" class="links"><a href="/#home">Home</a><a href="/#about">About</a><a href="/#services">Services</a><a href="/#projects">Our Work</a><a class="active" href="/academy/">Academy</a><a class="navcta" href="/#contact">Request a Quote ↗</a></div>
+</nav></header>
+<main>
+<section class="page-hero"><div class="grid"></div><div class="wrap">
+<p class="crumbs"><a href="/academy/">Kinetra Academy</a> / <a href="/academy/computer-applications-in-engineering/">Computer Applications in Engineering</a> / Module 3</p>
+<p class="eyebrow">MEC1205 · MODULE 3 · TOPIC 3.3</p>
+<h1>From source code to program: <em>errors and the SDLC.</em></h1>
+<p class="lead">Edit, pre-process, compile, link, load and run; syntax, run-time and logic errors; and the software development life cycle with its common models.</p>
+</div></section>
+<section class="academy-main"><div class="wrap lesson">
+<aside class="toc" aria-label="On this page">
+<p class="eyebrow dark">ON THIS PAGE</p>
+<ul>
+<li><a href="#outcomes">Learning outcomes</a></li>
+<li><a href="#build"><b>1</b> Source to program</a></li>
+<li><a href="#errors"><b>2</b> Types of error</a></li>
+<li><a href="#errordemo"><b>3</b> Errors in one program</a></li>
+<li><a href="#sdlc"><b>4</b> SDLC</a></li>
+<li><a href="#try">Try these</a></li>
+<li><a href="#practice">Practice quiz</a></li>
+</ul>
+</aside>
+<article class="notes">
+
+<section id="outcomes" class="card-note">
+<h2>Learning outcomes</h2>
+<p>By the end of this topic you should be able to:</p>
+<ul><li>describe the steps from source code to a running program;</li><li>distinguish syntax, run-time and logic errors, with examples;</li><li>describe the stages of the software development life cycle and the common models.</li></ul>
+<p class="muted-note">This topic completes Module 3.</p></section>
+<section id="build">
+<h2><span class="num">1</span> From source code to running program</h2>
+<figure class="fig beamfig"><svg viewBox="0 0 760 160" role="img" aria-label="From source code to a running program: edit, pre-process, compile, link, load and run"><defs><marker id="ara" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#0b1f33"/></marker></defs><g font-family="DM Sans,Arial" font-size="12.5" fill="#172b3b"><rect x="10" y="50" width="128" height="62" rx="8" fill="#e3f4f2" stroke="#0d9b91" stroke-width="2"/><text x="74.0" y="78.0" text-anchor="middle" font-size="13" font-weight="700">Edit</text><text x="74.0" y="94.0" text-anchor="middle" font-size="11" fill="#667886">plate.cpp</text><line x1="138" y1="81" x2="160" y2="81" stroke="#0b1f33" stroke-width="2" marker-end="url(#ara)"/><rect x="160" y="50" width="128" height="62" rx="8" fill="#e3f4f2" stroke="#0d9b91" stroke-width="2"/><text x="224.0" y="78.0" text-anchor="middle" font-size="13" font-weight="700">Pre-process</text><text x="224.0" y="94.0" text-anchor="middle" font-size="11" fill="#667886">#include copied in</text><line x1="288" y1="81" x2="310" y2="81" stroke="#0b1f33" stroke-width="2" marker-end="url(#ara)"/><rect x="310" y="50" width="128" height="62" rx="8" fill="#fff3e3" stroke="#f5a13b" stroke-width="2"/><text x="374.0" y="78.0" text-anchor="middle" font-size="13" font-weight="700">Compile</text><text x="374.0" y="94.0" text-anchor="middle" font-size="11" fill="#667886">plate.o (object)</text><line x1="438" y1="81" x2="460" y2="81" stroke="#0b1f33" stroke-width="2" marker-end="url(#ara)"/><rect x="460" y="50" width="128" height="62" rx="8" fill="#e3f4f2" stroke="#0d9b91" stroke-width="2"/><text x="524.0" y="78.0" text-anchor="middle" font-size="13" font-weight="700">Link</text><text x="524.0" y="94.0" text-anchor="middle" font-size="11" fill="#667886">+ library code</text><line x1="588" y1="81" x2="610" y2="81" stroke="#0b1f33" stroke-width="2" marker-end="url(#ara)"/><rect x="610" y="50" width="128" height="62" rx="8" fill="#e3f4f2" stroke="#0d9b91" stroke-width="2"/><text x="674.0" y="78.0" text-anchor="middle" font-size="13" font-weight="700">Load & run</text><text x="674.0" y="94.0" text-anchor="middle" font-size="11" fill="#667886">plate.exe</text><text x="224" y="140" text-anchor="middle" fill="#d1495b" font-size="11.5">syntax errors stop here</text><line x1="224" y1="128" x2="224" y2="114" stroke="#d1495b"/><text x="752" y="140" text-anchor="end" fill="#d1495b" font-size="11.5">run-time and logic errors show here</text></g></svg></figure><ol type="1">
+<li><p><strong>Edit</strong>: write the source code (plate.cpp) in an editor or IDE (Code::Blocks, Dev-C++, VS Code).</p></li>
+<li><p><strong>Pre-process</strong>: the pre-processor handles lines starting with # (for example it copies in &lt;iostream&gt;).</p></li>
+<li><p><strong>Compile</strong>: the compiler checks the syntax and translates the code to object code (plate.o). Errors stop compilation; warnings do not.</p></li>
+<li><p><strong>Link</strong>: the linker joins your object code with library code to make an executable (plate.exe).</p></li>
+<li><p><strong>Load and execute</strong>: the loader puts the program in memory and the CPU runs it.</p></li>
+</ol>
+</section>
+<section id="errors">
+<h2><span class="num">2</span> Types of programming errors</h2>
+<table class="ftable">
+
+<thead>
+<tr class="header">
+<th>Error</th>
+<th>When found</th>
+<th>Cause</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Syntax error</td>
+<td>Compile time, by the compiler</td>
+<td>Breaking the grammar rules of the language</td>
+<td>Missing ;, undeclared variable, cout &lt; x</td>
+</tr>
+<tr class="even">
+<td>Run-time error</td>
+<td>During execution</td>
+<td>Program asks the computer to do something illegal</td>
+<td>Division by zero, opening a missing file, array index out of range</td>
+</tr>
+<tr class="odd">
+<td>Logic error (bug)</td>
+<td>Only by testing</td>
+<td>Faulty algorithm; the program runs but gives wrong output</td>
+<td>area = L + W; instead of L * W</td>
+</tr>
+</tbody>
+</table>
+<p>Finding and fixing logic errors is called <strong>debugging</strong>. One syntax mistake can produce many error messages, so fix the first message first and recompile.</p>
+</section>
+<section id="errordemo">
+<h2><span class="num">3</span> The three errors in one program</h2>
+<p>The program below is correct. Each comment shows how one change would produce each kind of error:</p><div class="codebox"><div class="codehead"><span>errors_demo.cpp</span><button type="button" class="copybtn" data-target="code1">Copy</button></div><pre class="code" id="code1"><code>// Area and perimeter of a rectangular plate (correct version)
+#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+    double L = 4.0;              // syntax error if this semicolon is deleted
+    double W = 2.5;
+    double area = L * W;         // logic error if written as L + W
+    double perim = 2 * (L + W);
+    cout &lt;&lt; &quot;Area = &quot; &lt;&lt; area &lt;&lt; &quot; m^2, perimeter = &quot; &lt;&lt; perim &lt;&lt; &quot; m\n&quot;;
+    // A run-time error would occur here if we divided an int by an int zero,
+    // or tried to read from a file that does not exist.
+    return 0;
+}</code></pre></div><div class="codeout"><span>Output</span><pre><code>Area = 10 m^2, perimeter = 13 m</code></pre></div><ul><li><b>Syntax error:</b> delete the semicolon after <code>double L = 4.0</code>. The compiler stops with <i>expected ',' or ';' before 'double'</i>.</li><li><b>Run-time error:</b> divide by an integer zero, or open a file that does not exist: the program compiles but fails while running.</li><li><b>Logic error:</b> write <code>area = L + W;</code>. It compiles and runs, but prints the wrong answer; only testing finds it.</li></ul>
+</section>
+<section id="sdlc">
+<h2><span class="num">4</span> The software development life cycle (SDLC)</h2>
+<ol type="1">
+<li><p><strong>Planning and requirements analysis</strong>: what the users need, feasibility, cost and schedule.</p></li>
+<li><p><strong>Design</strong>: architecture, algorithms, data structures, interfaces.</p></li>
+<li><p><strong>Coding (implementation)</strong>: writing the program.</p></li>
+<li><p><strong>Testing</strong>: unit, integration and system tests; checking against requirements.</p></li>
+<li><p><strong>Deployment and maintenance</strong>: installing, fixing bugs, adding features.</p></li>
+</ol>
+<p>Common models: the <strong>waterfall</strong> model (each stage done once, in order, suited to fixed requirements), the <strong>iterative/incremental</strong> model, and <strong>agile</strong> methods (short cycles with frequent user feedback).</p>
+</section>
+<section id="try">
+<h2>Try these yourself</h2>
+<p class="muted-note">Revision questions in the style of MEC1205 tests and exams.</p>
+<ol><li>Distinguish syntax, run-time and logic errors, with a C++ example of each.</li><li>List the stages from editing source code to running a program, and say what each produces.</li><li>Compare the waterfall model with agile development.</li><li>Why should you fix the first compiler error message first?</li></ol>
+</section>
+<section id="practice">
+<h2>Practice quiz</h2>
+<p class="muted-note">10 questions with instant feedback. Several questions are from the MEC1205 online quizzes of April 2024.</p>
+<div class="panel pq" id="quiz-root"></div>
+</section>
+
+
+<nav class="lesson-nav">
+<a class="btn ghost" href="/academy/computer-applications-in-engineering/module-3/flowcharts-and-pseudocode/">← 3.2 Flowcharts, pseudocode and desk checking</a>
+<a class="btn orange" href="/academy/computer-applications-in-engineering/module-4/program-documentation/">Next: 4.1 Program documentation →</a>
+</nav>
+<p class="refline">Further reading: J. N. Arineitwe, MEC1205 lecture notes, Topic 3, Software Development (Lecture 4).</p>
+</article>
+</div></section>
+</main>
+<footer><div class="wrap footmain"><a class="brand brand-image" href="/" aria-label="Kinetra Engineering Solutions home"><img src="/logo.svg" alt="Kinetra Engineering Solutions — Engineering That Delivers"></a><p>Engineering That Delivers.</p><a class="ytlink" href="https://www.youtube.com/@SparkTechUg" target="_blank" rel="noopener">▶ SparkTechUg on YouTube</a><a href="#top" onclick="window.scrollTo(0,0);return false">Back to top ↑</a></div><div class="wrap footbottom"><span>© <span id="year"></span> Kinetra Engineering Solutions</span><span>Electrical • Mechanical • Energy • Water • Automation</span></div></footer>
+<a class="whatsapp-float" href="https://wa.me/256705115418?text=Hello%20Kinetra%20Engineering%20Solutions%2C%20I%20would%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noopener noreferrer" aria-label="Chat with Kinetra Engineering Solutions on WhatsApp"><span class="whatsapp-symbol" aria-hidden="true">✆</span><span>Chat on WhatsApp</span></a>
+<script>
+window.KINETRA_QUIZ = {
+"title": "Computer Applications in Engineering, 3.3 From source code to program: errors and the SDLC",
+"url": "https://kinetra-engineering-solutions.pages.dev/academy/computer-applications-in-engineering/module-3/compiling-errors-and-sdlc/",
+"questions": [
+{
+"type": "mcq",
+"q": "A programmer would be a useful person to employ in which stage?",
+"o": [
+"Analysis",
+"Design",
+"Coding",
+"Planning"
+],
+"a": [
+2
+],
+"e": "Past quiz 1, Q3. Coding turns the design into program statements."
+},
+{
+"type": "mcq",
+"q": "In which phase does the programmer make sure the software operates without bugs?",
+"o": [
+"Implementation and integration",
+"Deployment",
+"Documentation",
+"Testing"
+],
+"a": [
+3
+],
+"e": "Past quiz 1, Q6."
+},
+{
+"type": "mcq",
+"q": "Which phase should occur directly after planning (quiz key)?",
+"o": [
+"Defining the problem",
+"Maintenance",
+"Testing and evaluation",
+"Implementation"
+],
+"a": [
+3
+],
+"e": "Past quiz 1, Q9. In the quiz's cycle, planning (which includes defining the problem and design) is followed by implementation."
+},
+{
+"type": "mcq",
+"q": "The set of rules that must be followed when typing code is:",
+"o": [
+"Statement",
+"Value",
+"Expression",
+"Syntax"
+],
+"a": [
+3
+],
+"e": "Past quiz 1, Q11. Breaking syntax gives a compile-time error."
+},
+{
+"type": "mcq",
+"q": "'Decide and plan what is to be done' falls under which process?",
+"o": [
+"Analysis",
+"Design",
+"Coding",
+"Testing"
+],
+"a": [
+0
+],
+"e": "Past quiz 3, Q11. Analysis decides what; design decides how."
+},
+{
+"type": "mcq",
+"q": "A software development cycle is similar to the system development life cycle (SDLC).",
+"o": [
+"True",
+"False"
+],
+"a": [
+0
+],
+"e": "Past quiz 3, Q13: True; both move through planning, design, implementation, testing and maintenance."
+},
+{
+"type": "mcq",
+"q": "area = L + W; instead of area = L * W; is a:",
+"o": [
+"Syntax error",
+"Run-time error",
+"Logic error",
+"Linker error"
+],
+"a": [
+2
+],
+"e": "It compiles and runs but gives a wrong answer."
+},
+{
+"type": "mcq",
+"q": "Opening a file that does not exist causes a:",
+"o": [
+"Syntax error",
+"Run-time error",
+"Logic error",
+"Pre-processor error"
+],
+"a": [
+1
+],
+"e": "It happens while the program runs."
+},
+{
+"type": "mcq",
+"q": "Which tool joins your object code with library code to make an executable?",
+"o": [
+"Pre-processor",
+"Compiler",
+"Linker",
+"Loader"
+],
+"a": [
+2
+],
+"e": "The linker produces the .exe."
+},
+{
+"type": "mcq",
+"q": "The waterfall model is best suited to:",
+"o": [
+"Requirements that change weekly",
+"Fixed, well-understood requirements",
+"Very short sprints with users",
+"No testing"
+],
+"a": [
+1
+],
+"e": "Each stage is done once, in order."
+}
+]
+};
+</script>
+<script src="/academy/quiz.js"></script>
+<script>
+document.querySelectorAll('.copybtn').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.target).innerText;
+if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)})}})});
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c9ba6150a204d418b6484aaf4686e9b"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>

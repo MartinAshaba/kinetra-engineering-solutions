@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Computer Applications in Engineering (MEC1205), Topic 3.2: Flowcharts, pseudocode and desk checking. Notes, tested C++ code, worked exam answers and a practice quiz.">
+<meta name="theme-color" content="#0b1f33">
+<meta property="og:title" content="Flowcharts, pseudocode and desk checking | Computer Applications in Engineering | Kinetra Academy">
+<meta property="og:description" content="Free notes, a complete flowchart and a practice quiz on flowcharts, pseudocode and algorithm tracing.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kinetra-engineering-solutions.pages.dev/academy/computer-applications-in-engineering/module-3/flowcharts-and-pseudocode/">
+<title>3.2 Flowcharts, pseudocode and desk checking | Computer Applications in Engineering | Kinetra Academy</title>
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/academy/academy.css"><link rel="stylesheet" href="/academy/vendor/katex/katex.min.css">
+<script src="/script.js" defer></script>
+</head>
+<body>
+<header class="header"><nav class="nav wrap">
+<a class="brand brand-image" href="/" aria-label="Kinetra Engineering Solutions home"><img src="/logo.svg" alt="Kinetra Engineering Solutions — Engineering That Delivers"></a>
+<button id="menuToggle" class="menu" aria-expanded="false" aria-label="Open navigation">☰</button>
+<div id="navLinks" class="links"><a href="/#home">Home</a><a href="/#about">About</a><a href="/#services">Services</a><a href="/#projects">Our Work</a><a class="active" href="/academy/">Academy</a><a class="navcta" href="/#contact">Request a Quote ↗</a></div>
+</nav></header>
+<main>
+<section class="page-hero"><div class="grid"></div><div class="wrap">
+<p class="crumbs"><a href="/academy/">Kinetra Academy</a> / <a href="/academy/computer-applications-in-engineering/">Computer Applications in Engineering</a> / Module 3</p>
+<p class="eyebrow">MEC1205 · MODULE 3 · TOPIC 3.2</p>
+<h1>Flowcharts, pseudocode <em>and desk checking.</em></h1>
+<p class="lead">Flowchart symbols and rules, a complete flowchart, pseudocode, tracing an algorithm with test data and boundary values, and turning pseudocode into C++.</p>
+</div></section>
+<section class="academy-main"><div class="wrap lesson">
+<aside class="toc" aria-label="On this page">
+<p class="eyebrow dark">ON THIS PAGE</p>
+<ul>
+<li><a href="#outcomes">Learning outcomes</a></li>
+<li><a href="#flowcharts"><b>1</b> Flowcharts</a></li>
+<li><a href="#example"><b>2</b> Complete flowchart</a></li>
+<li><a href="#pseudocode"><b>3</b> Pseudocode</a></li>
+<li><a href="#tracing"><b>4</b> Desk checking</a></li>
+<li><a href="#tocode"><b>5</b> Pseudocode to C++</a></li>
+<li><a href="#try">Try these</a></li>
+<li><a href="#practice">Practice quiz</a></li>
+</ul>
+</aside>
+<article class="notes">
+
+<section id="outcomes" class="card-note">
+<h2>Learning outcomes</h2>
+<p>By the end of this topic you should be able to:</p>
+<ul><li>draw a flowchart using the standard symbols and rules;</li><li>write pseudocode for a problem;</li><li>trace (desk-check) an algorithm with test data, including boundary values.</li></ul>
+<p class="muted-note">Drawing a flowchart and writing pseudocode for a given problem is one of the most common exam questions.</p></section>
+<section id="flowcharts">
+<h2><span class="num">1</span> Flowcharts</h2>
+<figure class="fig beamfig"><svg viewBox="0 0 760 140" role="img" aria-label="Flowchart symbols: terminal, input/output, process, decision and flow line"><defs><marker id="ara" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#0b1f33"/></marker></defs><g font-family="DM Sans,Arial" font-size="12.5" fill="#172b3b"><rect x="20" y="40" width="120" height="40" rx="20" fill="#e3f4f2" stroke="#0d9b91" stroke-width="2"/><text x="80" y="65" text-anchor="middle">Start / End</text><text x="85" y="125" text-anchor="middle" fill="#667886" font-size="11.5">terminal</text><polygon points="213,40 333,40 315,80 195,80" fill="#fff3e3" stroke="#f5a13b" stroke-width="2"/><text x="264" y="65" text-anchor="middle">Read L, W</text><text x="260" y="125" text-anchor="middle" fill="#667886" font-size="11.5">input / output</text><rect x="370" y="40" width="130" height="40" fill="#eef1fb" stroke="#5a6fd6" stroke-width="2"/><text x="435" y="65" text-anchor="middle">A = L × W</text><text x="435" y="125" text-anchor="middle" fill="#667886" font-size="11.5">process</text><polygon points="615,40 685,70 615,100 545,70" fill="#fdeaec" stroke="#d1495b" stroke-width="2"/><text x="615" y="75" text-anchor="middle">L > 0 ?</text><text x="610" y="125" text-anchor="middle" fill="#667886" font-size="11.5">decision</text><line x1="710" y1="30" x2="710" y2="100" stroke="#0b1f33" stroke-width="2" marker-end="url(#ara)"/><text x="710" y="125" text-anchor="middle" fill="#667886" font-size="11.5">flow line</text></g></svg></figure><p>A flowchart is a picture of an algorithm.</p>
+<table class="ftable">
+
+<thead>
+<tr class="header">
+<th>Symbol</th>
+<th>Shape</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Terminal</td>
+<td>Rounded rectangle (oval)</td>
+<td>Start and End</td>
+</tr>
+<tr class="even">
+<td>Input/Output</td>
+<td>Parallelogram</td>
+<td>Read L, W; Display A</td>
+</tr>
+<tr class="odd">
+<td>Process</td>
+<td>Rectangle</td>
+<td>A = L × W</td>
+</tr>
+<tr class="even">
+<td>Decision</td>
+<td>Diamond</td>
+<td>Is L &gt; 0? (one entry, Yes/No exits)</td>
+</tr>
+<tr class="odd">
+<td>Flow line</td>
+<td>Arrow</td>
+<td>Order of steps</td>
+</tr>
+<tr class="even">
+<td>Connector</td>
+<td>Small circle</td>
+<td>Joins parts of a chart across a page</td>
+</tr>
+<tr class="odd">
+<td>Predefined process</td>
+<td>Rectangle with double side bars</td>
+<td>Call a function or sub-program</td>
+</tr>
+</tbody>
+</table>
+<p>Rules: one Start and one End; flow from top to bottom or left to right; every decision has exactly two labelled exits; keep it on one page where possible.</p>
+</section>
+<section id="example">
+<h2><span class="num">2</span> A complete flowchart</h2>
+<p>The plate problem of Topic 3.1 (area and perimeter, with input checking) as a flowchart. Notice one Start, one End, a decision with two labelled exits, and flow from top to bottom.</p><figure class="fig beamfig"><svg viewBox="0 0 760 380" role="img" aria-label="Flowchart for the area and perimeter of a rectangular plate with input validation"><defs><marker id="ara" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#0b1f33"/></marker></defs><g font-family="DM Sans,Arial" font-size="12.5" fill="#172b3b"><rect x="320" y="10" width="120" height="40" rx="20" fill="#e3f4f2" stroke="#0d9b91" stroke-width="2"/><text x="380" y="35" text-anchor="middle">Start</text><line x1="380" y1="50" x2="380" y2="70" stroke="#0b1f33" stroke-width="2" marker-end="url(#ara)"/><polygon points="329,70 449,70 431,110 311,110" fill="#fff3e3" stroke="#f5a13b" stroke-width="2"/><text x="380" y="95" text-anchor="middle">Read L, W</text><line x1="380" y1="110" x2="380" y2="130" stroke="#0b1f33" stroke-width="2" marker-end="url(#ara)"/><polygon points="380,130 450,160 380,190 310,160" fill="#fdeaec" stroke="#d1495b" stroke-width="2"/><text x="380" y="165" text-anchor="middle">L>0 and W>0?</text><line x1="450" y1="160" x2="530" y2="160" stroke="#0b1f33" stroke-width="2" marker-end="url(#ara)"/><text x="486" y="153" font-size="11.5" font-weight="700">No</text><polygon points="548,140 668,140 650,180 530,180" fill="#fff3e3" stroke="#f5a13b" stroke-width="2"/><text x="599" y="165" text-anchor="middle">Display error</text><line x1="380" y1="190" x2="380" y2="212" stroke="#0b1f33" stroke-width="2" marker-end="url(#ara)"/><text x="388" y="206" font-size="11.5" font-weight="700">Yes</text><rect x="315" y="212" width="130" height="40" fill="#eef1fb" stroke="#5a6fd6" stroke-width="2"/><text x="380" y="237" text-anchor="middle">A = L×W; P = 2(L+W)</text><line x1="380" y1="252" x2="380" y2="272" stroke="#0b1f33" stroke-width="2" marker-end="url(#ara)"/><polygon points="329,272 449,272 431,312 311,312" fill="#fff3e3" stroke="#f5a13b" stroke-width="2"/><text x="380" y="297" text-anchor="middle">Display A, P</text><line x1="380" y1="312" x2="380" y2="332" stroke="#0b1f33" stroke-width="2" marker-end="url(#ara)"/><rect x="320" y="332" width="120" height="40" rx="20" fill="#e3f4f2" stroke="#0d9b91" stroke-width="2"/><text x="380" y="357" text-anchor="middle">End</text><path d="M599,180 L599,352 L442,352" fill="none" stroke="#0b1f33" stroke-width="2" marker-end="url(#ara)"/></g></svg></figure>
+</section>
+<section id="pseudocode">
+<h2><span class="num">3</span> Pseudocode</h2>
+<p>Pseudocode is structured English that reads like code but ignores the syntax of any one language.</p>
+<div class="codebox"><div class="codehead"><span>pseudocode: GradeMark</span><button type="button" class="copybtn" data-target="code2">Copy</button></div><pre class="code" id="code2"><code>Algorithm GradeMark
+// Input: a mark between 0 and 100
+// Output: the grade A, B, C or an error message
+Begin
+    Read mark
+    If mark &lt; 0 OR mark &gt; 100 Then
+        Display &quot;Invalid mark&quot;
+    Else If mark &gt;= 70 Then
+        Display &quot;A&quot;
+    Else If mark &gt;= 50 Then
+        Display &quot;B&quot;
+    Else
+        Display &quot;C&quot;
+    End If
+End</code></pre></div>
+<p>To repeat this for a class of 30 students, wrap it in a loop: For student = 1 To 30 … End For.</p>
+</section>
+<section id="tracing">
+<h2><span class="num">4</span> Algorithm tracing (desk checking)</h2>
+<p>Trace an algorithm by hand before coding: draw the flowchart, find every possible path, and test each path with suitable data. If the actual output differs from the expected output, the algorithm is wrong.</p>
+<table class="ftable">
+
+<thead>
+<tr class="header">
+<th>Test case</th>
+<th>mark</th>
+<th>Path</th>
+<th>Expected</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>85</td>
+<td>mark ≥ 70</td>
+<td>A</td>
+<td>Normal value</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>70</td>
+<td>boundary</td>
+<td>A</td>
+<td>Boundary value</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>69</td>
+<td>mark ≥ 50</td>
+<td>B</td>
+<td>Boundary value</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>30</td>
+<td>else</td>
+<td>C</td>
+<td>Normal value</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>−5</td>
+<td>invalid</td>
+<td>Invalid mark</td>
+<td>Error handling</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Efficiency</strong> also matters: an algorithm can be correct but use too much time or memory. This becomes important for large data sets (for example, a finite element model with thousands of nodes).</p>
+</section>
+<section id="tocode">
+<h2><span class="num">5</span> From pseudocode to C++</h2>
+<p>Each pseudocode line maps onto C++. The GradeMark algorithm (with more grades) becomes:</p><div class="codebox"><div class="codehead"><span>grade_ladder.cpp</span><button type="button" class="copybtn" data-target="code1">Copy</button></div><pre class="code" id="code1"><code>// Grade from a mark using an if-else-if ladder
+#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+    int mark;
+    cout &lt;&lt; &quot;Enter the mark (0-100): &quot;;
+    cin &gt;&gt; mark;
+    if (mark &lt; 0 || mark &gt; 100)
+        cout &lt;&lt; &quot;Invalid mark\n&quot;;
+    else if (mark &gt;= 80)
+        cout &lt;&lt; &quot;Grade A\n&quot;;
+    else if (mark &gt;= 70)
+        cout &lt;&lt; &quot;Grade B\n&quot;;
+    else if (mark &gt;= 60)
+        cout &lt;&lt; &quot;Grade C\n&quot;;
+    else if (mark &gt;= 50)
+        cout &lt;&lt; &quot;Grade D\n&quot;;
+    else
+        cout &lt;&lt; &quot;Grade F\n&quot;;
+    return 0;
+}</code></pre></div><div class="codeout"><span>Sample run (what you type is shown after each prompt)</span><pre><code>Enter the mark (0-100): 73
+Grade B</code></pre></div><p>Test it with every row of the desk-check table, including the boundary values 70 and 69. Topic 5.3 explains the <code>if–else if</code> ladder in detail.</p>
+</section>
+<section id="try">
+<h2>Try these yourself</h2>
+<p class="muted-note">Revision questions in the style of MEC1205 tests and exams.</p>
+<ol><li>Draw a flowchart and write pseudocode for a program that reads the three sides of a triangle, checks that they form a valid triangle, and prints its area using Heron's formula.</li><li>Draw a flowchart for finding the largest of three numbers.</li><li>Write pseudocode that reads marks until −1 is entered, then prints the average.</li><li>Prepare a desk-check table for your triangle algorithm, including an invalid triangle.</li></ol>
+</section>
+<section id="practice">
+<h2>Practice quiz</h2>
+<p class="muted-note">10 questions with instant feedback.</p>
+<div class="panel pq" id="quiz-root"></div>
+</section>
+
+
+<nav class="lesson-nav">
+<a class="btn ghost" href="/academy/computer-applications-in-engineering/module-3/problem-solving-and-algorithms/">← 3.1 Problem solving, the IPO model and algorithms</a>
+<a class="btn orange" href="/academy/computer-applications-in-engineering/module-3/compiling-errors-and-sdlc/">Next: 3.3 From source code to program: errors and the SDLC →</a>
+</nav>
+<p class="refline">Further reading: J. N. Arineitwe, MEC1205 lecture notes, Topic 3, Software Development (Lecture 4).</p>
+</article>
+</div></section>
+</main>
+<footer><div class="wrap footmain"><a class="brand brand-image" href="/" aria-label="Kinetra Engineering Solutions home"><img src="/logo.svg" alt="Kinetra Engineering Solutions — Engineering That Delivers"></a><p>Engineering That Delivers.</p><a class="ytlink" href="https://www.youtube.com/@SparkTechUg" target="_blank" rel="noopener">▶ SparkTechUg on YouTube</a><a href="#top" onclick="window.scrollTo(0,0);return false">Back to top ↑</a></div><div class="wrap footbottom"><span>© <span id="year"></span> Kinetra Engineering Solutions</span><span>Electrical • Mechanical • Energy • Water • Automation</span></div></footer>
+<a class="whatsapp-float" href="https://wa.me/256705115418?text=Hello%20Kinetra%20Engineering%20Solutions%2C%20I%20would%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noopener noreferrer" aria-label="Chat with Kinetra Engineering Solutions on WhatsApp"><span class="whatsapp-symbol" aria-hidden="true">✆</span><span>Chat on WhatsApp</span></a>
+<script>
+window.KINETRA_QUIZ = {
+"title": "Computer Applications in Engineering, 3.2 Flowcharts, pseudocode and desk checking",
+"url": "https://kinetra-engineering-solutions.pages.dev/academy/computer-applications-in-engineering/module-3/flowcharts-and-pseudocode/",
+"questions": [
+{
+"type": "mcq",
+"q": "Which flowchart symbol is used for a decision?",
+"o": [
+"Rectangle",
+"Parallelogram",
+"Diamond",
+"Oval"
+],
+"a": [
+2
+],
+"e": "Diamond = decision, with exactly two labelled exits."
+},
+{
+"type": "mcq",
+"q": "Which symbol is used for 'Read L, W'?",
+"o": [
+"Rectangle",
+"Parallelogram",
+"Diamond",
+"Small circle"
+],
+"a": [
+1
+],
+"e": "Input and output use a parallelogram."
+},
+{
+"type": "mcq",
+"q": "Start and End are drawn as:",
+"o": [
+"Rounded rectangles (terminals)",
+"Diamonds",
+"Parallelograms",
+"Arrows"
+],
+"a": [
+0
+],
+"e": "The terminal symbol is an oval or rounded rectangle."
+},
+{
+"type": "mcq",
+"q": "What is the difference between a flowchart and pseudocode?",
+"o": [
+"They are identical",
+"A flowchart is a diagram of an algorithm; pseudocode is a textual description",
+"Pseudocode runs on a computer",
+"A flowchart is written in C++"
+],
+"a": [
+1
+],
+"e": "Past quiz 1, Q13."
+},
+{
+"type": "mcq",
+"q": "Flowcharts are used in programming to plan the solution of a mathematical question.",
+"o": [
+"True",
+"False"
+],
+"a": [
+0
+],
+"e": "Past quiz 1, Q10: True."
+},
+{
+"type": "mcq",
+"q": "In desk checking a grade algorithm with 'mark ≥ 70 → A', which test values check the boundary?",
+"o": [
+"85 and 30",
+"70 and 69",
+"−5 only",
+"100 only"
+],
+"a": [
+1
+],
+"e": "Boundary testing uses the values on each side of the boundary."
+},
+{
+"type": "mcq",
+"q": "A small circle in a flowchart is a:",
+"o": [
+"Decision",
+"Connector",
+"Process",
+"Terminal"
+],
+"a": [
+1
+],
+"e": "Connectors join parts of a chart, for example across pages."
+},
+{
+"type": "mcq",
+"q": "How many exits does a decision symbol have?",
+"o": [
+"One",
+"Two",
+"Three",
+"Any number"
+],
+"a": [
+1
+],
+"e": "Exactly two, labelled Yes/No or True/False."
+},
+{
+"type": "mcq",
+"q": "Pseudocode is:",
+"o": [
+"Machine code",
+"Structured English that ignores the syntax of any one language",
+"A compiled language",
+"A flowchart symbol"
+],
+"a": [
+1
+],
+"e": "It reads like code but is not tied to one language."
+},
+{
+"type": "multi",
+"q": "Which are rules for good flowcharts? Select all that apply.",
+"o": [
+"One Start and one End",
+"Flow from top to bottom or left to right",
+"Every decision has two labelled exits",
+"Use as many pages as possible"
+],
+"a": [
+0,
+1,
+2
+],
+"e": "Keep a flowchart on one page where possible."
+}
+]
+};
+</script>
+<script src="/academy/quiz.js"></script>
+<script>
+document.querySelectorAll('.copybtn').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.target).innerText;
+if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)})}})});
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c9ba6150a204d418b6484aaf4686e9b"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
