@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="From Borehole to Solar Pump, Episode 14: Designing the solar pumping system. Free notes, design equations, worked examples and quick checks.">
+<meta name="theme-color" content="#0b1f33">
+<meta property="og:title" content="Episode 14: Designing the solar pumping system | From Borehole to Solar Pump | Kinetra Academy">
+<meta property="og:description" content="From Borehole to Solar Pump, Episode 14: Designing the solar pumping system. Free notes, design equations, worked examples and quick checks.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kinetra-engineering-solutions.pages.dev/academy/from-borehole-to-solar-pump/episode-14/">
+<title>Episode 14: Designing the solar pumping system | From Borehole to Solar Pump | Kinetra Academy</title>
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/academy/academy.css"><link rel="stylesheet" href="/academy/vendor/katex/katex.min.css">
+<script src="/script.js" defer></script>
+</head>
+<body>
+<header class="header"><nav class="nav wrap">
+<a class="brand brand-image" href="/" aria-label="Kinetra Engineering Solutions home"><img src="/logo.svg" alt="Kinetra Engineering Solutions — Engineering That Delivers"></a>
+<button id="menuToggle" class="menu" aria-expanded="false" aria-label="Open navigation">☰</button>
+<div id="navLinks" class="links"><a href="/#home">Home</a><a href="/#about">About</a><a href="/#services">Services</a><a href="/#projects">Our Work</a><a class="active" href="/academy/">Academy</a><a class="navcta" href="/#contact">Request a Quote ↗</a></div>
+</nav></header>
+<main>
+<section class="page-hero"><div class="grid"></div><div class="wrap">
+<p class="crumbs"><a href="/academy/">Kinetra Academy</a> / <a href="/academy/from-borehole-to-solar-pump/">From Borehole to Solar Pump</a> / Module 4</p>
+<p class="eyebrow">FROM BOREHOLE TO SOLAR PUMP · MODULE 4 · EPISODE 14</p>
+<h1>Designing the solar pumping system</h1>
+<p class="lead">By the end, you can size the array, check string voltage and cable losses, and specify a complete solar pumping system.</p>
+</div></section>
+<section class="academy-main"><div class="wrap lesson">
+<aside class="toc" aria-label="On this page">
+<p class="eyebrow dark">ON THIS PAGE</p>
+<ul>
+<li><a href="#learning-objectives">Learning objectives</a></li>
+<li><a href="#quick-check">Quick check</a></li>
+<li><a href="#practice">Practice quiz</a></li>
+</ul>
+</aside>
+<article class="notes course-book">
+<div class="epinfo"><div><span>Module</span><b>4. Energy and solar pumping</b></div><div><span>Video length</span><b>20 min</b></div><div><span>Builds on</span><b>Episodes 10–13 and the Episode 1 design notes</b></div><a class="btn yt" href="https://www.youtube.com/playlist?list=PLDSAGM8DLriQ" target="_blank" rel="noopener">▶ Watch the playlist</a></div>
+
+<h2 id="learning-objectives">Learning objectives</h2>
+<ul>
+<li><p>Name the components and the job of each (from the Episode 1 cross-section).</p></li>
+<li><p>Size the PV array from daily hydraulic energy.</p></li>
+<li><p>Check the string voltage against the controller window, hot and cold.</p></li>
+<li><p>Size DC cables for voltage drop, and specify protection, earthing and lightning measures.</p></li>
+</ul>
+<p>This episode reuses the Episode 1 cross-section and storyboard. Play frames 3 to 7 of that storyboard here, then move on to the sizing.</p>
+<figure class="photo"><img src="/academy/from-borehole-to-solar-pump/img/66ecf35d06a9.jpg" alt="Solar borehole pumping system cross-section from the Episode 1 notes" width="1400" height="945" loading="lazy"><figcaption><b>Figure 49.</b> A well-built array: ground-mounted, fenced, beside the pump house</figcaption></figure>
+<figure class="photo"><img src="/academy/from-borehole-to-solar-pump/img/a592303cd9ea.jpg" alt="Recap: PV array sizing step by step" width="1400" height="790" loading="lazy"><figcaption><b>Figure 50.</b> Recap: PV array sizing step by step</figcaption></figure>
+<h3 id="motor-size">Motor size</h3>
+<p>The motor’s rated shaft power should roughly match what the array can deliver at noon: array kWp × 0.8 (derating) × 0.85 (motor efficiency) ≈ 0.68 × kWp. For 1.6 kWp that is about 1.09 kW, so a 1.1 kW pump. A motor much larger than the array runs inefficiently at part load; a much smaller one wastes the array at midday.</p>
+<h3 id="string-voltage">String voltage</h3>
+<p>Modules in series add voltage. The string must stay inside the controller’s MPPT window when hot and below its maximum input voltage when cold (Voc rises in the cold, early morning):</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">oc</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">ma</span><span class="mord mathnormal mtight">x</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">s</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">oc</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">[</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0528em;">β</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0528em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.2222em;">V</span><span class="mord mathnormal mtight">oc</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3175em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">i</span><span class="mtight">n</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">25</span><span class="mclose delimcenter" style="top:0em;">)</span></span><span class="mclose">]</span></span><span class="tag"><span class="strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mord text"><span class="mord">(</span><span class="mord"><span class="mord">26</span></span><span class="mord">)</span></span></span></span></span></span></p>
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">m</span><span class="mord mathnormal mtight">p</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">h</span><span class="mord mathnormal mtight">o</span><span class="mord mathnormal mtight">t</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">s</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">m</span><span class="mord mathnormal mtight">p</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mopen">[</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0528em;">β</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0528em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.2222em;">V</span><span class="mord mathnormal mtight">m</span><span class="mord mathnormal mtight">p</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">c</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">25</span><span class="mclose delimcenter" style="top:0em;">)</span></span><span class="mclose">]</span></span><span class="tag"><span class="strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mord text"><span class="mord">(</span><span class="mord"><span class="mord">27</span></span><span class="mord">)</span></span></span></span></span></span></p>
+<p>Four of the example modules: cold (10 °C) Voc = 4 × 45.3 × [1 + 0.0028 × 15] = 189 V; hot Vmp at 59 °C = 4 × 37.5 × [1 − 0.0035 × 34.2] = 132 V. Check both against the controller data sheet: the hot Vmp must stay above the bottom of the MPPT window and the cold Voc below the maximum input voltage. Many small pump controllers accept this; if not, change the number of modules in series.</p>
+<h3 id="cable-voltage-drop">Cable voltage drop</h3>
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">Δ</span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0463em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">A</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span><span class="mord mathnormal">L</span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mord mathnormal">ρ</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">Δ</span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mord">%</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0463em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">Δ</span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">100</span></span><span class="tag"><span class="strut" style="height:2.0463em;vertical-align:-0.686em;"></span><span class="mord text"><span class="mord">(</span><span class="mord"><span class="mord">28</span></span><span class="mord">)</span></span></span></span></span></span></p>
+<blockquote>
+<p>where L = one-way cable length (m); I = current (A); ρ = 0.0175 Ω·mm²/m for copper; A = conductor area (mm²).</p>
+</blockquote>
+<p>For 30 m of 4 mm² cable carrying 10.67 A: ΔV = 2 × 30 × 10.67 × 0.0175 / 4 = 2.80 V, which is 2.1% of 132 V. Keep DC drop to about 3% or less. The submersible cable down the borehole is sized the same way from the motor current and depth, using the pump maker’s cable tables.</p>
+<h3 id="protection-and-safety">Protection and safety</h3>
+<ul>
+<li><p><strong>Dry-run protection:</strong> a probe above the pump, or the controller’s own sensing, stops the pump before the water level reaches the intake.</p></li>
+<li><p><strong>Tank-full switch:</strong> a float switch at the tank signals the controller to stop (low-voltage signal cable, can run hundreds of metres).</p></li>
+<li><p><strong>DC isolator</strong> between array and controller, rated for DC at the string voltage.</p></li>
+<li><p><strong>Surge protection and earthing:</strong> surge protection devices on the DC input and the pump output, array frame and controller earthed, and a lightning protection system where the array or tank tower is exposed. Uganda has high lightning activity; this is a common cause of controller failure.</p></li>
+<li><p><strong>Theft and damage:</strong> anti-theft bolts, fencing, and modules mounted high enough to keep animals off.</p></li>
+</ul>
+<figure class="photo"><img src="/academy/from-borehole-to-solar-pump/img/1eb456b5a3ef.jpg" alt="Pump controller beside the PV array DC isolator" width="821" height="1200" loading="lazy"><figcaption><b>Figure 51.</b> Pump controller beside the PV array DC isolator</figcaption></figure>
+<figure class="photo"><img src="/academy/from-borehole-to-solar-pump/img/f9125c7a0936.jpg" alt="Recap: the MPPT pump controller and its protections" width="1400" height="788" loading="lazy"><figcaption><b>Figure 52.</b> Recap: the MPPT pump controller and its protections</figcaption></figure>
+<h3 id="sizing-checklist">Sizing checklist</h3>
+<ol type="1">
+<li><p>Daily demand in the worst month (Episode 16).</p></li>
+<li><p>Safe yield and pumping water level from the test (Episode 8).</p></li>
+<li><p>TDH with friction at the peak (noon) flow, not the average (Episode 11).</p></li>
+<li><p>Daily hydraulic energy (Equation 1).</p></li>
+<li><p>PSH for the worst month at the site.</p></li>
+<li><p>Array kWp (array sizing equation) and pump from the manufacturer’s tool.</p></li>
+<li><p>String voltages hot and cold; cable sizes.</p></li>
+<li><p>Storage (Episode 15).</p></li>
+<li><p>Protection, earthing and security.</p></li>
+</ol>
+<h2 id="quick-check">Quick check</h2>
+<div class="qcheck"><p class="q"><b>Q.</b> What is the array size for 3 kWh/day hydraulic, 5.5 PSH, 0.45 efficiency and 0.8 derating?</p><details><summary>Show answer</summary><p>3 / (5.5 × 0.45 × 0.8) = 1.52 kWp.</p></details></div>
+<div class="qcheck"><p class="q"><b>Q.</b> Why is the cold Voc checked, not the hot one?</p><details><summary>Show answer</summary><p>Voc rises as temperature falls, so the coldest morning gives the highest voltage the controller must withstand.</p></details></div>
+
+
+<section id="practice">
+<h2>Practice quiz</h2>
+<p class="muted-note">6 questions with instant feedback, built from this episode's worked examples. Use the numbers given in each question.</p>
+<div class="panel pq" id="quiz-root"></div>
+</section>
+
+<nav class="lesson-nav">
+<a class="btn ghost" href="/academy/from-borehole-to-solar-pump/episode-13/">← Episode 13: Solar resource and PV module basics</a>
+<a class="btn orange" href="/academy/from-borehole-to-solar-pump/episode-15/">Next: Episode 15: Storage: tanks, towers and why not batteries →</a>
+</nav>
+<p class="refline">Source: Eng. Martin Ashaba, <i>From Borehole to Solar Pump</i> course book, December 2026. Prices are planning estimates in US dollars; get written quotations before quoting a client.</p>
+</article>
+</div></section>
+</main>
+<footer><div class="wrap footmain"><a class="brand brand-image" href="/" aria-label="Kinetra Engineering Solutions home"><img src="/logo.svg" alt="Kinetra Engineering Solutions — Engineering That Delivers"></a><p>Engineering That Delivers.</p><a class="ytlink" href="https://www.youtube.com/@SparkTechUg" target="_blank" rel="noopener">▶ SparkTechUg on YouTube</a><a href="#top" onclick="window.scrollTo(0,0);return false">Back to top ↑</a></div><div class="wrap footbottom"><span>© <span id="year"></span> Kinetra Engineering Solutions</span><span>Electrical • Mechanical • Energy • Water • Automation</span></div></footer>
+<a class="whatsapp-float" href="https://wa.me/256705115418?text=Hello%20Kinetra%20Engineering%20Solutions%2C%20I%20would%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noopener noreferrer" aria-label="Chat with Kinetra Engineering Solutions on WhatsApp"><span class="whatsapp-symbol" aria-hidden="true">✆</span><span>Chat on WhatsApp</span></a>
+<script>
+window.KINETRA_QUIZ = {
+"title": "From Borehole to Solar Pump, Episode 14: Designing the solar pumping system",
+"url": "https://kinetra-engineering-solutions.pages.dev/academy/from-borehole-to-solar-pump/episode-14/",
+"questions": [
+{
+"type": "num",
+"q": "Array size for 3 kWh/day hydraulic, 5.5 PSH, efficiency 0.45 and derating 0.8 (kWp)?",
+"a": 1.52,
+"unit": "kWp",
+"e": "3 ÷ (5.5 × 0.45 × 0.8) = 1.52 kWp.",
+"tol": 0.01
+},
+{
+"type": "mcq",
+"q": "Why is the cold Voc checked against the controller?",
+"o": [
+"Voc falls in the cold",
+"Voc rises as temperature falls, so the coldest morning gives the highest voltage",
+"Cold mornings have no sun",
+"To size the cable"
+],
+"a": [
+1
+],
+"e": "The cold Voc must stay below the controller's maximum input voltage."
+},
+{
+"type": "num",
+"q": "Cold Voc of 4 modules: 4 × 45.3 × [1 + 0.0028 × 15] (V)?",
+"a": 188.8,
+"unit": "V",
+"e": "181.2 × 1.042 = 189 V.",
+"tol": 0.01
+},
+{
+"type": "num",
+"q": "Cable drop ΔV = 2LIρ/A for L = 30 m, I = 10.67 A, ρ = 0.0175, A = 4 mm² (V)?",
+"a": 2.8,
+"unit": "V",
+"e": "2 × 30 × 10.67 × 0.0175 ÷ 4 = 2.80 V, 2.1% of 132 V.",
+"tol": 0.02
+},
+{
+"type": "num",
+"q": "Motor size ≈ 0.68 × array kWp. For a 1.6 kWp array (kW)?",
+"a": 1.09,
+"unit": "kW",
+"e": "0.68 × 1.6 = 1.09 kW, so a 1.1 kW pump.",
+"tol": 0.02
+},
+{
+"type": "mcq",
+"q": "A common cause of solar pump controller failure in Uganda is:",
+"o": [
+"Snow",
+"Lightning surges without proper surge protection and earthing",
+"Too much water",
+"Low humidity"
+],
+"a": [
+1
+],
+"e": "Fit SPDs on the DC input and pump output, and earth the array frame and controller."
+}
+]
+};
+</script>
+<script src="/academy/quiz.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c9ba6150a204d418b6484aaf4686e9b"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>

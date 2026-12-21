@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="From Borehole to Solar Pump, Episode 17: Costs and cost-benefit analysis in dollars. Free notes, design equations, worked examples and quick checks.">
+<meta name="theme-color" content="#0b1f33">
+<meta property="og:title" content="Episode 17: Costs and cost-benefit analysis in dollars | From Borehole to Solar Pump | Kinetra Academy">
+<meta property="og:description" content="From Borehole to Solar Pump, Episode 17: Costs and cost-benefit analysis in dollars. Free notes, design equations, worked examples and quick checks.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kinetra-engineering-solutions.pages.dev/academy/from-borehole-to-solar-pump/episode-17/">
+<title>Episode 17: Costs and cost-benefit analysis in dollars | From Borehole to Solar Pump | Kinetra Academy</title>
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/academy/academy.css"><link rel="stylesheet" href="/academy/vendor/katex/katex.min.css">
+<script src="/script.js" defer></script>
+</head>
+<body>
+<header class="header"><nav class="nav wrap">
+<a class="brand brand-image" href="/" aria-label="Kinetra Engineering Solutions home"><img src="/logo.svg" alt="Kinetra Engineering Solutions — Engineering That Delivers"></a>
+<button id="menuToggle" class="menu" aria-expanded="false" aria-label="Open navigation">☰</button>
+<div id="navLinks" class="links"><a href="/#home">Home</a><a href="/#about">About</a><a href="/#services">Services</a><a href="/#projects">Our Work</a><a class="active" href="/academy/">Academy</a><a class="navcta" href="/#contact">Request a Quote ↗</a></div>
+</nav></header>
+<main>
+<section class="page-hero"><div class="grid"></div><div class="wrap">
+<p class="crumbs"><a href="/academy/">Kinetra Academy</a> / <a href="/academy/from-borehole-to-solar-pump/">From Borehole to Solar Pump</a> / Module 5</p>
+<p class="eyebrow">FROM BOREHOLE TO SOLAR PUMP · MODULE 5 · EPISODE 17</p>
+<h1>Costs and cost-benefit analysis in dollars</h1>
+<p class="lead">By the end, you can build a capital and running cost estimate, and compare options with life-cycle cost, cost per cubic metre, NPV, payback, benefit–cost ratio and IRR.</p>
+</div></section>
+<section class="academy-main"><div class="wrap lesson">
+<aside class="toc" aria-label="On this page">
+<p class="eyebrow dark">ON THIS PAGE</p>
+<ul>
+<li><a href="#learning-objectives">Learning objectives</a></li>
+<li><a href="#teaching-content">Teaching content</a></li>
+<li><a href="#quick-check">Quick check</a></li>
+<li><a href="#practice">Practice quiz</a></li>
+</ul>
+</aside>
+<article class="notes course-book">
+<div class="epinfo"><div><span>Module</span><b>5. Demand and economics</b></div><div><span>Video length</span><b>18 min</b></div><div><span>Builds on</span><b>Episode 16</b></div><a class="btn yt" href="https://www.youtube.com/playlist?list=PLDSAGM8DLriQ" target="_blank" rel="noopener">▶ Watch the playlist</a></div>
+
+<h2 id="learning-objectives">Learning objectives</h2>
+<ul>
+<li><p>Break a project into capital, running and replacement costs.</p></li>
+<li><p>Explain discounting and choose a discount rate.</p></li>
+<li><p>Calculate LCC, equivalent annual cost and levelised cost of water.</p></li>
+<li><p>Calculate NPV, simple payback, benefit–cost ratio and IRR, and know what each tells you.</p></li>
+</ul>
+<h2 id="teaching-content">Teaching content</h2>
+<h3 id="cost-categories">Cost categories</h3>
+<div class="tscroll"><table class="ftable">
+
+<thead>
+<tr>
+<th><strong>Category</strong></th>
+<th><strong>Includes</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Capital (CAPEX)</td>
+<td>Survey, permits, drilling, testing, pump, energy system, pipes, tanks, installation, contingency</td>
+</tr>
+<tr>
+<td>Running (OPEX)</td>
+<td>Fuel or electricity, servicing, spare parts, operator or caretaker, security</td>
+</tr>
+<tr>
+<td>Replacements</td>
+<td>Equipment that wears out within the analysis period (pump, genset, battery, drip lines)</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tscroll"><table class="ftable">
+
+<thead>
+<tr>
+<th><strong>Component</strong></th>
+<th><strong>Typical life (years)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Borehole (well built)</td>
+<td>25+</td>
+</tr>
+<tr>
+<td>PV modules</td>
+<td>25 (output warranty)</td>
+</tr>
+<tr>
+<td>Solar pump and controller</td>
+<td>7–10</td>
+</tr>
+<tr>
+<td>Diesel genset (small, air-cooled)</td>
+<td>about 7,000 running hours</td>
+</tr>
+<tr>
+<td>Petrol pump</td>
+<td>about 2,500 running hours</td>
+</tr>
+<tr>
+<td>Plastic tanks</td>
+<td>15–20</td>
+</tr>
+<tr>
+<td>Lithium battery</td>
+<td>7–10</td>
+</tr>
+<tr>
+<td>Drip laterals</td>
+<td>5–8</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Table 17.1. Lives used in this course.</em></p>
+<h3 id="discounting">Discounting</h3>
+<p>A dollar spent in ten years is worth less to the farmer today than a dollar spent now, because today’s dollar could earn a return or pay off a loan. Future amounts are converted to present value with a discount rate r:</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.2963em;vertical-align:-0.936em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7196em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span></span></span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span><span class="tag"><span class="strut" style="height:2.2963em;vertical-align:-0.936em;"></span><span class="mord text"><span class="mord">(</span><span class="mord"><span class="mord">33</span></span><span class="mord">)</span></span></span></span></span></span></p>
+<p>This course uses a real (inflation-removed) rate of 12%. Ugandan bank prime rates rose to about 22% in late 2026 while inflation was about 5%, so a real rate in the low to mid teens reflects what money costs a farm borrower. Results are tested at 8% and 16%.</p>
+<h3 id="life-cycle-cost-and-cost-of-water">Life-cycle cost and cost of water</h3>
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">L</span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">0</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:2.2963em;vertical-align:-0.936em;"></span><span class="mop op-symbol large-op" style="position:relative;top:0em;">∑</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7196em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span></span></span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span><span class="tag"><span class="strut" style="height:2.2963em;vertical-align:-0.936em;"></span><span class="mord text"><span class="mord">(</span><span class="mord"><span class="mord">34</span></span><span class="mord">)</span></span></span></span></span></span></p>
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.4543em;vertical-align:-0.936em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.5183em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7673em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.109em;">N</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8413em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.109em;">N</span></span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span><span class="tag"><span class="strut" style="height:2.4543em;vertical-align:-0.936em;"></span><span class="mord text"><span class="mord">(</span><span class="mord"><span class="mord">35</span></span><span class="mord">)</span></span></span></span></span></span></p>
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mord mathnormal">A</span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">L</span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mpunct">,</span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">L</span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mord mathnormal" style="margin-right:0.1389em;">W</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.3324em;vertical-align:-0.9721em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">y</span><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mord mathnormal">A</span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.9721em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span><span class="tag"><span class="strut" style="height:2.3324em;vertical-align:-0.9721em;"></span><span class="mord text"><span class="mord">(</span><span class="mord"><span class="mord">36</span></span><span class="mord">)</span></span></span></span></span></span></p>
+<blockquote>
+<p><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">0</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = capital cost; <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = running cost in year t; <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = replacement in year t; N = analysis period; <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">y</span><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span> = water delivered per year (m³). At r = 12% and N = 20, CRF = 0.1339.</p>
+</blockquote>
+<p>LCOW (US&#36; per m³) is the single best number for comparing options that deliver the same water: it includes the capital, the running costs and the replacements, spread over every cubic metre.</p>
+<h3 id="is-it-worth-it-benefit-measures">Is it worth it? Benefit measures</h3>
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.2963em;vertical-align:-0.936em;"></span><span class="mop op-symbol large-op" style="position:relative;top:0em;">∑</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7196em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span></span></span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0502em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span><span class="tag"><span class="strut" style="height:2.2963em;vertical-align:-0.936em;"></span><span class="mord text"><span class="mord">(</span><span class="mord"><span class="mord">37</span></span><span class="mord">)</span></span></span></span></span></span></p>
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.3324em;vertical-align:-0.9721em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span><span class="mord mathnormal mtight">u</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">main</span><span class="mord mathnormal mtight">t</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">so</span><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">d</span><span class="mord mathnormal mtight">i</span><span class="mord mathnormal mtight">ese</span><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.9721em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span><span class="tag"><span class="strut" style="height:2.3324em;vertical-align:-0.9721em;"></span><span class="mord text"><span class="mord">(</span><span class="mord"><span class="mord">38</span></span><span class="mord">)</span></span></span></span></span></span></p>
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.363em;vertical-align:-0.936em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mopen">(</span><span class="mord mathnormal">cos</span><span class="mord mathnormal">t</span><span class="mord mathnormal">s</span><span class="mclose">)</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mopen">(</span><span class="mord mathnormal">b</span><span class="mord mathnormal">e</span><span class="mord mathnormal">n</span><span class="mord mathnormal">e</span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mord mathnormal">i</span><span class="mord mathnormal">t</span><span class="mord mathnormal">s</span><span class="mclose">)</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span><span class="tag"><span class="strut" style="height:2.363em;vertical-align:-0.936em;"></span><span class="mord text"><span class="mord">(</span><span class="mord"><span class="mord">39</span></span><span class="mord">)</span></span></span></span></span></span></p>
+<p>IRR is the discount rate at which NPV equals zero. Read the measures together:</p>
+<div class="tscroll"><table class="ftable">
+
+<thead>
+<tr>
+<th><strong>Measure</strong></th>
+<th><strong>Worth doing if</strong></th>
+<th><strong>Watch out for</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NPV</td>
+<td>NPV &gt; 0 at the chosen rate</td>
+<td>Depends heavily on the discount rate</td>
+</tr>
+<tr>
+<td>Simple payback</td>
+<td>Shorter than the life of the equipment, and short enough for the owner’s cash flow</td>
+<td>Ignores everything after payback</td>
+</tr>
+<tr>
+<td>BCR</td>
+<td>BCR &gt; 1</td>
+<td>Benefits are often the least certain numbers</td>
+</tr>
+<tr>
+<td>IRR</td>
+<td>IRR &gt; cost of borrowing</td>
+<td>Can mislead when comparing projects of very different size</td>
+</tr>
+</tbody>
+</table></div>
+<p>Equation 38 is the simple payback from the Episode 1 notes, now with numbers in Episode 21.</p>
+<h3 id="planning-prices">Planning prices</h3>
+<p>Appendix C lists every unit cost used. Always tell viewers to replace them with local quotations; prices and the exchange rate move.</p>
+<figure class="photo"><img src="/academy/from-borehole-to-solar-pump/img/84df6e7f9ae7.jpg" alt="Recap: solar against petrol pump economics" width="1400" height="788" loading="lazy"><figcaption><b>Figure 57.</b> Recap: solar against petrol pump economics</figcaption></figure>
+<h2 id="quick-check">Quick check</h2>
+<div class="qcheck"><p class="q"><b>Q.</b> What is the present value of &#36;1,000 spent in 8 years at 12%?</p><details><summary>Show answer</summary><p>&#36;1,000 / 1.12⁸ = &#36;404.</p></details></div>
+<div class="qcheck"><p class="q"><b>Q.</b> Two options deliver the same water. Option X: LCOW &#36;0.36/m³; option Y: &#36;0.81/m³. Which is cheaper over its life?</p><details><summary>Show answer</summary><p>X, even if its capital cost is higher.</p></details></div>
+
+
+<section id="practice">
+<h2>Practice quiz</h2>
+<p class="muted-note">6 questions with instant feedback, built from this episode's worked examples. Use the numbers given in each question.</p>
+<div class="panel pq" id="quiz-root"></div>
+</section>
+
+<nav class="lesson-nav">
+<a class="btn ghost" href="/academy/from-borehole-to-solar-pump/episode-16/">← Episode 16: How much water do you need? Domestic, livestock and irrigation</a>
+<a class="btn orange" href="/academy/from-borehole-to-solar-pump/episode-18/">Next: Episode 18: Scenario A: a village water supply →</a>
+</nav>
+<p class="refline">Source: Eng. Martin Ashaba, <i>From Borehole to Solar Pump</i> course book, December 2026. Prices are planning estimates in US dollars; get written quotations before quoting a client.</p>
+</article>
+</div></section>
+</main>
+<footer><div class="wrap footmain"><a class="brand brand-image" href="/" aria-label="Kinetra Engineering Solutions home"><img src="/logo.svg" alt="Kinetra Engineering Solutions — Engineering That Delivers"></a><p>Engineering That Delivers.</p><a class="ytlink" href="https://www.youtube.com/@SparkTechUg" target="_blank" rel="noopener">▶ SparkTechUg on YouTube</a><a href="#top" onclick="window.scrollTo(0,0);return false">Back to top ↑</a></div><div class="wrap footbottom"><span>© <span id="year"></span> Kinetra Engineering Solutions</span><span>Electrical • Mechanical • Energy • Water • Automation</span></div></footer>
+<a class="whatsapp-float" href="https://wa.me/256705115418?text=Hello%20Kinetra%20Engineering%20Solutions%2C%20I%20would%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noopener noreferrer" aria-label="Chat with Kinetra Engineering Solutions on WhatsApp"><span class="whatsapp-symbol" aria-hidden="true">✆</span><span>Chat on WhatsApp</span></a>
+<script>
+window.KINETRA_QUIZ = {
+"title": "From Borehole to Solar Pump, Episode 17: Costs and cost-benefit analysis in dollars",
+"url": "https://kinetra-engineering-solutions.pages.dev/academy/from-borehole-to-solar-pump/episode-17/",
+"questions": [
+{
+"type": "num",
+"q": "Present value of $1,000 spent in 8 years at 12%: 1000 ÷ 1.12⁸ (US$)?",
+"a": 404,
+"unit": "US$",
+"e": "1.12⁸ = 2.476; 1,000 ÷ 2.476 = $404.",
+"tol": 0.01
+},
+{
+"type": "mcq",
+"q": "Option X: LCOW $0.36/m³; option Y: $0.81/m³, same water. Which is cheaper over its life?",
+"o": [
+"Y",
+"X, even if its capital cost is higher",
+"They are equal",
+"Cannot tell"
+],
+"a": [
+1
+],
+"e": "LCOW spreads capital, running and replacements over every cubic metre."
+},
+{
+"type": "num",
+"q": "Capital recovery factor at r = 12%, N = 20: r(1+r)^N / ((1+r)^N − 1)?",
+"a": 0.1339,
+"unit": "",
+"e": "0.12 × 9.646 ÷ 8.646 = 0.1339.",
+"tol": 0.01
+},
+{
+"type": "num",
+"q": "LCC = $10,000 at CRF 0.1339 and 7,300 m³ a year. LCOW = LCC × CRF ÷ V (US$/m³)?",
+"a": 0.183,
+"unit": "US$/m³",
+"e": "10,000 × 0.1339 = $1,339 a year; ÷ 7,300 = $0.18 per m³.",
+"tol": 0.02
+},
+{
+"type": "mcq",
+"q": "A project is worth doing on NPV if:",
+"o": [
+"NPV < 0",
+"NPV > 0 at the chosen discount rate",
+"NPV equals the capital cost",
+"NPV > IRR"
+],
+"a": [
+1
+],
+"e": "But NPV depends heavily on the discount rate, so test 8% and 16% too."
+},
+{
+"type": "mcq",
+"q": "The main weakness of simple payback is that it:",
+"o": [
+"Is hard to calculate",
+"Ignores everything after the payback year",
+"Uses discounting",
+"Needs IRR"
+],
+"a": [
+1
+],
+"e": "Read it together with NPV and LCOW."
+}
+]
+};
+</script>
+<script src="/academy/quiz.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c9ba6150a204d418b6484aaf4686e9b"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>

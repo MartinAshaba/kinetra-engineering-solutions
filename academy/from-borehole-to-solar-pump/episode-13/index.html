@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="From Borehole to Solar Pump, Episode 13: Solar resource and PV module basics. Free notes, design equations, worked examples and quick checks.">
+<meta name="theme-color" content="#0b1f33">
+<meta property="og:title" content="Episode 13: Solar resource and PV module basics | From Borehole to Solar Pump | Kinetra Academy">
+<meta property="og:description" content="From Borehole to Solar Pump, Episode 13: Solar resource and PV module basics. Free notes, design equations, worked examples and quick checks.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kinetra-engineering-solutions.pages.dev/academy/from-borehole-to-solar-pump/episode-13/">
+<title>Episode 13: Solar resource and PV module basics | From Borehole to Solar Pump | Kinetra Academy</title>
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/academy/academy.css"><link rel="stylesheet" href="/academy/vendor/katex/katex.min.css">
+<script src="/script.js" defer></script>
+</head>
+<body>
+<header class="header"><nav class="nav wrap">
+<a class="brand brand-image" href="/" aria-label="Kinetra Engineering Solutions home"><img src="/logo.svg" alt="Kinetra Engineering Solutions — Engineering That Delivers"></a>
+<button id="menuToggle" class="menu" aria-expanded="false" aria-label="Open navigation">☰</button>
+<div id="navLinks" class="links"><a href="/#home">Home</a><a href="/#about">About</a><a href="/#services">Services</a><a href="/#projects">Our Work</a><a class="active" href="/academy/">Academy</a><a class="navcta" href="/#contact">Request a Quote ↗</a></div>
+</nav></header>
+<main>
+<section class="page-hero"><div class="grid"></div><div class="wrap">
+<p class="crumbs"><a href="/academy/">Kinetra Academy</a> / <a href="/academy/from-borehole-to-solar-pump/">From Borehole to Solar Pump</a> / Module 4</p>
+<p class="eyebrow">FROM BOREHOLE TO SOLAR PUMP · MODULE 4 · EPISODE 13</p>
+<h1>Solar resource and PV module basics</h1>
+<p class="lead">By the end, you can explain irradiance and peak sun hours, read a module data sheet, and correct output for heat.</p>
+</div></section>
+<section class="academy-main"><div class="wrap lesson">
+<aside class="toc" aria-label="On this page">
+<p class="eyebrow dark">ON THIS PAGE</p>
+<ul>
+<li><a href="#learning-objectives">Learning objectives</a></li>
+<li><a href="#teaching-content">Teaching content</a></li>
+<li><a href="#quick-check">Quick check</a></li>
+<li><a href="#practice">Practice quiz</a></li>
+</ul>
+</aside>
+<article class="notes course-book">
+<div class="epinfo"><div><span>Module</span><b>4. Energy and solar pumping</b></div><div><span>Video length</span><b>14 min</b></div><div><span>Builds on</span><b>Episode 12</b></div><a class="btn yt" href="https://www.youtube.com/playlist?list=PLDSAGM8DLriQ" target="_blank" rel="noopener">▶ Watch the playlist</a></div>
+
+<h2 id="learning-objectives">Learning objectives</h2>
+<ul>
+<li><p>Explain irradiance (W/m²), insolation (kWh/m²/day) and peak sun hours.</p></li>
+<li><p>Choose tilt and orientation near the equator.</p></li>
+<li><p>Read a PV data sheet: STC power, Vmp, Imp, Voc, Isc and temperature coefficients.</p></li>
+<li><p>Correct power for cell temperature.</p></li>
+</ul>
+<h2 id="teaching-content">Teaching content</h2>
+<h3 id="peak-sun-hours">Peak sun hours</h3>
+<p>Irradiance is instantaneous solar power on a surface (W/m²); about 1,000 W/m² at noon on a clear day. Insolation is its total over a day (kWh/m²/day). Peak sun hours (PSH) express that total as hours at 1,000 W/m²: 5 kWh/m²/day = 5 PSH. Uganda averages a little over 5 kWh/m²/day; the course uses 5.0 as a cautious design value. For a real design, use the worst month at the site from a solar database (for example the free Global Solar Atlas or PVGIS).</p>
+<figure class="photo"><img src="/academy/from-borehole-to-solar-pump/img/ee832597ecc7.jpg" alt="Solar modules on a roof" width="1080" height="1440" loading="lazy"><figcaption><b>Figure 47.</b> Solar modules on a roof</figcaption></figure>
+<h3 id="tilt-and-orientation">Tilt and orientation</h3>
+<p>Uganda straddles the equator, so the sun passes nearly overhead. A tilt of 10–15° lets rain wash dust off. North of the equator face the modules roughly south; south of it, roughly north. Shade matters far more than small tilt errors: a shadow over a few cells can cut a whole string’s output, so keep arrays clear of trees, tanks and towers from about 8 a.m. to 4 p.m.</p>
+<h3 id="reading-the-data-sheet">Reading the data sheet</h3>
+<div class="tscroll"><table class="ftable">
+
+<thead>
+<tr>
+<th><strong>Parameter</strong></th>
+<th><strong>Meaning</strong></th>
+<th><strong>Example 400 W module</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pmax (STC)</td>
+<td>Power at 1,000 W/m² and 25 °C cell temperature</td>
+<td>400 W</td>
+</tr>
+<tr>
+<td>Vmp / Imp</td>
+<td>Voltage and current at maximum power</td>
+<td>37.5 V / 10.67 A</td>
+</tr>
+<tr>
+<td>Voc</td>
+<td>Open-circuit voltage; sets maximum string voltage</td>
+<td>45.3 V</td>
+</tr>
+<tr>
+<td>Temperature coefficient of Pmax</td>
+<td>Power change per °C above 25 °C</td>
+<td>-0.35%/°C</td>
+</tr>
+<tr>
+<td>Temperature coefficient of Voc</td>
+<td>Voltage change per °C</td>
+<td>-0.28%/°C</td>
+</tr>
+<tr>
+<td>NOCT</td>
+<td>Cell temperature at 800 W/m², 20 °C air, 1 m/s wind</td>
+<td>45 °C</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="correcting-for-heat">Correcting for heat</h3>
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">c</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">a</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:2.0463em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">800</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.109em;">N</span><span class="mord mathnormal mtight" style="margin-right:0.0278em;">O</span><span class="mord mathnormal mtight" style="margin-right:0.0715em;">C</span><span class="mord mathnormal mtight" style="margin-right:0.1389em;">T</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">20</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mord mathnormal">G</span></span><span class="tag"><span class="strut" style="height:2.0463em;vertical-align:-0.686em;"></span><span class="mord text"><span class="mord">(</span><span class="mord"><span class="mord">23</span></span><span class="mord">)</span></span></span></span></span></span></p>
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.1389em;">T</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0556em;">γ</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">c</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">25</span><span class="mclose delimcenter" style="top:0em;">)</span></span></span><span class="tag"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">(</span><span class="mord"><span class="mord">24</span></span><span class="mord">)</span></span></span></span></span></span></p>
+<p>On a 28 °C day at G = 1,000 W/m²: <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">c</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = 28 + (45 − 20)/800 × 1000 = 59.2 °C, and <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.1389em;">T</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = 1 − 0.0035 × (59.2 − 25) = 0.880. The module loses about 12% of its power at noon from heat alone. This, with dust and wiring losses, is why the design derating factor is 0.8.</p>
+<figure class="photo"><img src="/academy/from-borehole-to-solar-pump/img/6c6ed94192f2.jpg" alt="Recap: the parts of a solar pumping system" width="1400" height="788" loading="lazy"><figcaption><b>Figure 48.</b> Recap: the parts of a solar pumping system</figcaption></figure>
+<h2 id="quick-check">Quick check</h2>
+<div class="qcheck"><p class="q"><b>Q.</b> A site receives 5.5 kWh/m²/day. How many peak sun hours is that?</p><details><summary>Show answer</summary><p>5.5 PSH.</p></details></div>
+<div class="qcheck"><p class="q"><b>Q.</b> Why does a hot module produce less power?</p><details><summary>Show answer</summary><p>Cell voltage falls as temperature rises, so power falls by roughly 0.3–0.4% per °C.</p></details></div>
+
+
+<section id="practice">
+<h2>Practice quiz</h2>
+<p class="muted-note">6 questions with instant feedback, built from this episode's worked examples. Use the numbers given in each question.</p>
+<div class="panel pq" id="quiz-root"></div>
+</section>
+
+<nav class="lesson-nav">
+<a class="btn ghost" href="/academy/from-borehole-to-solar-pump/episode-12/">← Episode 12: Energy for pumping: human, wind, hydram, fuel, grid and solar</a>
+<a class="btn orange" href="/academy/from-borehole-to-solar-pump/episode-14/">Next: Episode 14: Designing the solar pumping system →</a>
+</nav>
+<p class="refline">Source: Eng. Martin Ashaba, <i>From Borehole to Solar Pump</i> course book, December 2026. Prices are planning estimates in US dollars; get written quotations before quoting a client.</p>
+</article>
+</div></section>
+</main>
+<footer><div class="wrap footmain"><a class="brand brand-image" href="/" aria-label="Kinetra Engineering Solutions home"><img src="/logo.svg" alt="Kinetra Engineering Solutions — Engineering That Delivers"></a><p>Engineering That Delivers.</p><a class="ytlink" href="https://www.youtube.com/@SparkTechUg" target="_blank" rel="noopener">▶ SparkTechUg on YouTube</a><a href="#top" onclick="window.scrollTo(0,0);return false">Back to top ↑</a></div><div class="wrap footbottom"><span>© <span id="year"></span> Kinetra Engineering Solutions</span><span>Electrical • Mechanical • Energy • Water • Automation</span></div></footer>
+<a class="whatsapp-float" href="https://wa.me/256705115418?text=Hello%20Kinetra%20Engineering%20Solutions%2C%20I%20would%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noopener noreferrer" aria-label="Chat with Kinetra Engineering Solutions on WhatsApp"><span class="whatsapp-symbol" aria-hidden="true">✆</span><span>Chat on WhatsApp</span></a>
+<script>
+window.KINETRA_QUIZ = {
+"title": "From Borehole to Solar Pump, Episode 13: Solar resource and PV module basics",
+"url": "https://kinetra-engineering-solutions.pages.dev/academy/from-borehole-to-solar-pump/episode-13/",
+"questions": [
+{
+"type": "num",
+"q": "A site receives 5.5 kWh/m²/day. How many peak sun hours is that?",
+"a": 5.5,
+"unit": "h",
+"e": "PSH = daily insolation ÷ 1 kW/m²."
+},
+{
+"type": "mcq",
+"q": "Why does a hot module produce less power?",
+"o": [
+"The glass blocks light",
+"Cell voltage falls as temperature rises, about 0.3–0.4% power per °C",
+"Current falls to zero",
+"The inverter shuts down"
+],
+"a": [
+1
+],
+"e": "That is why the temperature coefficient of Pmax is negative."
+},
+{
+"type": "num",
+"q": "Cell temperature Tc = Ta + (NOCT − 20)/800 × G with Ta = 28 °C, NOCT = 45 °C, G = 1000 W/m². Find Tc (°C).",
+"a": 59.25,
+"unit": "°C",
+"e": "28 + 25/800 × 1000 = 59.25 °C.",
+"tol": 0.01
+},
+{
+"type": "num",
+"q": "Heat factor fT = 1 + γ(Tc − 25) with γ = −0.0035 and Tc = 59.2 °C. Find fT.",
+"a": 0.88,
+"unit": "",
+"e": "1 − 0.0035 × 34.2 = 0.880: about 12% lost to heat.",
+"tol": 0.01
+},
+{
+"type": "mcq",
+"q": "A sensible tilt for modules in Uganda is:",
+"o": [
+"0° (flat)",
+"10–15°",
+"45°",
+"90°"
+],
+"a": [
+1
+],
+"e": "Near the equator a small tilt is enough, and lets rain wash dust off."
+},
+{
+"type": "mcq",
+"q": "Which matters more for output: small tilt errors or shade?",
+"o": [
+"Small tilt errors",
+"Shade: a shadow over a few cells can cut a whole string",
+"Neither",
+"They are equal"
+],
+"a": [
+1
+],
+"e": "Keep arrays clear of shade from about 8 a.m. to 4 p.m."
+}
+]
+};
+</script>
+<script src="/academy/quiz.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c9ba6150a204d418b6484aaf4686e9b"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>

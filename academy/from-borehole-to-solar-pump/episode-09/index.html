@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="From Borehole to Solar Pump, Episode 9: Pump types: handpumps, submersibles, surface pumps and more. Free notes, design equations, worked examples and quick checks.">
+<meta name="theme-color" content="#0b1f33">
+<meta property="og:title" content="Episode 9: Pump types: handpumps, submersibles, surface pumps and more | From Borehole to Solar Pump | Kinetra Academy">
+<meta property="og:description" content="From Borehole to Solar Pump, Episode 9: Pump types: handpumps, submersibles, surface pumps and more. Free notes, design equations, worked examples and quick checks.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kinetra-engineering-solutions.pages.dev/academy/from-borehole-to-solar-pump/episode-09/">
+<title>Episode 9: Pump types: handpumps, submersibles, surface pumps and more | From Borehole to Solar Pump | Kinetra Academy</title>
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/academy/academy.css"><link rel="stylesheet" href="/academy/vendor/katex/katex.min.css">
+<script src="/script.js" defer></script>
+</head>
+<body>
+<header class="header"><nav class="nav wrap">
+<a class="brand brand-image" href="/" aria-label="Kinetra Engineering Solutions home"><img src="/logo.svg" alt="Kinetra Engineering Solutions — Engineering That Delivers"></a>
+<button id="menuToggle" class="menu" aria-expanded="false" aria-label="Open navigation">☰</button>
+<div id="navLinks" class="links"><a href="/#home">Home</a><a href="/#about">About</a><a href="/#services">Services</a><a href="/#projects">Our Work</a><a class="active" href="/academy/">Academy</a><a class="navcta" href="/#contact">Request a Quote ↗</a></div>
+</nav></header>
+<main>
+<section class="page-hero"><div class="grid"></div><div class="wrap">
+<p class="crumbs"><a href="/academy/">Kinetra Academy</a> / <a href="/academy/from-borehole-to-solar-pump/">From Borehole to Solar Pump</a> / Module 3</p>
+<p class="eyebrow">FROM BOREHOLE TO SOLAR PUMP · MODULE 3 · EPISODE 9</p>
+<h1>Pump types: handpumps, submersibles, surface pumps and more</h1>
+<p class="lead">By the end, you can pick a pump family for a given head, flow and energy source.</p>
+</div></section>
+<section class="academy-main"><div class="wrap lesson">
+<aside class="toc" aria-label="On this page">
+<p class="eyebrow dark">ON THIS PAGE</p>
+<ul>
+<li><a href="#learning-objectives">Learning objectives</a></li>
+<li><a href="#teaching-content">Teaching content</a></li>
+<li><a href="#quick-check">Quick check</a></li>
+<li><a href="#practice">Practice quiz</a></li>
+</ul>
+</aside>
+<article class="notes course-book">
+<div class="epinfo"><div><span>Module</span><b>3. Pumps and hydraulics</b></div><div><span>Video length</span><b>15 min</b></div><div><span>Builds on</span><b>Episodes 3, 8</b></div><a class="btn yt" href="https://www.youtube.com/playlist?list=PLDSAGM8DLriQ" target="_blank" rel="noopener">▶ Watch the playlist</a></div>
+
+<h2 id="learning-objectives">Learning objectives</h2>
+<ul>
+<li><p>Separate positive-displacement pumps from rotodynamic (centrifugal) pumps.</p></li>
+<li><p>Know the handpumps used in Uganda and their depth limits.</p></li>
+<li><p>Explain how a multistage submersible builds head.</p></li>
+<li><p>Know where helical-rotor, surface, treadle, rope and ram pumps fit.</p></li>
+</ul>
+<h2 id="teaching-content">Teaching content</h2>
+<h3 id="two-families">Two families</h3>
+<ul>
+<li><p><strong>Positive displacement</strong> (piston, diaphragm, helical rotor or progressive cavity, rope pump): traps a fixed volume and pushes it out each cycle. Flow stays nearly constant as head rises, so these suit high head and low flow, and they keep pumping at low power, which suits small solar systems.</p></li>
+<li><p><strong>Rotodynamic</strong> (centrifugal surface pumps, multistage submersibles): a spinning impeller adds velocity, which the casing turns into pressure. Flow falls as head rises (Episode 10). They suit medium to large flows and are the most common motorised borehole pumps.</p></li>
+</ul>
+<figure class="photo"><img src="/academy/from-borehole-to-solar-pump/img/c0fa6566c7fe.jpg" alt="How a centrifugal (rotodynamic) pump works" width="1400" height="787" loading="lazy"><figcaption><b>Figure 32.</b> How a centrifugal (rotodynamic) pump works</figcaption></figure>
+<figure class="photo"><img src="/academy/from-borehole-to-solar-pump/img/f89dafe87532.jpg" alt="Pumps from our sites: treadle pump (positive displacement), petrol engine pump (surface centrifugal), a small submersible ready to go down the hole, and a multistage pump end" width="1400" height="459" loading="lazy"><figcaption><b>Figure 33.</b> Pumps from our sites: treadle pump (positive displacement), petrol engine pump (surface centrifugal), a small submersible ready to go down the hole, and a multistage pump end</figcaption></figure>
+<h3 id="handpumps-in-uganda">Handpumps in Uganda</h3>
+<p>Uganda’s standard handpumps are the U2 and U3 (based on the India Mark II and III), with modified versions for deeper water. They are piston pumps: a rod string lifts a piston in a cylinder set below the water level. As a guide, deep-well handpumps work well to roughly 45–50 m of lift, with output falling as depth rises; one handpump is planned for about 300 people (Episode 18). Their weak points are rod and rising-main joints and seals, which is why community repair arrangements matter.</p>
+<h3 id="multistage-submersibles">Multistage submersibles</h3>
+<p>A submersible has the motor at the bottom and a stack of identical stages above it. Each stage adds about the same head, so total head is roughly the number of stages times the head per stage at the operating flow:</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">p</span><span class="mord mathnormal mtight">u</span><span class="mord mathnormal mtight">m</span><span class="mord mathnormal mtight">p</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.5945em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">s</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.9805em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">s</span><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span><span class="mord mathnormal mtight">e</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span><span class="tag"><span class="strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mord text"><span class="mord">(</span><span class="mord"><span class="mord">10</span></span><span class="mord">)</span></span></span></span></span></span></p>
+<p>If one stage gives about 5 m at the series-farm flow, 50 m of head needs 10 stages; manufacturers add a stage or two of margin. Always choose from the published curve, not from this rule.</p>
+<div class="tscroll"><table class="ftable">
+
+<thead>
+<tr>
+<th><strong>Pump type</strong></th>
+<th><strong>Head range</strong></th>
+<th><strong>Flow range</strong></th>
+<th><strong>Energy</strong></th>
+<th><strong>Where it fits</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rope pump</td>
+<td>Up to about 20–35 m</td>
+<td>Low</td>
+<td>Human</td>
+<td>Household and shallow wells</td>
+</tr>
+<tr>
+<td>Treadle pump</td>
+<td>Suction up to about 6–7 m</td>
+<td>Low to medium</td>
+<td>Human</td>
+<td>Small gardens beside surface water</td>
+</tr>
+<tr>
+<td>Deep-well handpump</td>
+<td>Up to about 45–50 m (more with extra-deep models)</td>
+<td>About 0.5–1 m³/h</td>
+<td>Human</td>
+<td>Community water points</td>
+</tr>
+<tr>
+<td>Helical rotor (progressive cavity)</td>
+<td>High, up to 100 m+</td>
+<td>Low</td>
+<td>Solar DC</td>
+<td>Low-yield deep boreholes, livestock</td>
+</tr>
+<tr>
+<td>Multistage submersible</td>
+<td>Up to 200 m+</td>
+<td>Medium to high</td>
+<td>Solar, grid, genset</td>
+<td>Most motorised boreholes</td>
+</tr>
+<tr>
+<td>Surface centrifugal</td>
+<td>Suction about 6–7 m; delivery tens of metres</td>
+<td>Medium to high</td>
+<td>Solar, grid, petrol, diesel</td>
+<td>Rivers, dams, shallow wells, boosting</td>
+</tr>
+<tr>
+<td>Hydraulic ram</td>
+<td>Up to roughly 10–30 times the supply fall</td>
+<td>Low</td>
+<td>Falling water</td>
+<td>Streams with a fall, no fuel at all</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="photo"><img src="/academy/from-borehole-to-solar-pump/img/f40c523754da.jpg" alt="Nameplate of a Speroni SP 50-20 submersible pump: 1.1 kW, 2850 rpm, H 60–131 m, Q 15–50 L/min" width="1400" height="1218" loading="lazy"><figcaption><b>Figure 34.</b> Nameplate of a Speroni SP 50-20 submersible pump: 1.1 kW, 2850 rpm, H 60–131 m, Q 15–50 L/min</figcaption></figure>
+<figure class="photo"><img src="/academy/from-borehole-to-solar-pump/img/e2d119f8f7f9.jpg" alt="Recap: pump types and how they work" width="1400" height="788" loading="lazy"><figcaption><b>Figure 35.</b> Recap: pump types and how they work</figcaption></figure>
+<h2 id="quick-check">Quick check</h2>
+<div class="qcheck"><p class="q"><b>Q.</b> Which pump family keeps flow nearly constant as head rises?</p><details><summary>Show answer</summary><p>Positive-displacement pumps.</p></details></div>
+<div class="qcheck"><p class="q"><b>Q.</b> Roughly how many stages are needed for 60 m of head at 6 m per stage?</p><details><summary>Show answer</summary><p>About 10, plus a stage of margin; confirm on the curve.</p></details></div>
+
+
+<section id="practice">
+<h2>Practice quiz</h2>
+<p class="muted-note">6 questions with instant feedback, built from this episode's worked examples. Use the numbers given in each question.</p>
+<div class="panel pq" id="quiz-root"></div>
+</section>
+
+<nav class="lesson-nav">
+<a class="btn ghost" href="/academy/from-borehole-to-solar-pump/episode-08/">← Episode 8: Pump testing: drawdown, recovery and safe yield</a>
+<a class="btn orange" href="/academy/from-borehole-to-solar-pump/episode-10/">Next: Episode 10: Pump curves, system curves and the duty point →</a>
+</nav>
+<p class="refline">Source: Eng. Martin Ashaba, <i>From Borehole to Solar Pump</i> course book, December 2026. Prices are planning estimates in US dollars; get written quotations before quoting a client.</p>
+</article>
+</div></section>
+</main>
+<footer><div class="wrap footmain"><a class="brand brand-image" href="/" aria-label="Kinetra Engineering Solutions home"><img src="/logo.svg" alt="Kinetra Engineering Solutions — Engineering That Delivers"></a><p>Engineering That Delivers.</p><a class="ytlink" href="https://www.youtube.com/@SparkTechUg" target="_blank" rel="noopener">▶ SparkTechUg on YouTube</a><a href="#top" onclick="window.scrollTo(0,0);return false">Back to top ↑</a></div><div class="wrap footbottom"><span>© <span id="year"></span> Kinetra Engineering Solutions</span><span>Electrical • Mechanical • Energy • Water • Automation</span></div></footer>
+<a class="whatsapp-float" href="https://wa.me/256705115418?text=Hello%20Kinetra%20Engineering%20Solutions%2C%20I%20would%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noopener noreferrer" aria-label="Chat with Kinetra Engineering Solutions on WhatsApp"><span class="whatsapp-symbol" aria-hidden="true">✆</span><span>Chat on WhatsApp</span></a>
+<script>
+window.KINETRA_QUIZ = {
+"title": "From Borehole to Solar Pump, Episode 9: Pump types: handpumps, submersibles, surface pumps and more",
+"url": "https://kinetra-engineering-solutions.pages.dev/academy/from-borehole-to-solar-pump/episode-09/",
+"questions": [
+{
+"type": "mcq",
+"q": "Which pump family keeps flow nearly constant as head rises?",
+"o": [
+"Rotodynamic (centrifugal)",
+"Positive displacement",
+"Hydraulic ram",
+"Surface centrifugal"
+],
+"a": [
+1
+],
+"e": "Each cycle traps and pushes a fixed volume, so flow hardly changes with head."
+},
+{
+"type": "num",
+"q": "About how many stages give 60 m of head at 6 m per stage (before margin)?",
+"a": 10,
+"unit": "stages",
+"e": "60 ÷ 6 = 10; add a stage of margin and confirm on the curve."
+},
+{
+"type": "mcq",
+"q": "Roughly how many people is one deep-well handpump planned for?",
+"o": [
+"50",
+"300",
+"1,000",
+"3,000"
+],
+"a": [
+1
+],
+"e": "About 300 people per handpump."
+},
+{
+"type": "mcq",
+"q": "Uganda's standard handpumps, the U2 and U3, are:",
+"o": [
+"Centrifugal pumps",
+"Piston pumps on a rod string",
+"Rope pumps",
+"Helical rotor pumps"
+],
+"a": [
+1
+],
+"e": "Based on the India Mark II and III; a rod lifts a piston set below the water level."
+},
+{
+"type": "mcq",
+"q": "Which pump suits a low-yield deep borehole on a small solar array?",
+"o": [
+"Surface centrifugal",
+"Helical rotor (progressive cavity)",
+"Treadle pump",
+"Hydraulic ram"
+],
+"a": [
+1
+],
+"e": "High head, low flow, and it keeps pumping at low power."
+},
+{
+"type": "mcq",
+"q": "A hydraulic ram pump is powered by:",
+"o": [
+"Solar panels",
+"Falling water",
+"Diesel",
+"Human effort"
+],
+"a": [
+1
+],
+"e": "It lifts part of a stream's flow using the energy of the rest falling through a drop."
+}
+]
+};
+</script>
+<script src="/academy/quiz.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c9ba6150a204d418b6484aaf4686e9b"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>

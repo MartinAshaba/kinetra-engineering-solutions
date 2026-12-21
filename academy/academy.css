@@ -210,3 +210,23 @@ td code,p code,li code{font:0.92em ui-monospace,Consolas,monospace;background:#e
 .ytlink:hover{text-decoration:underline}
 @media(max-width:700px){.btn.yt{margin:10px 0 0 0}}
 .katex-display{overflow-x:auto;overflow-y:hidden;max-width:100%;padding:2px 0}
+
+/* From Borehole to Solar Pump course book */
+.course-book .tscroll{overflow-x:auto;margin:10px 0 18px}
+.course-book .tscroll .ftable{min-width:560px}
+.course-book .ftable td p,.course-book .ftable th p{margin:0}
+.course-book figure.photo{margin:18px 0 22px}
+.course-book figure.photo img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid var(--line)}
+.course-book figure.photo figcaption{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.5}
+.course-book .callout .ctitle{margin:0 0 4px}
+.course-book .callout p:last-child{margin-bottom:0}
+.course-book .qcheck{border:1px solid var(--line);background:#fff;border-radius:6px;padding:14px 16px;margin:12px 0}
+.course-book .qcheck .q{margin:0 0 8px}
+.course-book .qcheck summary{cursor:pointer;color:var(--teal);font-weight:700;font-size:14px}
+.course-book .qcheck details p{margin:8px 0 0}
+.course-book li p{margin:0 0 4px}
+.epinfo{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;background:var(--pale);border:1px solid var(--line);border-radius:6px;padding:14px 18px;margin:0 0 18px}
+.epinfo div{display:flex;flex-direction:column;font-size:14px}
+.epinfo span{font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
+.epinfo b{color:var(--navy)}
+.epinfo .btn.yt{margin-left:auto;width:auto}

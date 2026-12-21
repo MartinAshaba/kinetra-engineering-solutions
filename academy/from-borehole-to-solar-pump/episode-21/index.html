@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="From Borehole to Solar Pump, Episode 21: Scenario D: the series farm (home, cattle and crops together). Free notes, design equations, worked examples and quick checks.">
+<meta name="theme-color" content="#0b1f33">
+<meta property="og:title" content="Episode 21: Scenario D: the series farm (home, cattle and crops together) | From Borehole to Solar Pump | Kinetra Academy">
+<meta property="og:description" content="From Borehole to Solar Pump, Episode 21: Scenario D: the series farm (home, cattle and crops together). Free notes, design equations, worked examples and quick checks.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kinetra-engineering-solutions.pages.dev/academy/from-borehole-to-solar-pump/episode-21/">
+<title>Episode 21: Scenario D: the series farm (home, cattle and crops together) | From Borehole to Solar Pump | Kinetra Academy</title>
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/academy/academy.css"><link rel="stylesheet" href="/academy/vendor/katex/katex.min.css">
+<script src="/script.js" defer></script>
+</head>
+<body>
+<header class="header"><nav class="nav wrap">
+<a class="brand brand-image" href="/" aria-label="Kinetra Engineering Solutions home"><img src="/logo.svg" alt="Kinetra Engineering Solutions — Engineering That Delivers"></a>
+<button id="menuToggle" class="menu" aria-expanded="false" aria-label="Open navigation">☰</button>
+<div id="navLinks" class="links"><a href="/#home">Home</a><a href="/#about">About</a><a href="/#services">Services</a><a href="/#projects">Our Work</a><a class="active" href="/academy/">Academy</a><a class="navcta" href="/#contact">Request a Quote ↗</a></div>
+</nav></header>
+<main>
+<section class="page-hero"><div class="grid"></div><div class="wrap">
+<p class="crumbs"><a href="/academy/">Kinetra Academy</a> / <a href="/academy/from-borehole-to-solar-pump/">From Borehole to Solar Pump</a> / Module 6</p>
+<p class="eyebrow">FROM BOREHOLE TO SOLAR PUMP · MODULE 6 · EPISODE 21</p>
+<h1>Scenario D: the series farm (home, cattle and crops together)</h1>
+<p class="lead">By the end, you can cost the series farm (home, cattle and one acre together) on solar, diesel and grid, and decide whether to switch from diesel.</p>
+</div></section>
+<section class="academy-main"><div class="wrap lesson">
+<aside class="toc" aria-label="On this page">
+<p class="eyebrow dark">ON THIS PAGE</p>
+<ul>
+<li><a href="#learning-objectives">Learning objectives</a></li>
+<li><a href="#design-recap-from-the-episode-1-notes">Design recap (from the Episode 1 notes)</a></li>
+<li><a href="#solar-diesel-or-grid">Solar, diesel or grid?</a></li>
+<li><a href="#should-the-farmer-switch-from-diesel">Should the farmer switch from diesel?</a></li>
+<li><a href="#the-four-scenarios-side-by-side">The four scenarios side by side</a></li>
+<li><a href="#quick-check">Quick check</a></li>
+<li><a href="#practice">Practice quiz</a></li>
+</ul>
+</aside>
+<article class="notes course-book">
+<div class="epinfo"><div><span>Module</span><b>6. Design scenarios</b></div><div><span>Video length</span><b>20 min</b></div><div><span>Builds on</span><b>All earlier episodes and the Episode 1 design notes</b></div><a class="btn yt" href="https://www.youtube.com/playlist?list=PLDSAGM8DLriQ" target="_blank" rel="noopener">▶ Watch the playlist</a></div>
+
+<h2 id="learning-objectives">Learning objectives</h2>
+<ul>
+<li><p>Combine domestic, livestock and irrigation demand into one design.</p></li>
+<li><p>Compare solar, diesel and grid on cost of water.</p></li>
+<li><p>Calculate the payback and NPV of replacing an existing diesel pump with solar.</p></li>
+<li><p>Test the decision with a sensitivity analysis.</p></li>
+</ul>
+<h2 id="design-recap-from-the-episode-1-notes">Design recap (from the Episode 1 notes)</h2>
+<div class="tscroll"><table class="ftable">
+
+<thead>
+<tr>
+<th><strong>Quantity</strong></th>
+<th><strong>Value</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Daily demand</td>
+<td>20.07 ≈ 20 m³/day</td>
+</tr>
+<tr>
+<td>Average pumping rate</td>
+<td>3.33 m³/h over 6 h</td>
+</tr>
+<tr>
+<td>Friction (40 mm)</td>
+<td>1.58 m; velocity 0.74 m/s</td>
+</tr>
+<tr>
+<td>Total dynamic head</td>
+<td>50 m</td>
+</tr>
+<tr>
+<td>Hydraulic energy</td>
+<td>2.73 kWh/day; hydraulic power 454 W</td>
+</tr>
+<tr>
+<td>Array</td>
+<td>1.51 kWp → 4 × 400 W = 1.6 kWp</td>
+</tr>
+<tr>
+<td>Pump</td>
+<td>1.1 kW submersible, set at about 50 m</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>20 m³ on a 5 m stand</td>
+</tr>
+</tbody>
+</table></div>
+<p>All values match the Episode 1 design notes; the pump test in Episode 8 confirms the 3 m drawdown.</p>
+<figure class="photo"><img src="/academy/from-borehole-to-solar-pump/img/1bdc9b724cf6.jpg" alt="Project D: the series farm" width="1400" height="787" loading="lazy"><figcaption><b>Figure 61.</b> Project D: the series farm</figcaption></figure>
+<h2 id="solar-diesel-or-grid">Solar, diesel or grid?</h2>
+<div class="tscroll"><table class="ftable">
+
+<thead>
+<tr>
+<th><strong>Item</strong></th>
+<th><strong>Solar</strong></th>
+<th><strong>Diesel</strong></th>
+<th><strong>Grid</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Siting survey</td>
+<td>&#36;550</td>
+<td>&#36;550</td>
+<td>&#36;550</td>
+</tr>
+<tr>
+<td>Permits and fees</td>
+<td>&#36;100</td>
+<td>&#36;100</td>
+<td>&#36;100</td>
+</tr>
+<tr>
+<td>Borehole drilling and construction</td>
+<td>&#36;6,480</td>
+<td>&#36;6,480</td>
+<td>&#36;6,480</td>
+</tr>
+<tr>
+<td>Pumping test</td>
+<td>&#36;500</td>
+<td>&#36;500</td>
+<td>&#36;500</td>
+</tr>
+<tr>
+<td>Water quality test</td>
+<td>&#36;150</td>
+<td>&#36;150</td>
+<td>&#36;150</td>
+</tr>
+<tr>
+<td>PV modules</td>
+<td>&#36;400</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td>PV mounting structure</td>
+<td>&#36;240</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td>DC cabling, isolator, surge protection, earthing</td>
+<td>&#36;350</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Pump (and controller)</td>
+<td>&#36;1,700</td>
+<td>&#36;900</td>
+<td>&#36;1,100</td>
+</tr>
+<tr>
+<td>Drop pipe and submersible cable</td>
+<td>&#36;325</td>
+<td>&#36;325</td>
+<td>&#36;325</td>
+</tr>
+<tr>
+<td>Storage tanks</td>
+<td>&#36;1,500</td>
+<td>&#36;1,500</td>
+<td>&#36;1,500</td>
+</tr>
+<tr>
+<td>Tank tower</td>
+<td>&#36;3,200</td>
+<td>&#36;3,200</td>
+<td>&#36;3,200</td>
+</tr>
+<tr>
+<td>Rising main (supply and lay)</td>
+<td>&#36;414</td>
+<td>&#36;414</td>
+<td>&#36;414</td>
+</tr>
+<tr>
+<td>Diesel generator</td>
+<td>–</td>
+<td>&#36;1,600</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Pump house / genset shelter</td>
+<td>–</td>
+<td>&#36;600</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Grid connection</td>
+<td>–</td>
+<td>–</td>
+<td>&#36;1,200</td>
+</tr>
+<tr>
+<td>Installation and transport</td>
+<td>&#36;302</td>
+<td>&#36;282</td>
+<td>&#36;142</td>
+</tr>
+<tr>
+<td>Contingency (10%)</td>
+<td>&#36;1,621</td>
+<td>&#36;1,660</td>
+<td>&#36;1,566</td>
+</tr>
+<tr>
+<td><strong>Total capital cost</strong></td>
+<td><strong>&#36;17,832</strong></td>
+<td><strong>&#36;18,262</strong></td>
+<td><strong>&#36;17,228</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Table 21.1. Capital cost of a new system (US&#36;). The grid option assumes a line within about 100 m.</em></p>
+<div class="tscroll"><table class="ftable">
+
+<thead>
+<tr>
+<th><strong>Measure</strong></th>
+<th><strong>Solar</strong></th>
+<th><strong>Diesel</strong></th>
+<th><strong>Grid</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Capital cost</td>
+<td>&#36;17,832</td>
+<td>&#36;18,262</td>
+<td>&#36;17,228</td>
+</tr>
+<tr>
+<td>Annual running cost (fuel, O&amp;M, staff)</td>
+<td>&#36;100</td>
+<td>&#36;2,887</td>
+<td>&#36;365</td>
+</tr>
+<tr>
+<td>Replacements within 20 years</td>
+<td>yr 8: &#36;1,700; yr 16: &#36;1,700</td>
+<td>yr 3: &#36;1,600; yr 6: &#36;1,600; yr 8: &#36;900; yr 9: &#36;1,600; yr 12: &#36;1,600; yr 15: &#36;1,600; yr 16: &#36;900; yr 18: &#36;1,600</td>
+<td>yr 8: &#36;1,100; yr 16: &#36;1,100</td>
+</tr>
+<tr>
+<td>Present value of running costs</td>
+<td>&#36;750</td>
+<td>&#36;21,563</td>
+<td>&#36;2,730</td>
+</tr>
+<tr>
+<td>Present value of replacements</td>
+<td>&#36;964</td>
+<td>&#36;3,948</td>
+<td>&#36;624</td>
+</tr>
+<tr>
+<td><strong>Life-cycle cost (LCC)</strong></td>
+<td><strong>&#36;19,545</strong></td>
+<td><strong>&#36;43,772</strong></td>
+<td><strong>&#36;20,581</strong></td>
+</tr>
+<tr>
+<td>Equivalent annual cost (EAC)</td>
+<td>&#36;2,617</td>
+<td>&#36;5,860</td>
+<td>&#36;2,755</td>
+</tr>
+<tr>
+<td><strong>Cost of water (LCOW), 7,300 m³/yr</strong></td>
+<td><strong>&#36;0.36/m³</strong></td>
+<td><strong>&#36;0.80/m³</strong></td>
+<td><strong>&#36;0.38/m³</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Table 21.2. Life-cycle comparison, 20 years at 12%.</em></p>
+<p>For a new system, solar and grid cost much the same over 20 years (&#36;0.36 and &#36;0.38 per m³), and diesel costs more than twice as much (&#36;0.80/m³). Grid wins only if the line is already close and supply is reliable in the day; the connection cost and outages quickly tip it back to solar.</p>
+<h2 id="should-the-farmer-switch-from-diesel">Should the farmer switch from diesel?</h2>
+<p>The farmer already owns the borehole, tanks and a diesel genset. Switching means buying the solar kit (modules, mounting, cabling, pump, controller, drop pipe and installation) for about &#36;3,317. Yearly running cost falls from &#36;2,887 (fuel &#36;2,120 for 1,216 L, plus genset servicing) to &#36;100, a saving of &#36;2,786 a year.</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.2019em;vertical-align:-0.8804em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">786</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">3</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">317</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.8804em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">1.2</span><span class="mspace"> </span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mord mathnormal">e</span><span class="mord mathnormal">a</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mord mathnormal">s</span></span></span></span></span></p>
+<p>Counting the genset replacements that are also avoided, the switch has an NPV of &#36;20,481 over 20 years and an IRR of about 91%. For a farmer buying new, the solar kit costs only about &#36;209 more than a diesel kit (&#36;3,108), so it pays back in weeks.</p>
+<div class="tscroll"><table class="ftable">
+
+<thead>
+<tr>
+<th><strong>Case</strong></th>
+<th><strong>Solar LCOW (US&#36;/m³)</strong></th>
+<th><strong>Diesel LCOW (US&#36;/m³)</strong></th>
+<th><strong>Payback of switching (yr)</strong></th>
+<th><strong>NPV of switching (US&#36;)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base case</td>
+<td>0.36</td>
+<td>0.80</td>
+<td>1.2</td>
+<td>&#36;20,481</td>
+</tr>
+<tr>
+<td>Diesel price -30%</td>
+<td>0.36</td>
+<td>0.72</td>
+<td>1.5</td>
+<td>&#36;15,730</td>
+</tr>
+<tr>
+<td>Diesel price +30%</td>
+<td>0.36</td>
+<td>0.89</td>
+<td>1.0</td>
+<td>&#36;25,232</td>
+</tr>
+<tr>
+<td>Discount rate 8%</td>
+<td>0.28</td>
+<td>0.73</td>
+<td>1.2</td>
+<td>&#36;27,995</td>
+</tr>
+<tr>
+<td>Discount rate 16%</td>
+<td>0.44</td>
+<td>0.89</td>
+<td>1.2</td>
+<td>&#36;15,541</td>
+</tr>
+<tr>
+<td>PV modules cost +50%</td>
+<td>0.36</td>
+<td>0.80</td>
+<td>1.3</td>
+<td>&#36;20,238</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Table 21.3. Sensitivity analysis.</em></p>
+<p>In every case tested, solar stays the cheaper way to pump and the switch pays back within about a year and a half. The result is robust because fuel is the largest cost of the diesel option and the sun is free.</p>
+<h2 id="the-four-scenarios-side-by-side">The four scenarios side by side</h2>
+<div class="tscroll"><table class="ftable">
+
+<thead>
+<tr>
+<th><strong>Scenario</strong></th>
+<th><strong>Demand (m³/day)</strong></th>
+<th><strong>Head (m)</strong></th>
+<th><strong>Array (kWp)</strong></th>
+<th><strong>Recommended option</strong></th>
+<th><strong>Cost of water (US&#36;/m³)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A Village</td>
+<td>23.8</td>
+<td>48</td>
+<td>2.2</td>
+<td>Solar motorised borehole</td>
+<td>0.40</td>
+</tr>
+<tr>
+<td>B Ranch</td>
+<td>6.0</td>
+<td>68</td>
+<td>0.8</td>
+<td>Solar, 2 days storage</td>
+<td>1.07</td>
+</tr>
+<tr>
+<td>C Drip, 1 ha</td>
+<td>63.9</td>
+<td>22</td>
+<td>2.2</td>
+<td>Solar surface pump on stream</td>
+<td>0.21</td>
+</tr>
+<tr>
+<td>D Series farm</td>
+<td>20.0</td>
+<td>50</td>
+<td>1.6</td>
+<td>Solar (grid if already close)</td>
+<td>0.36</td>
+</tr>
+</tbody>
+</table></div>
+<p>Notice that the cost of water rises as head rises and as daily volume falls: the ranch pays the most per cubic metre because it lifts a small volume a long way, while the stream-fed garden pays the least.</p>
+<h2 id="quick-check">Quick check</h2>
+<div class="qcheck"><p class="q"><b>Q.</b> What is the payback of switching the series farm from diesel to solar?</p><details><summary>Show answer</summary><p>About 1.2 years.</p></details></div>
+<div class="qcheck"><p class="q"><b>Q.</b> When could grid power beat solar for this farm?</p><details><summary>Show answer</summary><p>When a reliable line is already within about 100 m, so connection is cheap and daytime supply is dependable.</p></details></div>
+
+
+<section id="practice">
+<h2>Practice quiz</h2>
+<p class="muted-note">6 questions with instant feedback, built from this episode's worked examples. Use the numbers given in each question.</p>
+<div class="panel pq" id="quiz-root"></div>
+</section>
+
+<nav class="lesson-nav">
+<a class="btn ghost" href="/academy/from-borehole-to-solar-pump/episode-20/">← Episode 20: Scenario C: one hectare of drip irrigation</a>
+<a class="btn orange" href="/academy/from-borehole-to-solar-pump/episode-22/">Next: Episode 22: Installation and commissioning →</a>
+</nav>
+<p class="refline">Source: Eng. Martin Ashaba, <i>From Borehole to Solar Pump</i> course book, December 2026. Prices are planning estimates in US dollars; get written quotations before quoting a client.</p>
+</article>
+</div></section>
+</main>
+<footer><div class="wrap footmain"><a class="brand brand-image" href="/" aria-label="Kinetra Engineering Solutions home"><img src="/logo.svg" alt="Kinetra Engineering Solutions — Engineering That Delivers"></a><p>Engineering That Delivers.</p><a class="ytlink" href="https://www.youtube.com/@SparkTechUg" target="_blank" rel="noopener">▶ SparkTechUg on YouTube</a><a href="#top" onclick="window.scrollTo(0,0);return false">Back to top ↑</a></div><div class="wrap footbottom"><span>© <span id="year"></span> Kinetra Engineering Solutions</span><span>Electrical • Mechanical • Energy • Water • Automation</span></div></footer>
+<a class="whatsapp-float" href="https://wa.me/256705115418?text=Hello%20Kinetra%20Engineering%20Solutions%2C%20I%20would%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noopener noreferrer" aria-label="Chat with Kinetra Engineering Solutions on WhatsApp"><span class="whatsapp-symbol" aria-hidden="true">✆</span><span>Chat on WhatsApp</span></a>
+<script>
+window.KINETRA_QUIZ = {
+"title": "From Borehole to Solar Pump, Episode 21: Scenario D: the series farm (home, cattle and crops together)",
+"url": "https://kinetra-engineering-solutions.pages.dev/academy/from-borehole-to-solar-pump/episode-21/",
+"questions": [
+{
+"type": "num",
+"q": "Payback of switching the series farm from diesel to solar: 3,317 ÷ 2,786 (years)?",
+"a": 1.2,
+"unit": "years",
+"e": "About 1.2 years.",
+"tol": 0.03
+},
+{
+"type": "mcq",
+"q": "When could grid power beat solar for the series farm?",
+"o": [
+"Never",
+"When a reliable line is already within about 100 m",
+"When diesel is cheap",
+"At night only"
+],
+"a": [
+1
+],
+"e": "Connection is then cheap and daytime supply dependable."
+},
+{
+"type": "num",
+"q": "Solar EAC $2,617 for 7,300 m³ a year. Cost of water (US$/m³)?",
+"a": 0.36,
+"unit": "US$/m³",
+"e": "2,617 ÷ 7,300 = $0.36 per m³.",
+"tol": 0.02
+},
+{
+"type": "num",
+"q": "Diesel EAC $5,860 for 7,300 m³ a year. Cost of water (US$/m³)?",
+"a": 0.8,
+"unit": "US$/m³",
+"e": "5,860 ÷ 7,300 = $0.80 per m³.",
+"tol": 0.02
+},
+{
+"type": "num",
+"q": "Yearly saving of switching: diesel running $2,887 − solar $100 (US$)?",
+"a": 2787,
+"unit": "US$",
+"e": "About $2,786–2,787 a year (rounding).",
+"tol": 0.01
+},
+{
+"type": "mcq",
+"q": "Across the four scenarios, the cost of water rises as:",
+"o": [
+"Head falls and volume rises",
+"Head rises and daily volume falls",
+"The array grows",
+"Storage grows"
+],
+"a": [
+1
+],
+"e": "The ranch pays most ($1.07/m³); the stream garden least ($0.21/m³)."
+}
+]
+};
+</script>
+<script src="/academy/quiz.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c9ba6150a204d418b6484aaf4686e9b"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>

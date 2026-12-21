@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="From Borehole to Solar Pump, Episode 20: Scenario C: one hectare of drip irrigation. Free notes, design equations, worked examples and quick checks.">
+<meta name="theme-color" content="#0b1f33">
+<meta property="og:title" content="Episode 20: Scenario C: one hectare of drip irrigation | From Borehole to Solar Pump | Kinetra Academy">
+<meta property="og:description" content="From Borehole to Solar Pump, Episode 20: Scenario C: one hectare of drip irrigation. Free notes, design equations, worked examples and quick checks.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kinetra-engineering-solutions.pages.dev/academy/from-borehole-to-solar-pump/episode-20/">
+<title>Episode 20: Scenario C: one hectare of drip irrigation | From Borehole to Solar Pump | Kinetra Academy</title>
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/academy/academy.css"><link rel="stylesheet" href="/academy/vendor/katex/katex.min.css">
+<script src="/script.js" defer></script>
+</head>
+<body>
+<header class="header"><nav class="nav wrap">
+<a class="brand brand-image" href="/" aria-label="Kinetra Engineering Solutions home"><img src="/logo.svg" alt="Kinetra Engineering Solutions — Engineering That Delivers"></a>
+<button id="menuToggle" class="menu" aria-expanded="false" aria-label="Open navigation">☰</button>
+<div id="navLinks" class="links"><a href="/#home">Home</a><a href="/#about">About</a><a href="/#services">Services</a><a href="/#projects">Our Work</a><a class="active" href="/academy/">Academy</a><a class="navcta" href="/#contact">Request a Quote ↗</a></div>
+</nav></header>
+<main>
+<section class="page-hero"><div class="grid"></div><div class="wrap">
+<p class="crumbs"><a href="/academy/">Kinetra Academy</a> / <a href="/academy/from-borehole-to-solar-pump/">From Borehole to Solar Pump</a> / Module 6</p>
+<p class="eyebrow">FROM BOREHOLE TO SOLAR PUMP · MODULE 6 · EPISODE 20</p>
+<h1>Scenario C: one hectare of drip irrigation</h1>
+<p class="lead">By the end, you can size an irrigation pump for peak crop demand, compare a surface source with a borehole, and run a full cost–benefit analysis.</p>
+</div></section>
+<section class="academy-main"><div class="wrap lesson">
+<aside class="toc" aria-label="On this page">
+<p class="eyebrow dark">ON THIS PAGE</p>
+<ul>
+<li><a href="#learning-objectives">Learning objectives</a></li>
+<li><a href="#design">Design</a></li>
+<li><a href="#costs">Costs</a></li>
+<li><a href="#benefits-and-cost-benefit-analysis">Benefits and cost–benefit analysis</a></li>
+<li><a href="#quick-check">Quick check</a></li>
+<li><a href="#practice">Practice quiz</a></li>
+</ul>
+</aside>
+<article class="notes course-book">
+<div class="epinfo"><div><span>Module</span><b>6. Design scenarios</b></div><div><span>Video length</span><b>20 min</b></div><div><span>Builds on</span><b>Episodes 3, 10, 16–17</b></div><a class="btn yt" href="https://www.youtube.com/playlist?list=PLDSAGM8DLriQ" target="_blank" rel="noopener">▶ Watch the playlist</a></div>
+
+<h2 id="learning-objectives">Learning objectives</h2>
+<ul>
+<li><p>Design for peak (mid-season, dry-season) crop demand.</p></li>
+<li><p>Show in numbers why a low-head source wins for irrigation.</p></li>
+<li><p>Compare solar surface, solar borehole and petrol pumping.</p></li>
+<li><p>Test the result against a fall in crop price.</p></li>
+</ul>
+<h2 id="design">Design</h2>
+<p>Peak demand (Episode 16): 63.9 m³/day. Over 6 h, Q = 10.65 m³/h. Average demand over the season is taken as 75% of peak over 200 irrigation days, giving 9,583 m³/yr.</p>
+<div class="tscroll"><table class="ftable">
+
+<thead>
+<tr>
+<th></th>
+<th><strong>C1 Stream (surface pump)</strong></th>
+<th><strong>C2 Borehole (submersible)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Static lift</td>
+<td>3 m suction + 10 m rise + 3 m stand + 1.5 m tank</td>
+<td>40 m + 6 m drawdown + 3 m stand + 1.5 m tank</td>
+</tr>
+<tr>
+<td>Pipe</td>
+<td>200 m of 75 mm HDPE (ID 61.4 mm), v = 1.00 m/s</td>
+<td>60 m of 75 mm HDPE</td>
+</tr>
+<tr>
+<td>Friction + minor</td>
+<td>3.74 + 1.0 m</td>
+<td>1.12 + 1.0 m</td>
+</tr>
+<tr>
+<td>Total head</td>
+<td>22.2 m</td>
+<td>52.6 m</td>
+</tr>
+<tr>
+<td>Hydraulic energy</td>
+<td>3.87 kWh/day</td>
+<td>9.16 kWh/day</td>
+</tr>
+<tr>
+<td>Array (calculated)</td>
+<td>1.94 kWp (η = 0.50)</td>
+<td>5.09 kWp (η = 0.45)</td>
+</tr>
+<tr>
+<td>Array (selected)</td>
+<td>4 × 550 W = 2.2 kWp</td>
+<td>10 × 550 W = 5.5 kWp</td>
+</tr>
+<tr>
+<td>Pump</td>
+<td>1.5 kW solar surface pump</td>
+<td>4.0 kW solar submersible</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Table 20.1. The same water from two sources.</em></p>
+<p>The stream option needs only 42% of the borehole’s energy and an array 40% of the size. Check the suction: a 3 m lift at about 1,200 m altitude leaves good NPSH margin (Episode 10). The stream must keep flowing through the dry season, and the abstraction must be permitted and leave water for downstream users.</p>
+<p>Petrol option (C3): a 2-inch petrol pump at the stream giving about 15 m³/h at this head runs 3.2 h a day on average, 639 h a year, using about 0.9 L/h: 575 L of petrol a year. It wears out in about 4 years.</p>
+<figure class="photo"><img src="/academy/from-borehole-to-solar-pump/img/5bf9a5b2a4aa.jpg" alt="Project C: one hectare of drip tomatoes" width="1400" height="787" loading="lazy"><figcaption><b>Figure 60.</b> Project C: one hectare of drip tomatoes</figcaption></figure>
+<h2 id="costs">Costs</h2>
+<div class="tscroll"><table class="ftable">
+
+<thead>
+<tr>
+<th><strong>Item</strong></th>
+<th><strong>Solar surface pump (stream)</strong></th>
+<th><strong>Solar borehole pump</strong></th>
+<th><strong>Petrol pump (stream)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Permits and fees</td>
+<td>&#36;100</td>
+<td>&#36;100</td>
+<td>&#36;100</td>
+</tr>
+<tr>
+<td>Water quality test</td>
+<td>&#36;150</td>
+<td>&#36;150</td>
+<td>&#36;150</td>
+</tr>
+<tr>
+<td>Intake, foot valve and screen</td>
+<td>&#36;400</td>
+<td>–</td>
+<td>&#36;400</td>
+</tr>
+<tr>
+<td>PV modules</td>
+<td>&#36;550</td>
+<td>&#36;1,375</td>
+<td>–</td>
+</tr>
+<tr>
+<td>PV mounting structure</td>
+<td>&#36;330</td>
+<td>&#36;825</td>
+<td>–</td>
+</tr>
+<tr>
+<td>DC cabling, isolator, surge protection, earthing</td>
+<td>&#36;350</td>
+<td>&#36;350</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Pump (and controller)</td>
+<td>&#36;1,400</td>
+<td>&#36;3,800</td>
+<td>&#36;350</td>
+</tr>
+<tr>
+<td>Drop pipe and submersible cable</td>
+<td>–</td>
+<td>&#36;338</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Pipeline (supply and lay)</td>
+<td>&#36;1,500</td>
+<td>&#36;450</td>
+<td>&#36;1,500</td>
+</tr>
+<tr>
+<td>Storage tanks</td>
+<td>&#36;1,500</td>
+<td>&#36;1,500</td>
+<td>&#36;1,500</td>
+</tr>
+<tr>
+<td>Tank stand</td>
+<td>&#36;1,500</td>
+<td>&#36;1,500</td>
+<td>&#36;1,500</td>
+</tr>
+<tr>
+<td>Drip system (1 ha)</td>
+<td>&#36;3,000</td>
+<td>&#36;3,000</td>
+<td>&#36;3,000</td>
+</tr>
+<tr>
+<td>Siting survey</td>
+<td>–</td>
+<td>&#36;550</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Borehole drilling and construction</td>
+<td>–</td>
+<td>&#36;5,240</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Pumping test</td>
+<td>–</td>
+<td>&#36;500</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Installation and transport</td>
+<td>&#36;263</td>
+<td>&#36;669</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Contingency (10%)</td>
+<td>&#36;1,104</td>
+<td>&#36;2,035</td>
+<td>&#36;850</td>
+</tr>
+<tr>
+<td><strong>Total capital cost</strong></td>
+<td><strong>&#36;12,147</strong></td>
+<td><strong>&#36;22,381</strong></td>
+<td><strong>&#36;9,350</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Table 20.2. Capital cost (US&#36;), including the drip system and header tank.</em></p>
+<div class="tscroll"><table class="ftable">
+
+<thead>
+<tr>
+<th><strong>Measure</strong></th>
+<th><strong>Solar surface pump (stream)</strong></th>
+<th><strong>Solar borehole pump</strong></th>
+<th><strong>Petrol pump (stream)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Capital cost</td>
+<td>&#36;12,147</td>
+<td>&#36;22,381</td>
+<td>&#36;9,350</td>
+</tr>
+<tr>
+<td>Annual running cost (fuel, O&amp;M, staff)</td>
+<td>&#36;184</td>
+<td>&#36;240</td>
+<td>&#36;1,546</td>
+</tr>
+<tr>
+<td>Replacements within 20 years</td>
+<td>yr 7: &#36;900; yr 8: &#36;1,400; yr 14: &#36;900; yr 16: &#36;1,400</td>
+<td>yr 7: &#36;900; yr 8: &#36;3,800; yr 14: &#36;900; yr 16: &#36;3,800</td>
+<td>yr 4: &#36;350; yr 7: &#36;900; yr 8: &#36;350; yr 12: &#36;350; yr 14: &#36;900; yr 16: &#36;350</td>
+</tr>
+<tr>
+<td>Present value of running costs</td>
+<td>&#36;1,376</td>
+<td>&#36;1,793</td>
+<td>&#36;11,546</td>
+</tr>
+<tr>
+<td>Present value of replacements</td>
+<td>&#36;1,385</td>
+<td>&#36;2,746</td>
+<td>&#36;1,102</td>
+</tr>
+<tr>
+<td><strong>Life-cycle cost (LCC)</strong></td>
+<td><strong>&#36;14,908</strong></td>
+<td><strong>&#36;26,920</strong></td>
+<td><strong>&#36;21,998</strong></td>
+</tr>
+<tr>
+<td>Equivalent annual cost (EAC)</td>
+<td>&#36;1,996</td>
+<td>&#36;3,604</td>
+<td>&#36;2,945</td>
+</tr>
+<tr>
+<td><strong>Cost of water (LCOW), 9,583 m³/yr</strong></td>
+<td><strong>&#36;0.21/m³</strong></td>
+<td><strong>&#36;0.38/m³</strong></td>
+<td><strong>&#36;0.31/m³</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Table 20.3. Life-cycle comparison, 20 years at 12%.</em></p>
+<h2 id="benefits-and-cost-benefit-analysis">Benefits and cost–benefit analysis</h2>
+<p>Illustrative crop budget per dry-season crop: 25 t/ha marketable at &#36;0.25/kg = &#36;6,250 gross; production costs (seed, fertiliser, crop protection, staking, labour) &#36;3,000; net &#36;3,250 per crop, &#36;6,500 a year from two crops. Replace these with local figures: tomato prices swing a lot.</p>
+<div class="tscroll"><table class="ftable">
+
+<thead>
+<tr>
+<th><strong>Measure</strong></th>
+<th><strong>C1 Solar, stream</strong></th>
+<th><strong>C2 Solar, borehole</strong></th>
+<th><strong>C3 Petrol, stream</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Net present value</td>
+<td>&#36;33,643</td>
+<td>&#36;21,631</td>
+<td>&#36;26,553</td>
+</tr>
+<tr>
+<td>Benefit–cost ratio</td>
+<td>3.26</td>
+<td>1.80</td>
+<td>2.21</td>
+</tr>
+<tr>
+<td>IRR</td>
+<td>52%</td>
+<td>27%</td>
+<td>52%</td>
+</tr>
+<tr>
+<td>Simple payback</td>
+<td>1.9 yr</td>
+<td>3.6 yr</td>
+<td>1.9 yr</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Table 20.4. Cost–benefit results at 12%.</em></p>
+<p>If the tomato price falls 30%, net benefit drops to &#36;2,750 a year and option C1’s NPV falls to &#36;5,633 (BCR 1.38): still positive, but much thinner. The crop and market, not the pump, are the main risk.</p>
+<div class="callout"><p class="ctitle"><b>Decision</b></p>
+<p>Option C1, solar pumping from the stream, has the lowest cost of water (&#36;0.21/m³) and the highest NPV. Petrol has the lowest capital cost and pays back as fast, but costs &#36;1,546 a year to run and depends on fuel supply. The borehole only makes sense where there is no reliable surface water.</p>
+</div>
+<h2 id="quick-check">Quick check</h2>
+<div class="qcheck"><p class="q"><b>Q.</b> Why is the borehole option so much more expensive for irrigation?</p><details><summary>Show answer</summary><p>Its head is about 2.4 times higher, so it needs about 2.4 times the energy and a much bigger array, plus the borehole.</p></details></div>
+<div class="qcheck"><p class="q"><b>Q.</b> What is the biggest risk to the irrigation investment?</p><details><summary>Show answer</summary><p>Crop price and yield, not the pumping system.</p></details></div>
+
+
+<section id="practice">
+<h2>Practice quiz</h2>
+<p class="muted-note">6 questions with instant feedback, built from this episode's worked examples. Use the numbers given in each question.</p>
+<div class="panel pq" id="quiz-root"></div>
+</section>
+
+<nav class="lesson-nav">
+<a class="btn ghost" href="/academy/from-borehole-to-solar-pump/episode-19/">← Episode 19: Scenario B: watering a cattle herd</a>
+<a class="btn orange" href="/academy/from-borehole-to-solar-pump/episode-21/">Next: Episode 21: Scenario D: the series farm (home, cattle and crops together) →</a>
+</nav>
+<p class="refline">Source: Eng. Martin Ashaba, <i>From Borehole to Solar Pump</i> course book, December 2026. Prices are planning estimates in US dollars; get written quotations before quoting a client.</p>
+</article>
+</div></section>
+</main>
+<footer><div class="wrap footmain"><a class="brand brand-image" href="/" aria-label="Kinetra Engineering Solutions home"><img src="/logo.svg" alt="Kinetra Engineering Solutions — Engineering That Delivers"></a><p>Engineering That Delivers.</p><a class="ytlink" href="https://www.youtube.com/@SparkTechUg" target="_blank" rel="noopener">▶ SparkTechUg on YouTube</a><a href="#top" onclick="window.scrollTo(0,0);return false">Back to top ↑</a></div><div class="wrap footbottom"><span>© <span id="year"></span> Kinetra Engineering Solutions</span><span>Electrical • Mechanical • Energy • Water • Automation</span></div></footer>
+<a class="whatsapp-float" href="https://wa.me/256705115418?text=Hello%20Kinetra%20Engineering%20Solutions%2C%20I%20would%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noopener noreferrer" aria-label="Chat with Kinetra Engineering Solutions on WhatsApp"><span class="whatsapp-symbol" aria-hidden="true">✆</span><span>Chat on WhatsApp</span></a>
+<script>
+window.KINETRA_QUIZ = {
+"title": "From Borehole to Solar Pump, Episode 20: Scenario C: one hectare of drip irrigation",
+"url": "https://kinetra-engineering-solutions.pages.dev/academy/from-borehole-to-solar-pump/episode-20/",
+"questions": [
+{
+"type": "mcq",
+"q": "Why is the borehole option so much more expensive for irrigation?",
+"o": [
+"Boreholes need treatment",
+"Its head is about 2.4 times higher, so it needs about 2.4 times the energy and a bigger array, plus the borehole",
+"Drip lines cost more",
+"Borehole water is salty"
+],
+"a": [
+1
+],
+"e": "52.6 m against 22.2 m total head."
+},
+{
+"type": "mcq",
+"q": "What is the biggest risk to the irrigation investment?",
+"o": [
+"The pump",
+"Crop price and yield",
+"The tank",
+"The PV modules"
+],
+"a": [
+1
+],
+"e": "A 30% price fall cuts option C1's NPV from $33,643 to $5,633."
+},
+{
+"type": "num",
+"q": "Peak demand 63.9 m³/day pumped over 6 h. Design flow (m³/h)?",
+"a": 10.65,
+"unit": "m³/h",
+"e": "63.9 ÷ 6 = 10.65 m³/h.",
+"tol": 0.01
+},
+{
+"type": "num",
+"q": "Stream hydraulic energy 3.87 ÷ borehole 9.16 kWh/day, as a %?",
+"a": 42.2,
+"unit": "%",
+"e": "The stream needs only 42% of the energy.",
+"tol": 0.02
+},
+{
+"type": "num",
+"q": "Stream array: 3.87 ÷ (5 × 0.50 × 0.8) (kWp)?",
+"a": 1.94,
+"unit": "kWp",
+"e": "3.87 ÷ 2.0 = 1.94 kWp, so 4 × 550 W.",
+"tol": 0.01
+},
+{
+"type": "num",
+"q": "Crop budget: 25 t/ha at $0.25/kg less $3,000 costs. Net per crop (US$)?",
+"a": 3250,
+"unit": "US$",
+"e": "25,000 × 0.25 = $6,250; less $3,000 = $3,250.",
+"tol": 0.01
+}
+]
+};
+</script>
+<script src="/academy/quiz.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c9ba6150a204d418b6484aaf4686e9b"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
