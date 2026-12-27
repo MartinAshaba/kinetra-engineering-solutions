@@ -230,3 +230,4 @@ td code,p code,li code{font:0.92em ui-monospace,Consolas,monospace;background:#e
 .epinfo span{font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
 .epinfo b{color:var(--navy)}
 .epinfo .btn.yt{margin-left:auto;width:auto}
+.toc li.sub{padding-left:14px;font-size:12px;opacity:.85}
