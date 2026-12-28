@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Engineering Mathematics II (EMT1201), Module 7: MATLAB practical sessions. Free notes with general forms, step-by-step worked examples, past-paper solutions and a practice quiz.">
+<meta name="theme-color" content="#0b1f33">
+<meta property="og:title" content="Module 7: MATLAB practical sessions | Engineering Mathematics II | Kinetra Academy">
+<meta property="og:description" content="Engineering Mathematics II (EMT1201), Module 7: MATLAB practical sessions. Free notes with general forms, step-by-step worked examples, past-paper solutions and a practice quiz.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kinetra-engineering-solutions.pages.dev/academy/engineering-mathematics-ii/module-07/">
+<title>Module 7: MATLAB practical sessions | Engineering Mathematics II | Kinetra Academy</title>
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/academy/academy.css"><link rel="stylesheet" href="/academy/vendor/katex/katex.min.css">
+<script src="/script.js" defer></script>
+</head>
+<body>
+<header class="header"><nav class="nav wrap">
+<a class="brand brand-image" href="/" aria-label="Kinetra Engineering Solutions home"><img src="/logo.svg" alt="Kinetra Engineering Solutions — Engineering That Delivers"></a>
+<button id="menuToggle" class="menu" aria-expanded="false" aria-label="Open navigation">☰</button>
+<div id="navLinks" class="links"><a href="/#home">Home</a><a href="/#about">About</a><a href="/#services">Services</a><a href="/#projects">Our Work</a><a class="active" href="/academy/">Academy</a><a class="navcta" href="/#contact">Request a Quote ↗</a></div>
+</nav></header>
+<main>
+<section class="page-hero"><div class="grid"></div><div class="wrap">
+<p class="crumbs"><a href="/academy/">Kinetra Academy</a> / <a href="/academy/engineering-mathematics-ii/">Engineering Mathematics II</a> / Module 7</p>
+<p class="eyebrow">EMT1201 · MODULE 7</p>
+<h1>MATLAB practical sessions</h1>
+<p class="lead">MATLAB scripts that check the hand methods of every module: symbolic ODEs, series, Laplace, vector calculus and numerical methods.</p>
+</div></section>
+<section class="academy-main"><div class="wrap lesson">
+<aside class="toc" aria-label="On this page">
+<p class="eyebrow dark">ON THIS PAGE</p>
+<ul>
+<li><a href="#7-1-symbolic-solution-of-odes-module-1">7.1 Symbolic solution of ODEs (Module 1)</a></li>
+<li><a href="#7-2-series-and-fourier-series-module-2">7.2 Series and Fourier series (Module 2)</a></li>
+<li><a href="#7-3-laplace-transforms-and-response-plots-module-3">7.3 Laplace transforms and response plots (Module 3)</a></li>
+<li><a href="#7-4-vector-calculus-module-4">7.4 Vector calculus (Module 4)</a></li>
+<li><a href="#7-5-root-finding-module-6">7.5 Root finding (Module 6)</a></li>
+<li><a href="#7-6-interpolation-and-numerical-calculus-module-6">7.6 Interpolation and numerical calculus (Module 6)</a></li>
+<li><a href="#7-7-euler-heun-and-rk4-module-6">7.7 Euler, Heun and RK4 (Module 6)</a></li>
+<li><a href="#7-8-practical-tips">7.8 Practical tips</a></li>
+<li><a href="#practice">Practice quiz</a></li>
+</ul>
+</aside>
+<article class="notes course-book thermo">
+
+<p>The 15 practical hours check your hand answers and handle problems too long to do by hand. Each script reproduces an example from these notes, so you can compare outputs. Symbolic commands (<code>dsolve</code>, <code>laplace</code>, <code>taylor</code>) need the Symbolic Math Toolbox.</p>
+<h2 id="7-1-symbolic-solution-of-odes-module-1">7.1 Symbolic solution of ODEs (Module 1)</h2>
+<pre><code>syms y(x)
+Dy = diff(y, x);
+% Example 1.40: y&#39;&#39; - 4y = 8x^2, y(0) = 0, y&#39;(0) = 0
+sol = dsolve(diff(y,x,2) - 4*y == 8*x^2, [y(0) == 0, Dy(0) == 0]);
+simplify(rewrite(sol, &#39;cosh&#39;))   % cosh(2x) - 2x^2 - 1
+% Example 1.50: y&#39;&#39; + y = sec(x)
+dsolve(diff(y,x,2) + y == sec(x))</code></pre>
+<h2 id="7-2-series-and-fourier-series-module-2">7.2 Series and Fourier series (Module 2)</h2>
+<pre><code>syms x n
+taylor(exp(x)*sin(x), x, &#39;Order&#39;, 4)   % x + x^2 + x^3/3
+symsum(1/n^2, n, 1, Inf)               % pi^2/6
+
+% Partial sums of the square-wave series (Example 2.28, Figure 2.1)
+t = linspace(-pi, pi, 1000);
+for N = [1 5 25]
+    S = zeros(size(t));
+    for k = 1:2:N
+        S = S + (4/pi) * sin(k*t) / k;
+    end
+    plot(t, S); hold on
+end
+legend(&#39;N = 1&#39;, &#39;N = 5&#39;, &#39;N = 25&#39;); grid on</code></pre>
+<h2 id="7-3-laplace-transforms-and-response-plots-module-3">7.3 Laplace transforms and response plots (Module 3)</h2>
+<pre><code>syms t s
+laplace(t*sin(2*t))                       % 4s/(s^2+4)^2
+ilaplace((2*s+3)/(s^2+4*s+13))            % e^(-2t)(2cos3t - sin3t/3)
+
+% RLC charge, Example 3.11: q&#39;&#39; + 2q&#39; + 5q = 10, q(0) = q&#39;(0) = 0
+f = @(t, z) [z(2); 10 - 2*z(2) - 5*z(1)];
+[T, Z] = ode45(f, [0 6], [0; 0]);
+plot(T, Z(:,1), T, Z(:,2)); legend(&#39;q (C)&#39;, &#39;i (A)&#39;); xlabel(&#39;t (s)&#39;); grid on</code></pre>
+<p>A second-order ODE becomes two first-order ones (<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.044em;">z</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.044em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span></span></span></span>, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.044em;">z</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.044em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8623em;vertical-align:-0.1944em;"></span><span class="mord accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.0556em;"><span class="mord">˙</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span></span></span></span>) before <code>ode45</code> can solve it.</p>
+<h2 id="7-4-vector-calculus-module-4">7.4 Vector calculus (Module 4)</h2>
+<pre><code>syms x y z
+phi = x^2*y + y*z^3;
+g = gradient(phi, [x y z]);
+subs(g, [x y z], [1 2 -1])                % (4, 0, 6), Example 4.6
+F = [x^2*y, y*z, x*z^2];
+divergence(F, [x y z])                    % 2xy + z + 2xz
+curl(F, [x y z])                          % (-y, -z^2, -x^2)
+
+[X, Y] = meshgrid(-2:0.25:2);             % Figure 4.2, left
+quiver(X, Y, -Y, X); axis equal</code></pre>
+<h2 id="7-5-root-finding-module-6">7.5 Root finding (Module 6)</h2>
+<p>Write your own functions as well as using the built-ins; exam questions test the algorithm.</p>
+<pre><code>f  = @(x) x.^3 - x - 2;
+df = @(x) 3*x.^2 - 1;
+
+a = 1; b = 2;                             % bisection
+while (b - a)/2 &gt; 1e-6
+    c = (a + b)/2;
+    if f(a)*f(c) &lt; 0, b = c; else, a = c; end
+end
+fprintf(&#39;Bisection: %.6f\n&#39;, (a + b)/2)
+
+x = 1.5;                                  % Newton-Raphson
+for k = 1:20
+    dx = f(x)/df(x); x = x - dx;
+    if abs(dx) &lt; 1e-10, break, end
+end
+fprintf(&#39;Newton: %.6f after %d steps\n&#39;, x, k)
+
+fzero(f, 1.5)          % built-in check: 1.5214
+roots([1 0 -1 -2])     % all three roots of the polynomial</code></pre>
+<h2 id="7-6-interpolation-and-numerical-calculus-module-6">7.6 Interpolation and numerical calculus (Module 6)</h2>
+<pre><code>xd = [1 2 4]; yd = [2 3 11];
+p = polyfit(xd, yd, 2)               % [1 -2 3], i.e. x^2 - 2x + 3
+polyval(p, 3)                        % 6
+interp1(xd, yd, 3, &#39;linear&#39;)         % 7
+spline([0 1 2], [0 1 8], 1.5)        % not-a-knot spline
+
+x = linspace(0, 1, 5); y = 1./(1 + x.^2);
+trapz(x, y)                          % 0.782794
+integral(@(x) 1./(1 + x.^2), 0, 1)   % 0.785398</code></pre>
+<p>MATLAB’s <code>spline</code> uses not-a-knot end conditions, not the natural ones of Example 6.13, so its values differ; state which you used.</p>
+<h2 id="7-7-euler-heun-and-rk4-module-6">7.7 Euler, Heun and RK4 (Module 6)</h2>
+<pre><code>f = @(x, y) x + y;  h = 0.1;  N = 2;
+x = 0:h:N*h;  yE = zeros(1, N+1); yH = yE; yR = yE;
+yE(1) = 1; yH(1) = 1; yR(1) = 1;
+for n = 1:N
+    yE(n+1) = yE(n) + h*f(x(n), yE(n));
+    k1 = f(x(n), yH(n)); k2 = f(x(n)+h, yH(n)+h*k1);
+    yH(n+1) = yH(n) + h/2*(k1 + k2);
+    k1 = f(x(n), yR(n));
+    k2 = f(x(n)+h/2, yR(n)+h/2*k1);
+    k3 = f(x(n)+h/2, yR(n)+h/2*k2);
+    k4 = f(x(n)+h, yR(n)+h*k3);
+    yR(n+1) = yR(n) + h/6*(k1 + 2*k2 + 2*k3 + k4);
+end
+exact = 2*exp(x) - x - 1;
+disp(table(x&#39;, yE&#39;, yH&#39;, yR&#39;, exact&#39;, ...
+     &#39;VariableNames&#39;, {&#39;x&#39;,&#39;Euler&#39;,&#39;Heun&#39;,&#39;RK4&#39;,&#39;Exact&#39;}))</code></pre>
+<p>The printed table matches Example 6.20. Halve <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">h</span></span></span></span> and rerun: Euler’s error halves, Heun’s falls by 4, RK4’s by 16.</p>
+<h2 id="7-8-practical-tips">7.8 Practical tips</h2>
+<ul>
+<li>Use element-wise operators (<code>.*</code>, <code>./</code>, <code>.^</code>) inside anonymous functions so they work on vectors.</li>
+<li>Put each method in its own function file (<code>bisect.m</code>, <code>newton.m</code>, <code>rk4.m</code>) and reuse them.</li>
+<li>Label axes with units and add a legend; practical marks are often given for presentation.</li>
+<li>Compare against an exact or built-in answer every time; report the error, not just the value.</li>
+</ul>
+
+
+<section id="practice">
+<h2>Practice quiz</h2>
+<p class="muted-note">10 questions with instant feedback. Work each one on paper first; numeric answers within the stated tolerance are accepted.</p>
+<div class="panel pq" id="quiz-root"></div>
+</section>
+
+<nav class="lesson-nav">
+<a class="btn ghost" href="/academy/engineering-mathematics-ii/module-06/">← Module 6: Numerical analysis</a>
+<a class="btn orange" href="/academy/engineering-mathematics-ii/reference/past-papers/">Next: Reference: Past examination papers →</a>
+</nav>
+<p class="refline">Source: Eng. Martin Ashaba, <i>EMT1201 Engineering Mathematics II notes</i>, December 2026.</p>
+</article>
+</div></section>
+</main>
+<footer><div class="wrap footmain"><a class="brand brand-image" href="/" aria-label="Kinetra Engineering Solutions home"><img src="/logo.svg" alt="Kinetra Engineering Solutions — Engineering That Delivers"></a><p>Engineering That Delivers.</p><a class="ytlink" href="https://www.youtube.com/@SparkTechUg" target="_blank" rel="noopener">▶ SparkTechUg on YouTube</a><a href="#top" onclick="window.scrollTo(0,0);return false">Back to top ↑</a></div><div class="wrap footbottom"><span>© <span id="year"></span> Kinetra Engineering Solutions</span><span>Electrical • Mechanical • Energy • Water • Automation</span></div></footer>
+<a class="whatsapp-float" href="https://wa.me/256705115418?text=Hello%20Kinetra%20Engineering%20Solutions%2C%20I%20would%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noopener noreferrer" aria-label="Chat with Kinetra Engineering Solutions on WhatsApp"><span class="whatsapp-symbol" aria-hidden="true">✆</span><span>Chat on WhatsApp</span></a>
+<script>
+window.KINETRA_QUIZ = {
+"title": "Engineering Mathematics II, Module 7: MATLAB practical sessions",
+"url": "https://kinetra-engineering-solutions.pages.dev/academy/engineering-mathematics-ii/module-07/",
+"questions": [
+{
+"type": "mcq",
+"q": "Which MATLAB function solves an ODE symbolically?",
+"o": [
+"dsolve",
+"ode45",
+"fzero",
+"solve"
+],
+"a": [
+0
+],
+"e": "dsolve works on symbolic equations (after syms y(x)); ode45 solves numerically."
+},
+{
+"type": "mcq",
+"q": "Which MATLAB function solves an initial-value ODE numerically with a Runge–Kutta (4,5) method?",
+"o": [
+"ode45",
+"dsolve",
+"trapz",
+"laplace"
+],
+"a": [
+0
+],
+"e": "ode45(f, [t0 tf], y0) returns the times and solution values."
+},
+{
+"type": "mcq",
+"q": "Before ode45 can solve q″ + 2q′ + 5q = 10, you must:",
+"o": [
+"Rewrite it as two first-order equations",
+"Take its Laplace transform",
+"Make it homogeneous",
+"Differentiate it once more"
+],
+"a": [
+0
+],
+"e": "With z₁ = q and z₂ = q′ the system is z₁′ = z₂, z₂′ = 10 − 2z₂ − 5z₁."
+},
+{
+"type": "mcq",
+"q": "Which command gives the Maclaurin series of eˣ sin x up to x³?",
+"o": [
+"taylor(exp(x)*sin(x), x, 'Order', 4)",
+"series(exp(x)*sin(x), 3)",
+"symsum(exp(x)*sin(x), x)",
+"taylor(exp(x)*sin(x), 3)"
+],
+"a": [
+0
+],
+"e": "'Order', 4 keeps terms below x⁴, giving x + x² + x³/3."
+},
+{
+"type": "mcq",
+"q": "ilaplace((2*s+3)/(s^2+4*s+13)) returns:",
+"o": [
+"The inverse Laplace transform, a function of t",
+"The Laplace transform",
+"The roots of the denominator",
+"A plot"
+],
+"a": [
+0
+],
+"e": "laplace goes from t to s; ilaplace from s back to t."
+},
+{
+"type": "mcq",
+"q": "Which built-in function finds a root of f(x) = x³ − x − 2 near x = 1.5?",
+"o": [
+"fzero(f, 1.5)",
+"roots(f)",
+"fminsearch(f, 1.5)",
+"solve(f)"
+],
+"a": [
+0
+],
+"e": "fzero takes a function handle and a starting point; roots([1 0 -1 -2]) works on polynomial coefficients."
+},
+{
+"type": "mcq",
+"q": "trapz(x, y) computes:",
+"o": [
+"The trapezium-rule integral of the data y over x",
+"The derivative of y",
+"A cubic spline",
+"The exact integral"
+],
+"a": [
+0
+],
+"e": "For the exact value use integral(@(x) ..., a, b)."
+},
+{
+"type": "mcq",
+"q": "Inside f = @(x) x.^3 - x - 2, why .^ rather than ^?",
+"o": [
+"So f works element by element on a vector x",
+"Because .^ is faster for scalars",
+"Because ^ is not allowed",
+"To take a matrix power"
+],
+"a": [
+0
+],
+"e": "x^3 on a vector tries a matrix power; x.^3 cubes each element."
+},
+{
+"type": "mcq",
+"q": "polyfit(xd, yd, 2) returns:",
+"o": [
+"The coefficients of the least-squares quadratic through the data",
+"The value at x = 2",
+"The second derivative",
+"A spline"
+],
+"a": [
+0
+],
+"e": "With three points it is the interpolating quadratic; polyval(p, x) evaluates it."
+},
+{
+"type": "mcq",
+"q": "After syms x y z, which command gives ∇·F for F = [x^2*y, y*z, x*z^2]?",
+"o": [
+"divergence(F, [x y z])",
+"curl(F, [x y z])",
+"gradient(F, [x y z])",
+"diff(F)"
+],
+"a": [
+0
+],
+"e": "divergence returns 2xy + z + 2xz; curl and gradient are the other two operators."
+}
+]
+};
+</script>
+<script src="/academy/quiz.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c9ba6150a204d418b6484aaf4686e9b"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
