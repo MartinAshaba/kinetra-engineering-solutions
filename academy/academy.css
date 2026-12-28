@@ -231,3 +231,15 @@ td code,p code,li code{font:0.92em ui-monospace,Consolas,monospace;background:#e
 .epinfo b{color:var(--navy)}
 .epinfo .btn.yt{margin-left:auto;width:auto}
 .toc li.sub{padding-left:14px;font-size:12px;opacity:.85}
+
+/* Engineering Thermodynamics */
+.thermo .example{border:1px solid var(--line);background:#fff;border-radius:6px;padding:14px 16px;margin:14px 0}
+.thermo .example h3{margin:0 0 8px;font-size:16px}
+.thermo .example h3 .src{display:inline-block;font-size:12px;font-weight:600;color:var(--muted);margin-left:6px}
+.thermo .example summary{cursor:pointer;color:var(--teal);font-weight:700;font-size:14px;margin-top:6px}
+.thermo .example .sol{border-top:1px dashed var(--line);margin-top:10px;padding-top:6px}
+.thermo.tables .tscroll .ftable{min-width:0;font-size:13px}
+.thermo pre{overflow-x:auto;max-width:100%}
+.course-intro .box{min-width:0}
+.course-intro .box .tscroll{overflow-x:auto}
+.thermo.tables .ftable td,.thermo.tables .ftable th{padding:4px 8px;white-space:nowrap}

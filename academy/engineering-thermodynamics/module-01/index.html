@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Engineering Thermodynamics (MEC1203), Module 1: Basic definitions and introduction. Free notes, worked examples, Makerere past-paper solutions and a practice quiz.">
+<meta name="theme-color" content="#0b1f33">
+<meta property="og:title" content="Module 1: Basic definitions and introduction | Engineering Thermodynamics | Kinetra Academy">
+<meta property="og:description" content="Engineering Thermodynamics (MEC1203), Module 1: Basic definitions and introduction. Free notes, worked examples, Makerere past-paper solutions and a practice quiz.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kinetra-engineering-solutions.pages.dev/academy/engineering-thermodynamics/module-01/">
+<title>Module 1: Basic definitions and introduction | Engineering Thermodynamics | Kinetra Academy</title>
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/academy/academy.css"><link rel="stylesheet" href="/academy/vendor/katex/katex.min.css">
+<script src="/script.js" defer></script>
+</head>
+<body>
+<header class="header"><nav class="nav wrap">
+<a class="brand brand-image" href="/" aria-label="Kinetra Engineering Solutions home"><img src="/logo.svg" alt="Kinetra Engineering Solutions — Engineering That Delivers"></a>
+<button id="menuToggle" class="menu" aria-expanded="false" aria-label="Open navigation">☰</button>
+<div id="navLinks" class="links"><a href="/#home">Home</a><a href="/#about">About</a><a href="/#services">Services</a><a href="/#projects">Our Work</a><a class="active" href="/academy/">Academy</a><a class="navcta" href="/#contact">Request a Quote ↗</a></div>
+</nav></header>
+<main>
+<section class="page-hero"><div class="grid"></div><div class="wrap">
+<p class="crumbs"><a href="/academy/">Kinetra Academy</a> / <a href="/academy/engineering-thermodynamics/">Engineering Thermodynamics</a> / Module 1</p>
+<p class="eyebrow">MEC1203 · MODULE 1</p>
+<h1>Basic definitions and introduction</h1>
+<p class="lead">What thermodynamics studies, systems and boundaries, properties and state, equilibrium, and pressure: gauge, absolute and vacuum.</p>
+</div></section>
+<section class="academy-main"><div class="wrap lesson">
+<aside class="toc" aria-label="On this page">
+<p class="eyebrow dark">ON THIS PAGE</p>
+<ul>
+<li><a href="#1-1-what-thermodynamics-is">1.1 What thermodynamics is</a></li>
+<li><a href="#1-2-the-thermodynamic-system-and-its-boundary">1.2 The thermodynamic system and its boundary</a></li>
+<li><a href="#1-3-properties-state-processes-and-cycles">1.3 Properties, state, processes and cycles</a></li>
+<li><a href="#1-4-homogeneous-and-heterogeneous-systems-pure-sub">1.4 Homogeneous and heterogeneous systems; pure substance</a></li>
+<li><a href="#1-5-equilibrium-and-quasi-static-processes">1.5 Equilibrium and quasi-static processes</a></li>
+<li><a href="#1-6-pressure">1.6 Pressure</a></li>
+<li><a href="#worked-examples-module-1">Worked examples: Module 1</a></li>
+<li><a href="#practice">Practice quiz</a></li>
+</ul>
+</aside>
+<article class="notes course-book thermo">
+
+<h2 id="1-1-what-thermodynamics-is">1.1 What thermodynamics is</h2>
+<p><strong>Thermodynamics</strong> is the science of <strong>energy</strong> and how it is converted between <strong>heat</strong> and <strong>work</strong>, together with the properties of the substances involved. Engineering thermodynamics applies it to power plants, engines, compressors, turbines, refrigerators and combustion systems.</p>
+<p>Thermodynamics can be studied from two points of view. The <strong>macroscopic</strong> (classical) view treats matter as a continuum and works with measurable average quantities such as pressure, temperature and volume; this course uses it. The <strong>microscopic</strong> (statistical) view works from the behaviour of individual molecules.</p>
+<h2 id="1-2-the-thermodynamic-system-and-its-boundary">1.2 The thermodynamic system and its boundary</h2>
+<p>A <strong>system</strong> is the quantity of matter, or the region of space, chosen for study. Everything outside it is the <strong>surroundings</strong>. The surface separating them is the <strong>boundary</strong>, which may be real or imaginary, fixed or moving.</p>
+<div class="tscroll"><table class="ftable">
+
+<thead>
+<tr>
+<th>Type of system</th>
+<th>Mass crosses boundary?</th>
+<th>Energy crosses boundary?</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Closed system</strong> (control mass)</td>
+<td>No</td>
+<td>Yes</td>
+<td>Gas in a piston–cylinder; a sealed pressure cooker</td>
+</tr>
+<tr>
+<td><strong>Open system</strong> (control volume)</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Turbine, compressor, pump, nozzle, boiler</td>
+</tr>
+<tr>
+<td><strong>Isolated system</strong></td>
+<td>No</td>
+<td>No</td>
+<td>The universe; a perfectly insulated sealed flask (an idealisation)</td>
+</tr>
+</tbody>
+</table></div>
+<p>A <strong>control volume</strong> is a fixed region chosen around a device, such as a turbine. Its surface is the <strong>control surface</strong>, and mass and energy flows are accounted for as they cross it.</p>
+<h2 id="1-3-properties-state-processes-and-cycles">1.3 Properties, state, processes and cycles</h2>
+<p>A <strong>property</strong> is any measurable characteristic of a system, such as p, V, T, m, U, H or S.</p>
+<ul>
+<li>An <strong>intensive property</strong> does not depend on the mass of the system: pressure, temperature, density, specific volume.</li>
+<li>An <strong>extensive property</strong> is proportional to the mass: volume, internal energy U, enthalpy H, entropy S.</li>
+<li>A <strong>specific property</strong> is an extensive property divided by the mass, which makes it intensive: v = V/m, u = U/m, h = H/m.</li>
+</ul>
+<p>The <strong>state</strong> of a system is its condition, fixed by its properties. For a simple compressible pure substance, <strong>two independent intensive properties fix the state</strong> (the state postulate).</p>
+<p>A <strong>process</strong> is a change from one state to another. The series of states it passes through is the <strong>path</strong>.</p>
+<p>A <strong>cycle</strong> is a series of processes that returns the system to its initial state. Over a cycle, the net change in every property is zero.</p>
+<p><strong>Point and path functions.</strong> Properties are <em>point functions</em>: their change depends only on the end states, so the integral of dV is simply V<sub>2</sub> − V<sub>1</sub>. Heat and work are <em>path functions</em>: their values depend on the path taken, so they are written as δQ and δW (inexact differentials), and</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:2.476em;vertical-align:-0.9119em;"></span><span class="mop"><span class="mop op-symbol large-op" style="margin-right:0.4445em;position:relative;top:-0.0011em;">∫</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.564em;"><span style="top:-1.7881em;margin-left:-0.4445em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span><span style="top:-3.8129em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.9119em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0379em;">δ</span><span class="mord mathnormal" style="margin-right:0.1389em;">W</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">W</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">12</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel"><span class="mrel"><span class="mord vbox"><span class="thinbox"><span class="rlap"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="inner"><span class="mord"><span class="mrel"></span></span></span><span class="fix"></span></span></span></span></span><span class="mspace nobreak"></span><span class="mrel">=</span></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">W</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">W</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></p>
+<h2 id="1-4-homogeneous-and-heterogeneous-systems-pure-sub">1.4 Homogeneous and heterogeneous systems; pure substance</h2>
+<p>A <strong>homogeneous system</strong> has a single phase throughout, for example liquid water, or air. A <strong>heterogeneous system</strong> has more than one phase, for example ice and water, or wet steam (liquid plus vapour).</p>
+<p>A <strong>pure substance</strong> has a uniform and fixed chemical composition throughout, even if it is in more than one phase. Water, ice and steam together form a pure substance. Air can be treated as a pure substance while it stays a gas, but liquid air is not one, because its components condense at different temperatures.</p>
+<h2 id="1-5-equilibrium-and-quasi-static-processes">1.5 Equilibrium and quasi-static processes</h2>
+<p>A system is in <strong>thermodynamic equilibrium</strong> when there is no tendency for its state to change. This requires all of the following at once:</p>
+<ul>
+<li><strong>Mechanical equilibrium:</strong> no unbalanced forces, so the pressure is uniform.</li>
+<li><strong>Thermal equilibrium:</strong> the temperature is uniform.</li>
+<li><strong>Chemical equilibrium:</strong> no net chemical reaction.</li>
+<li><strong>Phase equilibrium:</strong> no net transfer of mass between phases.</li>
+</ul>
+<p>A <strong>quasi-static (quasi-equilibrium) process</strong> happens so slowly that the system is effectively in equilibrium at every instant. Only such a process can be drawn as a continuous line on a property diagram, and only for it can the work be calculated as the integral of p dV.</p>
+<p>A <strong>reversible process</strong> is a quasi-static process with no friction, no heat transfer through a finite temperature difference, no unrestrained expansion and no mixing. Both the system and the surroundings can be returned exactly to their original states. Real processes are <strong>irreversible</strong>.</p>
+<h2 id="1-6-pressure">1.6 Pressure</h2>
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0463em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">A</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">F</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size2">(</span></span><span class="mord text"><span class="mord">Pa</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord"><span class="mord text"><span class="mord">N/m</span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.954em;"><span style="top:-3.2029em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span><span class="mpunct">;</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1</span><span class="mspace"> </span><span class="mord text"><span class="mord">bar</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">5</span></span></span></span></span></span></span></span></span><span class="mspace"> </span><span class="mord text"><span class="mord">Pa</span></span><span class="mpunct">;</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1</span><span class="mspace"> </span><span class="mord text"><span class="mord">atm</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">101.325</span><span class="mspace"> </span><span class="mord text"><span class="mord">kPa</span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size2">)</span></span></span></span></span></span></span></p>
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">ab</span><span class="mord mathnormal mtight">s</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7778em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight">m</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7167em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight" style="margin-right:0.0359em;">ug</span><span class="mord mathnormal mtight">e</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">ab</span><span class="mord mathnormal mtight">s</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7778em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight">m</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">v</span><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight">c</span><span class="mord mathnormal mtight">uu</span><span class="mord mathnormal mtight">m</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></p>
+<p>A column of liquid of height h exerts a pressure ρgh. Thermodynamic equations always use <strong>absolute</strong> pressure.</p>
+<h2 id="worked-examples-module-1">Worked examples: Module 1</h2>
+<div class="example"><h3>Example 1.1</h3>
+<p><em>Classify each of the following as a closed, open or isolated system: (a) a car radiator in operation (b) a sealed pressure cooker on a stove, with the vent closed (c) a gas cylinder being filled at a filling station (d) a steam turbine (e) the refrigerant inside a domestic refrigerator’s sealed circuit.</em></p>
+<details><summary>Show solution</summary><div class="sol">
+<ul>
+<li><strong>(a) Open.</strong> Coolant flows in and out, and heat is lost to the air.</li>
+<li><strong>(b) Closed.</strong> No mass leaves while the vent is closed; heat crosses the boundary.</li>
+<li><strong>(c) Open.</strong> Mass enters the cylinder. This is a transient (unsteady-flow) open system.</li>
+<li><strong>(d) Open.</strong> Steam flows through it.</li>
+<li><strong>(e) Closed.</strong> The whole refrigerant charge is the system. Heat and work cross its boundary, but no mass does. (Each component, such as the compressor, is an open system on its own.)</li>
+</ul>
+</div></details>
+</div>
+<div class="example"><h3>Example 1.2</h3>
+<p><em>A 0.8 m³ tank contains 2.4 kg of air. Find (a) the specific volume (b) the density (c) the specific weight. (d) If a partition divided the tank into two equal halves, which of these properties would change?</em></p>
+<details><summary>Show solution</summary><div class="sol">
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0463em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">m</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2.4</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">0.8</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.1141em;vertical-align:-0.25em;"></span><span class="mord">0.333</span><span class="mspace"> </span><span class="mord"><span class="mord text"><span class="mord">m</span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span></span><span class="mord">/</span><span class="mord text"><span class="mord">kg</span></span></span></span></span></span></p>
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">ρ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">0.8</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2.4</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.204em;vertical-align:-0.25em;"></span><span class="mord">3.0</span><span class="mspace"> </span><span class="mord"><span class="mord text"><span class="mord">kg/m</span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.954em;"><span style="top:-3.2029em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span></span></span></span></span></span></p>
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">ρ</span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">3.0</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">9.81</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.204em;vertical-align:-0.25em;"></span><span class="mord">29.4</span><span class="mspace"> </span><span class="mord"><span class="mord text"><span class="mord">N/m</span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.954em;"><span style="top:-3.2029em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span></span></span></span></span></span></p>
+<p><strong>(d)</strong> Each half contains 1.2 kg in 0.4 m³. The volume and mass (extensive properties) are halved, but v, ρ and w (intensive properties) <strong>do not change</strong>.</p>
+</div></details>
+</div>
+<div class="example"><h3>Example 1.3</h3>
+<p><em>A pressure gauge on a boiler in Kampala reads 7.5 bar. The barometer reads 680 mm Hg (ρ<sub>Hg</sub> = 13 600 kg/m³). Find the absolute pressure in the boiler.</em></p>
+<details><summary>Show solution</summary><div class="sol">
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight">m</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">ρ</span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mord mathnormal">h</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1000</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">13</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">600</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">9.81</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">0.680</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord">90.72</span><span class="mspace"> </span><span class="mord text"><span class="mord">kPa</span></span></span></span></span></span></p>
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">ab</span><span class="mord mathnormal mtight">s</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight" style="margin-right:0.0359em;">ug</span><span class="mord mathnormal mtight">e</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight">m</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">750</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">90.72</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord">840.7</span><span class="mspace"> </span><span class="mord text"><span class="mord">kPa</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord">8.41</span><span class="mspace"> </span><span class="mord text"><span class="mord">bar</span></span></span></span></span></span></p>
+<p>Kampala lies about 1200 m above sea level, so its atmospheric pressure is about 10 % below the standard 101.325 kPa. Using the standard value would give an error of about 10 kPa here.</p>
+</div></details>
+</div>
+<div class="example"><h3>Example 1.4</h3>
+<p><em>A vacuum gauge on a steam condenser reads 600 mm Hg while the barometer reads 760 mm Hg. Find the absolute pressure in the condenser in kPa.</em></p>
+<details><summary>Show solution</summary><div class="sol">
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">ab</span><span class="mord mathnormal mtight">s</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">760</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">600</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord">160</span><span class="mspace"> </span><span class="mord text"><span class="mord">mm Hg</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">160</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.13332</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord">21.33</span><span class="mspace"> </span><span class="mord text"><span class="mord">kPa</span></span></span></span></span></span></p>
+<p>(Since 760 mm Hg = 101.325 kPa, 1 mm Hg = 0.13332 kPa.)</p>
+</div></details>
+</div>
+
+
+<div class="callout"><p class="ctitle"><b>Further reading</b></p><p>E&amp;M Chapter 1 (Sections 1.1–1.3); Rajput Chapter 2 (Sections 2.2–2.12, 2.18).</p></div>
+<section id="practice">
+<h2>Practice quiz</h2>
+<p class="muted-note">10 questions with instant feedback. Use the data given in each question; answers within the stated tolerance are accepted.</p>
+<div class="panel pq" id="quiz-root"></div>
+</section>
+
+<nav class="lesson-nav">
+<a class="btn ghost" href="/academy/engineering-thermodynamics/">← Course outline</a>
+<a class="btn orange" href="/academy/engineering-thermodynamics/module-02/">Next: Module 2: Temperature →</a>
+</nav>
+<p class="refline">Source: Eng. Martin Ashaba, <i>MEC1203 Engineering Thermodynamics notes</i>, December 2026. SI units; Q supplied to the system and W done by the system are positive.</p>
+</article>
+</div></section>
+</main>
+<footer><div class="wrap footmain"><a class="brand brand-image" href="/" aria-label="Kinetra Engineering Solutions home"><img src="/logo.svg" alt="Kinetra Engineering Solutions — Engineering That Delivers"></a><p>Engineering That Delivers.</p><a class="ytlink" href="https://www.youtube.com/@SparkTechUg" target="_blank" rel="noopener">▶ SparkTechUg on YouTube</a><a href="#top" onclick="window.scrollTo(0,0);return false">Back to top ↑</a></div><div class="wrap footbottom"><span>© <span id="year"></span> Kinetra Engineering Solutions</span><span>Electrical • Mechanical • Energy • Water • Automation</span></div></footer>
+<a class="whatsapp-float" href="https://wa.me/256705115418?text=Hello%20Kinetra%20Engineering%20Solutions%2C%20I%20would%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noopener noreferrer" aria-label="Chat with Kinetra Engineering Solutions on WhatsApp"><span class="whatsapp-symbol" aria-hidden="true">✆</span><span>Chat on WhatsApp</span></a>
+<script>
+window.KINETRA_QUIZ = {
+"title": "Engineering Thermodynamics, Module 1: Basic definitions and introduction",
+"url": "https://kinetra-engineering-solutions.pages.dev/academy/engineering-thermodynamics/module-01/",
+"questions": [
+{
+"type": "mcq",
+"q": "A sealed pressure cooker on a stove, vent closed, is best described as which kind of system?",
+"o": [
+"Closed system",
+"Open system",
+"Isolated system",
+"Steady-flow system"
+],
+"a": [
+0
+],
+"e": "No mass crosses the boundary while the vent is closed, but heat does. That is a closed system."
+},
+{
+"type": "mcq",
+"q": "A gas cylinder being filled at a filling station is:",
+"o": [
+"A closed system",
+"An isolated system",
+"An open (unsteady-flow) system",
+"A system in equilibrium"
+],
+"a": [
+2
+],
+"e": "Mass enters the cylinder, so it is open; the mass inside changes with time, so the flow is unsteady."
+},
+{
+"type": "multi",
+"q": "Which of these are intensive properties? (Select all that apply.)",
+"o": [
+"Pressure",
+"Temperature",
+"Specific volume",
+"Total volume",
+"Mass"
+],
+"a": [
+0,
+1,
+2
+],
+"e": "Intensive properties do not depend on the amount of matter. Volume and mass are extensive; specific volume (V/m) is intensive."
+},
+{
+"type": "num",
+"q": "A 1.2 m³ tank holds 3.0 kg of air. Find the specific volume.",
+"a": 0.4,
+"unit": "m³/kg",
+"e": "v = V/m = 1.2/3.0 = 0.400 m³/kg."
+},
+{
+"type": "num",
+"q": "For the same tank (1.2 m³, 3.0 kg), find the density.",
+"a": 2.5,
+"unit": "kg/m³",
+"e": "ρ = m/V = 3.0/1.2 = 2.5 kg/m³ (the reciprocal of v)."
+},
+{
+"type": "num",
+"q": "A barometer in Kampala reads 700 mm Hg (ρ_Hg = 13 600 kg/m³, g = 9.81 m/s²). Find the atmospheric pressure.",
+"a": 93.3912,
+"unit": "kPa",
+"e": "p = ρgh = 13 600 × 9.81 × 0.700 / 1000 = 93.39 kPa."
+},
+{
+"type": "num",
+"q": "With that atmosphere (93.39 kPa), a boiler gauge reads 6 bar. Find the absolute pressure.",
+"a": 693.39,
+"unit": "kPa",
+"e": "p_abs = p_gauge + p_atm = 600 + 93.39 = 693.4 kPa."
+},
+{
+"type": "num",
+"q": "A condenser vacuum gauge reads 650 mm Hg; the barometer reads 760 mm Hg. Find the absolute pressure (1 mm Hg = 0.13332 kPa).",
+"a": 14.6652,
+"unit": "kPa",
+"e": "p_abs = (760 − 650) × 0.13332 = 14.67 kPa."
+},
+{
+"type": "mcq",
+"q": "A system passes through a series of processes and returns to its initial state. This is called:",
+"o": [
+"A quasi-static process",
+"A cycle",
+"A reversible process",
+"Equilibrium"
+],
+"a": [
+1
+],
+"e": "Returning to the initial state completes a cycle; every property then has zero net change."
+},
+{
+"type": "mcq",
+"q": "A quasi-static process is one that:",
+"o": [
+"Happens with no heat transfer",
+"Happens so slowly that the system stays close to equilibrium at every instant",
+"Happens at constant temperature",
+"Involves no work"
+],
+"a": [
+1
+],
+"e": "Quasi-static means a succession of near-equilibrium states, so properties are defined throughout and the path can be drawn."
+}
+]
+};
+</script>
+<script src="/academy/quiz.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c9ba6150a204d418b6484aaf4686e9b"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>

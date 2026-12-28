@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Engineering Thermodynamics (MEC1203), Module 12: Laboratory experiments and models. Free notes, worked examples, Makerere past-paper solutions and a practice quiz.">
+<meta name="theme-color" content="#0b1f33">
+<meta property="og:title" content="Module 12: Laboratory experiments and models | Engineering Thermodynamics | Kinetra Academy">
+<meta property="og:description" content="Engineering Thermodynamics (MEC1203), Module 12: Laboratory experiments and models. Free notes, worked examples, Makerere past-paper solutions and a practice quiz.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kinetra-engineering-solutions.pages.dev/academy/engineering-thermodynamics/module-12/">
+<title>Module 12: Laboratory experiments and models | Engineering Thermodynamics | Kinetra Academy</title>
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/academy/academy.css"><link rel="stylesheet" href="/academy/vendor/katex/katex.min.css">
+<script src="/script.js" defer></script>
+</head>
+<body>
+<header class="header"><nav class="nav wrap">
+<a class="brand brand-image" href="/" aria-label="Kinetra Engineering Solutions home"><img src="/logo.svg" alt="Kinetra Engineering Solutions — Engineering That Delivers"></a>
+<button id="menuToggle" class="menu" aria-expanded="false" aria-label="Open navigation">☰</button>
+<div id="navLinks" class="links"><a href="/#home">Home</a><a href="/#about">About</a><a href="/#services">Services</a><a href="/#projects">Our Work</a><a class="active" href="/academy/">Academy</a><a class="navcta" href="/#contact">Request a Quote ↗</a></div>
+</nav></header>
+<main>
+<section class="page-hero"><div class="grid"></div><div class="wrap">
+<p class="crumbs"><a href="/academy/">Kinetra Academy</a> / <a href="/academy/engineering-thermodynamics/">Engineering Thermodynamics</a> / Module 12</p>
+<p class="eyebrow">MEC1203 · MODULE 12</p>
+<h1>Laboratory experiments and models</h1>
+<p class="lead">The MEC1203 practicals: calorimeters, the Marcet boiler, engine and compressor tests, refrigeration rigs, and writing a lab report.</p>
+</div></section>
+<section class="academy-main"><div class="wrap lesson">
+<aside class="toc" aria-label="On this page">
+<p class="eyebrow dark">ON THIS PAGE</p>
+<ul>
+<li><a href="#makerere-past-paper-examples-laboratory-experiment">Past-paper examples: laboratory experiments</a></li>
+<li><a href="#practice">Practice quiz</a></li>
+</ul>
+</aside>
+<article class="notes course-book thermo">
+
+<p>The 30 practical hours put the theory to work. The usual MEC1203 experiments are listed below, each with its purpose and the main data-processing equation. A worked set of sample readings follows for the most common ones.</p>
+<div class="tscroll"><table class="ftable">
+
+<thead>
+<tr>
+<th>No.</th>
+<th>Experiment</th>
+<th>Purpose</th>
+<th>Key equations and processing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Marcet boiler</td>
+<td>Check the saturation p–T relationship of water</td>
+<td>Plot measured T against p; compare with Table A-5; find dp/dT and compare with the Clausius–Clapeyron equation, dp/dT = h<sub>fg</sub>/(T v<sub>fg</sub>)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Separating and throttling calorimeter</td>
+<td>Find the dryness fraction of boiler steam</td>
+<td>x = x<sub>1</sub>x<sub>2</sub>, where x<sub>1</sub> = m<sub>c</sub>/(m<sub>c</sub> + m<sub>w</sub>) and x<sub>2</sub> = (h<sub>throttled</sub> − h<sub>f</sub>)/h<sub>fg</sub></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Bomb calorimeter</td>
+<td>Find the calorific value of a solid or liquid fuel</td>
+<td>GCV = (m<sub>w</sub> + m<sub>e</sub>)cΔT/m<sub>f</sub> − corrections; NCV = GCV − 2442(9H + M)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Gas calorimeter (Boys/Junkers)</td>
+<td>Calorific value of a gaseous fuel</td>
+<td>CV = ṁ<sub>w</sub>cΔT/V̇<sub>gas</sub></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Flue gas analysis (Orsat or electronic analyser)</td>
+<td>Find CO<sub>2</sub>, CO and O<sub>2</sub>, and the excess air</td>
+<td>Excess air ≈ O<sub>2</sub>/(21 − O<sub>2</sub>) × 100 % (a quick estimate)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>IC engine test bed (petrol or diesel)</td>
+<td>Brake power, fuel consumption, efficiency, heat balance</td>
+<td>BP = 2πNT; bsfc = ṁ<sub>f</sub>/BP; η<sub>bth</sub> = BP/(ṁ<sub>f</sub> × CV)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Reciprocating air compressor</td>
+<td>Volumetric and isothermal efficiencies</td>
+<td>η<sub>vol</sub> = V̇<sub>FAD</sub>/V̇<sub>swept</sub>; W<sub>iso</sub> = p<sub>1</sub>V<sub>1</sub> ln(p<sub>2</sub>/p<sub>1</sub>)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Refrigeration or heat-pump test rig</td>
+<td>COP from measured p, T and flows</td>
+<td>Read h at each state from the p–h chart or EES; COP = (h<sub>1</sub> − h<sub>4</sub>)/(h<sub>2</sub> − h<sub>1</sub>); compare with the Carnot COP</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Steam plant or turbine model</td>
+<td>Rankine cycle performance</td>
+<td>SSC, cycle efficiency, isentropic efficiency of the turbine</td>
+</tr>
+<tr>
+<td>10</td>
+<td>EES computer models</td>
+<td>Simulate devices and cycles</td>
+<td>Parametric studies of turbines, Rankine and refrigeration cycles (see Sections 4.5 and 5.4)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Writing a laboratory report:</strong> title, aim, apparatus (with a labelled sketch), theory and equations, procedure, a table of readings, sample calculation, a table of results with graphs, discussion (comparing with theory and listing sources of error), conclusion and references.</p>
+<div class="example"><h3>Worked laboratory example A <span class="src">separating and throttling calorimeter</span></h3>
+<p><em>Steam at 1 MPa passes through a separating calorimeter, which collects 0.3 kg of water. It then passes through a throttling calorimeter, after which it is at 0.1 MPa and 120 °C, and 5.0 kg of condensate is collected. Find the dryness fraction of the steam.</em></p>
+<details><summary>Show solution</summary><div class="sol">
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0908em;vertical-align:-0.7693em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">5.0</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">0.3</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">5.0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7693em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.943</span></span></span></span></span></p>
+<p>From Table A-6 (0.1 MPa, 120 °C, by interpolation), h = 2675.8 + 0.4(2776.6 − 2675.8) = 2716.1 kJ/kg. Throttling keeps h constant, so with h<sub>f</sub> = 762.51 and h<sub>fg</sub> = 2014.6 at 1 MPa:</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2014.6</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2716.1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">762.51</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.970</span></span></span></span></span></p>
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.943</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.970</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.915</span></span></span></span></span></p>
+</div></details>
+</div>
+<div class="example"><h3>Worked laboratory example B <span class="src">bomb calorimeter</span></h3>
+<p><em>A 1.0 g coal sample raises the temperature of the calorimeter by 2.9 K. The water plus the water equivalent of the calorimeter totals 2.5 kg. Find the GCV (neglecting the fuse and acid corrections).</em></p>
+<details><summary>Show solution</summary><div class="sol">
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">GC</span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">0.001</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2.5</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">4.187</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">2.9</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">30</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">356</span><span class="mspace"> </span><span class="mord text"><span class="mord">kJ/kg</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">30.4</span><span class="mspace"> </span><span class="mord text"><span class="mord">MJ/kg</span></span></span></span></span></span></p>
+<p>This is a typical value for a bituminous coal, and it agrees with the HHV found in Example 11.2.</p>
+</div></details>
+</div>
+<div class="example"><h3>Worked laboratory example C <span class="src">engine test</span></h3>
+<p><em>A diesel engine on a dynamometer develops a brake torque of 120 N m at 3000 rev/min and uses 10 kg/h of fuel (CV = 45 500 kJ/kg). Find the brake power, the brake thermal efficiency and the bsfc.</em></p>
+<details><summary>Show solution</summary><div class="sol">
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0463em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">60</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span><span class="mord mathnormal" style="margin-right:0.0359em;">π</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">60</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span><span class="mord mathnormal" style="margin-right:0.0359em;">π</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">3000</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">120</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">37</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">700</span><span class="mspace"> </span><span class="mord text"><span class="mord">W</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord">37.7</span><span class="mspace"> </span><span class="mord text"><span class="mord">kW</span></span></span></span></span></span></p>
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">η</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">b</span><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight">h</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.2574em;vertical-align:-0.936em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mopen">(</span><span class="mord">10/3600</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">45</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">500</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">37.7</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.298</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">29.8</span><span class="mspace"> </span><span class="mord">%</span></span></span></span></span></p>
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">b</span><span class="mord mathnormal">s</span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mord mathnormal">c</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">37.7</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">10</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">0.265</span><span class="mspace"> </span><span class="mord text"><span class="mord">kg/kWh</span></span></span></span></span></span></p>
+</div></details>
+</div>
+<h2 id="makerere-past-paper-examples-laboratory-experiment">Makerere past-paper examples: laboratory experiments</h2>
+<div class="example"><h3>PP 12.1 <span class="src">MEC1203 Exam 2017/18, Q5.4; bomb calorimeter</span></h3>
+<p><em>Year 1 students found the calorific value of a biomass fuel in a bomb calorimeter. A 10 g sample heated the water from 25 °C to 55 °C, and 0.02 g of condensate was collected. Find the net calorific value (h<sub>fg</sub> = 2260 kJ/kg, c = 4.186 kJ/kg K).</em></p>
+<details><summary>Show solution</summary><div class="sol">
+<p>The paper prints “2 g of water”, which gives a heating value of only 25 kJ/kg, impossibly low. The intended figure is <strong>2 kg</strong>, which is used here.</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">GC</span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.3324em;vertical-align:-0.9721em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">m</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">m</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0269em;">w</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal">c</span><span class="mord">Δ</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.9721em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">0.010</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">4.186</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">30</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">25</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">116</span><span class="mspace"> </span><span class="mord text"><span class="mord">kJ/kg</span></span></span></span></span></span></p>
+<p>The latent heat of the condensate, per kg of fuel, is</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">10</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">0.02</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2260</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">4.5</span><span class="mspace"> </span><span class="mord text"><span class="mord">kJ/kg</span></span></span></span></span></span></p>
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">25</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">116</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">4.5</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">25</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">112</span><span class="mspace"> </span><span class="mord text"><span class="mord">kJ/kg</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">25.1</span><span class="mspace"> </span><span class="mord text"><span class="mord">MJ/kg</span></span></span></span></span></span></p>
+</div></details>
+</div>
+<div class="example"><h3>PP 12.2 (MEC1203 Exam 2016/17, Q7.2): describing the bomb-calorimeter method</h3>
+<p>for the LHV. Its main steps:</p>
+<ol type="1">
+<li>Weigh the sample, with a fuse wire touching it.</li>
+<li>Charge the bomb with oxygen at about 25 atm.</li>
+<li>Immerse the bomb in a known mass of water and let the temperature settle.</li>
+<li>Fire the sample and record the temperature rise.</li>
+<li>Calculate the GCV from the water equivalent and the temperature rise.</li>
+<li>Collect the condensate, or use the hydrogen content, to get LHV = GCV − m<sub>cond</sub>h<sub>fg</sub>/m<sub>f</sub>.</li>
+</ol>
+<details><summary>Show solution</summary><div class="sol">
+</div></details>
+</div>
+<div class="example"><h3>PP 12.3 <span class="src">Problem Set 2015, Q1; pump experiment</span></h3>
+<p><em>Saturated water at 0.5 bar is pumped to 25 bar at 30 kg/min. Find the pump power, then compare with compressing saturated vapour between the same pressures.</em></p>
+<details><summary>Show solution</summary><div class="sol">
+<p>For the water: v<sub>f</sub> = 0.00103 m³/kg (Table A-5).</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9202em;"></span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9202em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">W</span></span><span style="top:-3.2523em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1389em;"><span class="mord">˙</span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">60</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">30</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.00103</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">2500</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">50</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord">1.26</span><span class="mspace"> </span><span class="mord text"><span class="mord">kW</span></span></span></span></span></span></p>
+<p>The same method as PP 4.1 shows that compressing the saturated vapour (v<sub>g</sub> = 3.24 m³/kg) needs hundreds of times more power. That is the experimental proof of the rule “condense before you pump”.</p>
+</div></details>
+</div>
+
+
+<section id="practice">
+<h2>Practice quiz</h2>
+<p class="muted-note">10 questions with instant feedback. Use the data given in each question; answers within the stated tolerance are accepted.</p>
+<div class="panel pq" id="quiz-root"></div>
+</section>
+
+<nav class="lesson-nav">
+<a class="btn ghost" href="/academy/engineering-thermodynamics/module-11/">← Module 11: Introduction to combustion</a>
+<a class="btn orange" href="/academy/engineering-thermodynamics/reference/key-equations/">Next: Reference: Summary of key equations →</a>
+</nav>
+<p class="refline">Source: Eng. Martin Ashaba, <i>MEC1203 Engineering Thermodynamics notes</i>, December 2026. SI units; Q supplied to the system and W done by the system are positive.</p>
+</article>
+</div></section>
+</main>
+<footer><div class="wrap footmain"><a class="brand brand-image" href="/" aria-label="Kinetra Engineering Solutions home"><img src="/logo.svg" alt="Kinetra Engineering Solutions — Engineering That Delivers"></a><p>Engineering That Delivers.</p><a class="ytlink" href="https://www.youtube.com/@SparkTechUg" target="_blank" rel="noopener">▶ SparkTechUg on YouTube</a><a href="#top" onclick="window.scrollTo(0,0);return false">Back to top ↑</a></div><div class="wrap footbottom"><span>© <span id="year"></span> Kinetra Engineering Solutions</span><span>Electrical • Mechanical • Energy • Water • Automation</span></div></footer>
+<a class="whatsapp-float" href="https://wa.me/256705115418?text=Hello%20Kinetra%20Engineering%20Solutions%2C%20I%20would%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noopener noreferrer" aria-label="Chat with Kinetra Engineering Solutions on WhatsApp"><span class="whatsapp-symbol" aria-hidden="true">✆</span><span>Chat on WhatsApp</span></a>
+<script>
+window.KINETRA_QUIZ = {
+"title": "Engineering Thermodynamics, Module 12: Laboratory experiments and models",
+"url": "https://kinetra-engineering-solutions.pages.dev/academy/engineering-thermodynamics/module-12/",
+"questions": [
+{
+"type": "num",
+"q": "A separating calorimeter collects 0.4 kg of water while 6.0 kg of condensate leaves the throttling calorimeter. Find x₁.",
+"a": 0.9375,
+"unit": "",
+"e": "x₁ = 6.0/(6.0 + 0.4) = 0.9375."
+},
+{
+"type": "num",
+"q": "The throttled steam is at 0.1 MPa, 120 °C (h = 2716.1); at 1 MPa h_f = 762.51, h_fg = 2014.6. Find the overall dryness x = x₁x₂.",
+"a": 0.909109,
+"unit": "",
+"e": "x₂ = (2716.1 − 762.51)/2014.6 = 0.970; x = 0.9375 × 0.970 = 0.909."
+},
+{
+"type": "num",
+"q": "A 1.0 g coal sample raises a bomb calorimeter (water + water equivalent 2.4 kg) by 3.0 K. Find the GCV (c = 4.187).",
+"a": 30.1464,
+"unit": "MJ/kg",
+"e": "GCV = 2.4 × 4.187 × 3.0/0.001 = 30146 kJ/kg = 30.1 MJ/kg."
+},
+{
+"type": "num",
+"q": "An engine gives a brake torque of 150 N m at 2500 rev/min. Find the brake power.",
+"a": 39.269908,
+"unit": "kW",
+"e": "BP = 2πNT/60 = 2π × 2500 × 150/60 = 39270 W = 39.3 kW."
+},
+{
+"type": "num",
+"q": "That engine uses 12 kg/h of fuel. Find the bsfc.",
+"a": 0.305577,
+"unit": "kg/kWh",
+"e": "bsfc = 12/39.27 = 0.306 kg/kWh."
+},
+{
+"type": "num",
+"q": "With a fuel CV of 45 000 kJ/kg, find the brake thermal efficiency.",
+"a": 26.179939,
+"unit": "%",
+"e": "η = 39.27/((12/3600) × 45 000) = 26.2 %."
+},
+{
+"type": "num",
+"q": "A flue-gas analyser reads 6 % O₂. Estimate the excess air with O₂/(21 − O₂).",
+"a": 40.0,
+"unit": "%",
+"e": "Excess air ≈ 6/(21 − 6) × 100 = 40 %."
+},
+{
+"type": "mcq",
+"q": "A Marcet boiler experiment checks:",
+"o": [
+"The calorific value of a fuel",
+"The saturation p–T relationship of water",
+"The COP of a refrigerator",
+"The dryness of steam"
+],
+"a": [
+1
+],
+"e": "Measured T against p is compared with the steam tables and the Clausius–Clapeyron slope."
+},
+{
+"type": "mcq",
+"q": "A compressor's volumetric efficiency is:",
+"o": [
+"Free air delivered ÷ swept volume",
+"Isothermal work ÷ actual work",
+"Brake power ÷ indicated power",
+"Swept volume ÷ clearance volume"
+],
+"a": [
+0
+],
+"e": "η_vol = V̇_FAD/V̇_swept."
+},
+{
+"type": "multi",
+"q": "Which belong in a laboratory report? (Select all that apply.)",
+"o": [
+"Aim and apparatus",
+"Table of readings and a sample calculation",
+"Results with graphs",
+"Discussion with sources of error"
+],
+"a": [
+0,
+1,
+2,
+3
+],
+"e": "All four are standard sections, along with the theory and procedure."
+}
+]
+};
+</script>
+<script src="/academy/quiz.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c9ba6150a204d418b6484aaf4686e9b"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
