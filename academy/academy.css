@@ -243,3 +243,6 @@ td code,p code,li code{font:0.92em ui-monospace,Consolas,monospace;background:#e
 .course-intro .box{min-width:0}
 .course-intro .box .tscroll{overflow-x:auto}
 .thermo.tables .ftable td,.thermo.tables .ftable th{padding:4px 8px;white-space:nowrap}
+
+.course-book figure.diagram{margin:14px 0;text-align:center}
+.course-book figure.diagram svg{max-width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:6px;padding:6px;box-sizing:border-box}
